@@ -16,7 +16,7 @@ enum OverMode { M_FIXED, M_CURRENT, M_SPREAD };
 
 struct Over {            // anything that repeats: channels, zones, damage and heal over time
   int8_t kind, mode, dmg, flags; int8_t cell, radius; int16_t src, tgt; int left;
-  float v, next, interval, pct, pen;
+  float v, next, interval, pct, pen, rend;      // pen: share of resistance ignored; rend: armor removed for good by each hit
 };
 
 struct U {
@@ -26,8 +26,9 @@ struct U {
   int range, tgt, items, natk, casts, role;
   float shield, shieldT, stun, castT, busy, atkT, moveT, age, untT, immT;
   float burnT, woundT, sunder, sunderT, shred, shredT, slow, slowT, weak, weakT, capT, vuln, vulnT, vampMiss, asMiss, captDA;
-  float venom, venomR; int venomSrc, discs, nail, blues;
+  float venom, venomR, discDmg; int venomSrc, discs, nail, blues;
   float lockT; bool lockSh, emp; float mul, c[6], healedTot, recv, over, overCap, defer, deferR, lichT; int kills, hero, hitsTaken, bind; float elT, execu; bool front, bare, tango; uint32_t tm; float burnP, blightT, mogulT;
+  float onhit, onhitT, grown, grownT, echo; int burnSrc; uint32_t robbed;      // magic damage added to attacks for a while; temporary health; share of damage a clone deals; who set the burn; enemies Zeri has stolen from
   struct { int stat; float v, t; } buf[10]; int nb;
   int itemIx[3]; int procs[3]; const float *pv[3]; float ps[3]; int np;
   uint32_t tr;            // scripted traits this unit holds
@@ -41,7 +42,7 @@ class Combat {
   std::vector<Frame> *rec = nullptr; float limit = MAX_TIME, drip = 0, taken0 = 0; bool horn = true;      // drip: steady half-physical, half-magic damage on side 0, for measuring tanks
   const float *T[2][N_TS]; int tcount[2][N_TS]; int stage[2], level[2], ghouls[2], mix[2] = {0, 0}; float dmgSum[2]; int idol[2];
   Over ov[160]; int no = 0; UnitDef sdef[4];
-  struct TMod { int16_t kind, stat; float v, a; } tmods[2][24]; int ntm[2] = {0, 0}; CMod fx[2][24]; int nfx[2] = {0, 0}; float gold[2] = {0, 0}; int bareDead[2] = {0, 0}, statues[2] = {0, 0}, dummyIx[2] = {-1, -1}, actor = -1; int pgold[2] = {30, 30}; uint32_t prism[2] = {0, 0}; float capSec[2] = {0, 0}; int insp[2] = {0, 0}; bool illAP[2] = {false, false}; int maiden[2] = {0, 0}; bool sideB[2] = {false, false}; uint32_t joined[2] = {0, 0}; int firstOf[2] = {0, 0};
+  struct TMod { int16_t kind, stat; float v, a; } tmods[2][24]; int ntm[2] = {0, 0}; CMod fx[2][24]; int nfx[2] = {0, 0}; float gold[2] = {0, 0}; int bareDead[2] = {0, 0}, statues[2] = {0, 0}, dummyIx[2] = {-1, -1}, actor = -1; int pgold[2] = {30, 30}; uint32_t prism[2] = {0, 0}; float capSec[2] = {0, 0}; int insp[2] = {0, 0}; bool illAP[2] = {false, false}; int maiden[2] = {0, 0}; bool sideB[2] = {false, false}; uint32_t joined[2] = {0, 0}; int firstOf[2] = {0, 0}, vlad[2] = {-1, -1};
   float phys[2] = {0, 0}, heartMana[2] = {0, 0}; int spots[2] = {0, 0}, executes[2] = {0, 0}, empowered[2] = {0, 0}, firstDead[2] = {-1, -1}, bands = 0;
   Combat(const SetData &s, uint64_t seed) : S(s), rng(seed) {
     std::memset((void *)T, 0, sizeof T); std::memset(tcount, 0, sizeof tcount);
@@ -63,6 +64,13 @@ class Combat {
         if (!seen) cnt[mine[q]] += S.traits[mine[q]].byStars ? best : 1;
       }
     }
+    if (int b = bandOf(S, tm, cnt); b >= 0) for (int i = 0; i < tm.n; i++) if (S.units[tm.u[i].def].script == SONA) { cnt[b] += S.traits[b].byStars ? tm.u[i].star : 1; break; }
+  }
+  // Sona features one band and counts for it: the one that reaches a new tier, or else the largest.
+  static int bandOf(const SetData &S, const Team &tm, const int *cnt) {
+    bool on = false; for (int i = 0; i < tm.n; i++) on |= S.units[tm.u[i].def].script == SONA; if (!on) return -1; int b = -1, bs = -1;
+    for (int ts : {TS_HEARTSTEEL, TS_IONIC, TS_KDA, TS_PENTAKILL, TS_TRUEDMG}) { int t = S.traitOf[ts]; if (t < 0) continue; int v = cnt[t] + (tierOf(S.traits[t], cnt[t] + 1) > tierOf(S.traits[t], cnt[t]) ? 100 : 0); if (v > bs) { bs = v; b = t; } }
+    return b;
   }
   static int tierOf(const TraitDef &T, int c) { int k = -1; for (size_t i = 0; i < T.tiers.size(); i++) if (c >= T.tiers[i].need) k = (int)i; return k; }
 
@@ -83,7 +91,7 @@ class Combat {
   }
   void addTeam(const Team &tm, int side) {
     int cnt[MAX_TRAITS], tier[MAX_TRAITS], first = n, nT = (int)S.traits.size(); stage[side] = tm.stage; level[side] = tm.level; pgold[side] = tm.gold; prism[side] = tm.prism; mix[side] = tm.mix; sideB[side] = tm.sideB; firstOf[side] = n;
-    traitCounts(S, tm, cnt); noteTeam(tm, side); int activeTraits = 0; bands = 0; float team[N_STATS] = {0};
+    traitCounts(S, tm, cnt); int band = -1; { int c0[MAX_TRAITS]; Team q = tm; for (int i = 0; i < q.n; i++) if (S.units[q.u[i].def].script == SONA) { q.u[i] = q.u[--q.n]; i--; } traitCounts(S, q, c0); band = bandOf(S, tm, c0); } noteTeam(tm, side); int activeTraits = 0; bands = 0; float team[N_STATS] = {0};
     for (int k = 0; k < nT; k++) {
       int ti = tier[k] = tierOf(S.traits[k], cnt[k]); if (ti < 0) continue;
       if (S.traits[k].tiers[0].need > 1 || S.traits[k].tiers.size() > 1) activeTraits++;
@@ -104,7 +112,7 @@ class Combat {
     if (fxOf(side, FX_RUNWILD)) for (int z = 0; z < 2; z++) { float bs = -1; for (int i = 0; i < tm.n; i++) { if (i == wild[0]) continue; int its = 0, o[10], c = traitsOf(S, tm.u[i], o); bool kda = false; for (int q = 0; q < c; q++) kda |= S.traits[o[q]].script == TS_KDA; for (int q : tm.u[i].items) its += q >= 0; float v = S.units[tm.u[i].def].cost * (1 + tm.u[i].star); if (kda && its < 3 && v > bs) { bs = v; wild[z] = i; } } }
     for (int i = 0; i < tm.n && n < MAX_UNITS; i++) {
       Placed p = tm.u[i]; const UnitDef &d = S.units[p.def]; float st[N_STATS]; std::memcpy(st, team, sizeof st);
-      U &x = u[n]; std::memset((void *)&x, 0, sizeof x); x.emp = emp >> i & 1; int mine[10], m = traitsOf(S, p, mine);
+      U &x = u[n]; std::memset((void *)&x, 0, sizeof x); x.emp = emp >> i & 1; int mine[11], m = traitsOf(S, p, mine); if (d.script == SONA && band >= 0) mine[m++] = band;
       for (int q = 0; q < m; q++) { int t = mine[q]; if (S.traits[t].script) x.tr |= 1u << S.traits[t].script; if (tier[t] >= 0) for (int z = 0; z < N_STATS; z++) st[z] += S.traits[t].tiers[tier[t]].self[z]; }
       if (i == wild[0] || i == wild[1]) for (int k = 0; k < 3; k++) if (p.items[k] < 0) { p.items[k] = S.ideal[p.def][k]; st[S_HP] += 30; break; }
       int its[3] = {p.items[0], p.items[1], p.items[2]};
@@ -118,7 +126,7 @@ class Combat {
       }
       static const float HPM[4] = {1.f, 1.8f, 3.24f, 4.68f};
       int s0 = std::min(std::max(p.star, 1), 4) - 1;
-      x.d = &d; x.side = side; x.star = s0; x.alive = true; x.cost = d.cost; x.role = d.role; x.tgt = -1; x.venomSrc = -1; x.mul = 1; x.bind = -1; x.front = p.cell / COLS >= 2; x.bare = x.items == 0;
+      x.d = &d; x.side = side; x.star = s0; x.alive = true; x.cost = d.cost; x.role = d.role; x.tgt = -1; x.venomSrc = x.burnSrc = -1; x.mul = 1; x.bind = -1; x.front = p.cell / COLS >= 2; x.bare = x.items == 0;
       x.cell = side == 0 ? p.cell : CELLS - 1 - p.cell;
       if (occ >> x.cell & 1) x.cell = freeNear(x.cell);
       teamBonuses(x, st, side, activeTraits, p);
@@ -157,7 +165,7 @@ class Combat {
       x.dr = st[S_DR]; x.amp = st[S_AMP] + d.fit; x.vamp = st[S_VAMP]; x.hpow = st[S_HEALPOWER];
       if (x.role == FIGHTER) x.asb += std::min(0.30f, 0.05f * tm.stage);
       if (!x.hero) x.range = d.range; x.range += (int)st[S_RANGE];
-      static const float MPA[6] = {5, 10, 10, 10, 7, 10};
+      static const float MPA[6] = {5, 10, 10, 10, 7, 0};      // specialists fill their bar in their own way
       x.manaatk = MPA[x.role] + st[S_MANA_ATK];
       if (const CMod *c = fxOf(side, FX_OVERHEAL)) x.overCap = c->v1;
       if (st[S_SHIELD_PCT] > 0) { x.shield += st[S_SHIELD_PCT] * x.maxhp; x.shieldT = std::max(x.shieldT, 12.f); }
@@ -183,7 +191,7 @@ class Combat {
   }
   void addCamp(const Camp &m, int side, bool crabs = false) {      // monsters: plain attackers without mana, items or traits; crabs take their place and barely fight
     firstOf[side] = n; for (auto &w : m.who) if (n < MAX_UNITS) {
-      const UnitDef &m0 = S.npcs[w.first], &d = crabs ? S.npcs.back() : m0; U &x = u[n]; std::memset((void *)&x, 0, sizeof x); x.d = &d; x.side = side; x.alive = true; x.role = d.role; x.tgt = x.venomSrc = x.bind = -1; x.adm = x.apm = x.mul = 1; x.cost = 1;
+      const UnitDef &m0 = S.npcs[w.first], &d = crabs ? S.npcs.back() : m0; U &x = u[n]; std::memset((void *)&x, 0, sizeof x); x.d = &d; x.side = side; x.alive = true; x.role = d.role; x.tgt = x.venomSrc = x.burnSrc = x.bind = -1; x.adm = x.apm = x.mul = 1; x.cost = 1;
       x.cell = side == 0 ? w.second : CELLS - 1 - w.second; if (occ >> x.cell & 1) x.cell = freeNear(x.cell);
       x.hp = x.maxhp = m0.hp; x.aa = d.aa[0]; x.as0 = d.as; x.armor = d.armor; x.mr = d.mr; x.crit = d.crit; x.critdmg = d.critdmg; x.range = d.range; x.front = w.second >= 14; x.atkT = 0.2f * rng.uni(); occ |= 1ull << x.cell; n++;
     }
@@ -295,7 +303,7 @@ class Combat {
     int k = tank ? 0 : 1; UnitDef &d = sdef[k]; d.role = tank ? TANK : FIGHTER; d.script = 0; d.mana = 0; d.cast = 0.5f;
     U &x = u[n]; std::memset((void *)&x, 0, sizeof x);
     x.d = &d; x.side = side; x.alive = x.summon = true; x.cell = (occ >> cell & 1) ? freeNear(cell) : cell; x.hp = x.maxhp = hp; x.aa = ad; x.adm = x.apm = x.mul = 1;
-    x.as0 = as; x.armor = x.mr = res; x.crit = 0.25f; x.critdmg = 1.4f; x.range = range; x.tgt = x.venomSrc = -1; x.role = d.role;
+    x.as0 = as; x.armor = x.mr = res; x.crit = 0.25f; x.critdmg = 1.4f; x.range = range; x.tgt = x.venomSrc = x.burnSrc = -1; x.role = d.role;
     occ |= 1ull << x.cell; return n++;
   }
 
@@ -318,6 +326,7 @@ class Combat {
     if (x.nb == 10) { int k = 0; for (int i = 1; i < 10; i++) if (x.buf[i].t < x.buf[k].t) k = i; x.buf[k] = {s, v, dur}; return; }
     x.buf[x.nb++] = {s, v, dur};
   }
+  void fading(U &x, int s, float v, float dur) { addBuff(x, s, v * 0.5f, dur * 0.5f); addBuff(x, s, v * 0.25f, dur); }      // decays to nothing over its length: three quarters, then a quarter
   float AD(const U &x) const { float b = x.ad + buff(x, S_AD); return 1 + (b > 0 ? b * x.adm : b); }      // multipliers apply to bonus damage only
   float AP(const U &x) const { float b = x.ap + buff(x, S_AP); return 1 + (b > 0 ? b * x.apm : b); }
   float A(const U &x, float v) const { return v * AD(x) * x.mul; }
@@ -349,7 +358,7 @@ class Combat {
   void shredMR(U &b, float v, float d) { b.shred = std::max(b.shredT > 0 ? b.shred : 0.f, v); b.shredT = std::max(b.shredT, d); }
   void slowIt(U &b, float v, float d) { int k; if (proc(b, P_MITTENS, &k)) return; b.slow = std::max(b.slowT > 0 ? b.slow : 0.f, v); b.slowT = std::max(b.slowT, d); }
   void weaken(U &b, float v, float d) { b.weak = v; b.weakT = std::max(b.weakT, d); }
-  void burn(U &b, float d, float pct = 0.01f) { int k; if (proc(b, P_MITTENS, &k)) return; b.burnP = std::max(b.burnT > 0 ? b.burnP : 0.f, pct); b.burnT = std::max(b.burnT, d); b.woundT = std::max(b.woundT, d); }
+  void burn(int src, U &b, float d, float pct = 0.01f) { int k; if (proc(b, P_MITTENS, &k)) return; if (b.burnT <= 0 || src >= 0) b.burnSrc = src; b.burnP = std::max(b.burnT > 0 ? b.burnP : 0.f, pct); b.burnT = std::max(b.burnT, d); b.woundT = std::max(b.woundT, d); }
   void venomAdd(int i, int j, float v, float dur) { U &b = u[j]; if (!b.alive) return; b.venom += v; b.venomR = std::max(b.venomR, 1.f) ; b.venomR = dur; b.venomSrc = i; }
   float enc(const U &x) const { return has(x, TS_ENCORE) ? T[x.side][TS_ENCORE][0] : 0.f; }
   bool edm(const U &x) const { return has(x, TS_EDM); }
@@ -392,6 +401,12 @@ class Combat {
     }
     return c;
   }
+  // First enemy a shot fired at e runs into.
+  int firstHit(int i, int e) { int o[MAX_UNITS], c = lineOf(i, e, 15, o, 0.5f), b = e; for (int q = 1; q < c; q++) if (dist(i, o[q]) < dist(i, b)) b = o[q]; return b; }
+  // Adjacent enemies on the side of the unit that faces its target.
+  int halfCircle(int i, int tg, int *out) { const Hex &H = hex(); float dx = H.x[u[tg].cell] - H.x[u[i].cell], dy = H.y[u[tg].cell] - H.y[u[i].cell]; int o[MAX_UNITS], c = inRange(u[i].cell, 1, 1 - u[i].side, o, tg), k = 0; for (int q = 0; q < c; q++) if ((H.x[u[o[q]].cell] - H.x[u[i].cell]) * dx + (H.y[u[o[q]].cell] - H.y[u[i].cell]) * dy > -0.01f) out[k++] = o[q]; return k; }
+  // Land on the far side of an enemy.
+  void behind(int i, int j) { U &x = u[i]; const Hex &H = hex(); uint64_t m = H.neigh[u[j].cell] & ~occ; int from = x.cell, best = -1; float bd = -1; while (m) { int c = __builtin_ctzll(m); m &= m - 1; float dx = H.x[c] - H.x[from], dy = H.y[c] - H.y[from], d = dx * dx + dy * dy; if (d > bd) { bd = d; best = c; } } if (best >= 0) moveTo(x, best); x.tgt = j; }
   void dashTo(int i, int j) { U &x = u[i]; if (dist(i, j) <= 1) { x.tgt = j; return; } uint64_t m = hex().neigh[u[j].cell] & ~occ; if (m) { int best = -1, bd = 99; uint64_t w = m; while (w) { int c = __builtin_ctzll(w); w &= w - 1; int d = hex().dist[c][x.cell]; if (d < bd) { bd = d; best = c; } } moveTo(x, best); } x.tgt = j; }
   int countAlive(int side) const { int c = 0; for (int i = 0; i < n; i++) c += u[i].alive && u[i].side == side; return c; }
   Over &over(int kind, int src, int tgt, float v, float interval, int times, int dmg = MAGIC, int fl = F_AB) {
@@ -400,9 +415,9 @@ class Combat {
     o.kind = (int8_t)kind; o.mode = M_FIXED; o.src = (int16_t)src; o.tgt = (int16_t)tgt; o.cell = -1; o.v = v; o.interval = interval; o.next = t + interval; o.left = times; o.dmg = (int8_t)dmg; o.flags = (int8_t)fl; o.pct = 1; o.radius = 1; return o;
   }
   // A volley of equal hits over `dur` seconds, a share on the main target and the rest spread nearby.
-  void volley(int i, int tg, int hits, float v, int type, float dur, float share, int radius, float pen = 0) {
+  Over &volley(int i, int tg, int hits, float v, int type, float dur, float share, int radius, float pen = 0) {
     dur = std::max(0.25f, u[i].d->anim - u[i].d->cast);
-    Over &o = over(O_HIT, i, tg, v, dur / hits, hits, type); o.mode = share < 1 ? M_SPREAD : M_CURRENT; o.pct = share; o.radius = (int8_t)radius; o.pen = pen; o.next = t; u[i].busy = std::max(u[i].busy, dur);
+    Over &o = over(O_HIT, i, tg, v, dur / hits, hits, type); o.mode = share < 1 ? M_SPREAD : M_CURRENT; o.pct = share; o.radius = (int8_t)radius; o.pen = pen; o.next = t; u[i].busy = std::max(u[i].busy, dur); return o;
   }
   void runOvers() {
     for (int q = 0; q < no;) {
@@ -416,10 +431,10 @@ class Combat {
             int j = o.tgt;
             if (j < 0 || !u[j].alive) { if (o.mode == M_FIXED) { drop = true; break; } j = prim(o.src); o.tgt = (int16_t)j; if (j < 0) { drop = true; break; } }
             if (o.mode == M_SPREAD && rng.uni() > o.pct) { c = inRange(u[j].cell, o.radius, 1 - s.side, out, j); if (c) j = out[rng.below(c)]; }
-            s.shred0 = o.pen; hit(o.src, j, o.v, o.dmg, o.flags); s.shred0 = 0; break; }
+            s.shred0 = o.pen; hit(o.src, j, o.v, o.dmg, o.flags); s.shred0 = 0; if (o.rend > 0) u[j].armor = std::max(0.f, u[j].armor - o.rend); break; }
           case O_HEAL: if (u[o.tgt].alive) heal(o.tgt, o.v); else drop = true; break;
           case O_MANA: if (u[o.tgt].alive) gainMana(u[o.tgt], o.v); break;
-          case O_AURA: if (!s.alive) { drop = true; break; } aoe(o.src, s.cell, o.radius, o.v, o.dmg, -1, o.flags); break;
+          case O_AURA: { const U &at = o.tgt >= 0 ? u[o.tgt] : s; if (!at.alive) { drop = true; break; } aoe(o.src, at.cell, o.radius, o.v, o.dmg, -1, o.flags); break; }      // around the caster, or around the ally it was given to
           case O_ZONE: aoe(o.src, o.cell, o.radius, o.v, o.dmg, -1, o.flags); break;
           case O_SPLITZONE: c = inRange(o.cell, o.radius, 1 - s.side, out); for (int k = 0; k < c; k++) hit(o.src, out[k], o.v / c, o.dmg, o.flags); break;
         }
@@ -430,9 +445,10 @@ class Combat {
 
   void raise(int s, int cell) {           // Pentakill: a ghoul, or the Iron Maiden for the first at seven
     static const float gh[8] = {300, 300, 300, 400, 500, 650, 800, 800}, ga[8] = {25, 25, 37.5f, 56.25f, 85, 110, 140, 140}, mh[8] = {1000, 1000, 1200, 1300, 1750, 2500, 3000, 3000}; int g = std::min(7, std::max(0, stage[s])); bool big = tcount[s][TS_PENTAKILL] >= 7 && !maiden[s];
-    int z = big ? summon(s, cell, mh[g], 140, 1.3f, 1, 50, false) : summon(s, cell, gh[g], ga[g], 0.7f, 1, 20, false); if (big) maiden[s] = 1; else if (z >= 0) { addBuff(u[z], S_AS, 1.5f, 2); addBuff(u[z], S_AS, 0.75f, 4); }
+    int z = big ? summon(s, cell, mh[g], 140, 1.3f, 1, 50, false) : summon(s, cell, gh[g], ga[g], 0.7f, 1, 20, false); if (big) maiden[s] = 1; else if (z >= 0) { fading(u[z], S_AS, 3, 4); }
   }
   void teamTick(int s) {
+    if (vlad[s] >= 0 && T[s][TS_CLASSICAL] && u[vlad[s]].alive) for (int j = 0; j < n; j++) { U &e = u[j]; if (e.alive && e.side != s && (e.burnT > 0 || e.woundT > 0 || e.shredT > 0 || e.sunderT > 0 || e.slowT > 0 || e.weakT > 0 || e.vulnT > 0)) e.capT = std::max(e.capT, u[vlad[s]].d->p[7][u[vlad[s]].star]); }      // Vladimir captivates the debuffed
     auto at = [&](float q) { return t + 1e-4f >= q && t + 1e-4f < q + DT; }; auto every = [&](float p) { int a = (int)((t + DT) / p + 1e-3f), b = (int)(t / p + 1e-3f); return a != b; }; int foe = 1 - s;
     if (prism[s] >> TS_KDA & 1 && T[s][TS_KDA] && every(2.5f)) ascend(s);
     if (prism[s] >> TS_PENTAKILL & 1 && T[s][TS_PENTAKILL] && every(1.f)) for (int j = 0; j < n; j++) if (u[j].alive) { if (u[j].side == foe) { u[j].hp -= 0.12f * u[j].maxhp; if (u[j].hp <= 0) die(j, -1); } else heal(j, 0.10f * u[j].maxhp); }
@@ -476,9 +492,10 @@ class Combat {
   float hit(int ai, int bi, float v, int type, int fl) {
     U &a = u[ai], &b = u[bi]; if (!b.alive || v <= 0) return 0;
     int k; bool crit = false; if (proc(b, P_ZHONYA, &k) && b.ps[k] > 0 && b.age - b.ps[k] < b.pv[k][1]) return 0;      // invulnerable
-    if (!(fl & (F_BOUNCE | F_DOT)) && ((fl & F_ATK) || a.prec > 0) && rng.uni() < a.crit + buff(a, S_CRIT)) { crit = true; v *= a.critdmg + std::max(0.f, a.crit - 1) * 0.5f; }
+    if (!(fl & (F_BOUNCE | F_DOT)) && ((fl & F_ATK) || a.prec > 0) && rng.uni() < a.crit + buff(a, S_CRIT)) { crit = true; v *= a.critdmg + std::max(0.f, a.crit - 1) * 0.5f; if (a.d->script == SAMIRA) captivate(ai, bi, a.d->p[3][a.star]); }
     if (crit && proc(a, P_ERENEGADE, &k) && rng.uni() < a.pv[k][0]) v *= 1 + a.pv[k][1] / a.critdmg;
     if (const CMod *c = fxOf(b.side, FX_SACRIFICE)) if (dummyIx[b.side] >= 0 && u[dummyIx[b.side]].alive && dummyIx[b.side] != bi) { (void)c; return hit(ai, dummyIx[b.side], v, type, fl | F_BOUNCE); }
+    if (a.echo > 0) v *= a.echo;
     float raw = v, amp = a.amp + buff(a, S_AMP) + a.captDA + late() - (a.weakT > 0 ? a.weak : 0);
     if (b.role == TANK) amp += procSum(a, P_GSLAYER, 0);
     for (int q = 0; q < a.np; q++) if (a.procs[q] == P_STRIKER) { if (crit) { a.ps[q] = std::min(a.pv[q][1], a.ps[q] + 1); a.c[5] = 5; } amp += a.c[5] > 0 ? a.ps[q] * a.pv[q][0] : 0; }
@@ -509,13 +526,14 @@ class Combat {
     if (vamp > 0 && a.alive) heal(ai, v * vamp);
     if (float g = procSum(a, P_GUNBLADE, 0)) { int al = lowestAlly(ai, true); if (al >= 0) heal(al, v * g); if (const CMod *c = fxOf(a.side, FX_GUNHEAL)) { int se = -1; float f = 2; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == a.side && j != ai && j != al && u[j].hp / u[j].maxhp < f) { f = u[j].hp / u[j].maxhp; se = j; } if (se >= 0) heal(se, v * g * c->v1); } }
     if (const float *q = T[a.side][TS_PRODIGY]) if ((fl & F_AB) && q[0] > 0 && a.alive && has1(a, TS_PRODIGY)) { int al = lowestAlly(ai); if (al >= 0) heal(al, v * q[0]); }
-    if (a.tango) burn(b, 3);      // Tango: both partners burn and wound
+    if (a.tango) burn(ai, b, 3);      // Tango: both partners burn and wound
     if (a.d->script == MEL && tcount[a.side][TS_RNB] >= 2) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == a.side && u[j].d->script == RELL) heal(j, v * T[a.side][TS_RNB][2]);
     if (T[a.side][TS_ROCK] && has1(a, TS_ROCK) && tcount[a.side][TS_ROCK] >= 4 && idol[a.side] >= 0) { heal(idol[a.side], v * T[a.side][TS_ROCK][0]); u[idol[a.side]].c[0] += v; }
-    if (b.role == TANK && b.manamax > 0) gainMana(b, std::min(42.5f, 0.01f * pre + 0.03f * v), true);
+    if (b.role == TANK && b.manamax > 0) gainMana(b, std::min(50.f, 0.01f * pre + 0.03f * v), true);
+    if (a.d->script == ZERI && a.top && !(a.robbed >> bi & 1)) { a.robbed |= 1u << bi; float s = a.d->p[4][a.star]; b.ad -= s; a.ad += s; }      // her bats visit each enemy once
     if (T[a.side][TS_COLLAB]) inspire(a); if (T[b.side][TS_COLLAB]) inspire(b);
     for (int q = 0; q < a.np; q++) { const float *pv = a.pv[q]; switch (a.procs[q]) {
-      case P_BURN: burn(b, pv[0], pv[1]); break; case P_VOID: shredMR(b, pv[0], pv[1]); break; case P_LW: sunder(b, pv[0], pv[1]); break;
+      case P_BURN: burn(ai, b, pv[0], pv[1]); break; case P_VOID: shredMR(b, pv[0], pv[1]); break; case P_LW: sunder(b, pv[0], pv[1]); break;
       case P_BLIGHT: if (type == MAGIC && (!(fl & F_DOT) || b.age >= b.blightT)) { if (fl & F_DOT) b.blightT = b.age + pv[2]; if (b.mr > 0) b.mr = std::max(0.f, b.mr - pv[0]); else gainMana(a, pv[1]); } break;
       case P_ECLASSIC: if (fl & F_AB) captivate(ai, bi, pv[0]); break; case P_COLLECTOR: if (b.alive && b.hp > 0 && b.hp < pv[0] * b.maxhp && !b.summon) b.hp = 0; break;
       case P_WITSEND: if (type == MAGIC) heal(ai, v * pv[1]); break; default: break; } }
@@ -593,7 +611,7 @@ class Combat {
   void kdaPulse(int i) {
     U &x = u[i]; const float *v = T[x.side][TS_KDA]; int c = tcount[x.side][TS_KDA]; float k = kdaBoost(x.side);
     if (c >= 5) shield(i, v[1] * k * x.maxhp, v[2]);
-    if (c >= 7) { addBuff(x, S_AS, v[3] * k * 0.5f, v[4] * 0.5f); addBuff(x, S_AS, v[3] * k * 0.25f, v[4]); }      // decays to nothing: three quarters for the first half, one quarter after
+    if (c >= 7) fading(x, S_AS, v[3] * k, v[4]);
     bool lead = true; for (int j = 0; j < i; j++) lead &= !(u[j].alive && u[j].side == x.side && has1(u[j], TS_KDA));
     if (lead && c >= 13) for (int j = 0; j < n; j++) if (u[j].side != x.side) stun(j, v[6]);
     if (lead && c >= 15) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side) over(O_HIT, i, j, v[7] * u[j].maxhp / v[8], 1, (int)v[8], MAGIC, F_DOT);
@@ -604,10 +622,10 @@ class Combat {
     U &x = u[i]; const Hex &H = hex(); auto dec = [](float &v) { if (v > 0) v -= DT; };
     float prev = x.age; x.age += DT; auto every = [&](float p) { return (int)(x.age / p + 1e-3f) != (int)(prev / p + 1e-3f); };
     dec(x.shieldT); if (x.shieldT <= 0) x.shield = 0;
-    dec(x.woundT); dec(x.sunderT); dec(x.shredT); dec(x.slowT); dec(x.weakT); dec(x.vulnT); dec(x.untT); dec(x.immT); dec(x.lockT); if (x.lockSh && x.castT <= 0 && x.shield <= 0) { x.lockT = 0; x.lockSh = false; } if (x.c[5] > 0) { x.c[5] -= DT; if (x.c[5] <= 0) for (int q = 0; q < x.np; q++) if (x.procs[q] == P_STRIKER) x.ps[q] = 0; }
+    dec(x.woundT); dec(x.sunderT); dec(x.shredT); dec(x.slowT); dec(x.weakT); dec(x.vulnT); dec(x.untT); dec(x.immT); dec(x.lockT); dec(x.onhitT); if (x.grownT > 0) { dec(x.grownT); if (x.grownT <= 0) { x.maxhp -= x.grown; x.hp = std::min(x.hp, x.maxhp); x.grown = 0; } } if (x.lockSh && x.castT <= 0 && x.shield <= 0) { x.lockT = 0; x.lockSh = false; } if (x.c[5] > 0) { x.c[5] -= DT; if (x.c[5] <= 0) for (int q = 0; q < x.np; q++) if (x.procs[q] == P_STRIKER) x.ps[q] = 0; }
     for (int k = 0; k < x.nb;) { x.buf[k].t -= DT; if (x.buf[k].t <= 0) x.buf[k] = x.buf[--x.nb]; else k++; }
     if (x.capT > 0) { x.capT -= DT; capSec[1 - x.side] += DT; if (const float *v = T[1 - x.side][TS_CLASSICAL]) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side && has1(u[j], TS_CLASSICAL)) u[j].captDA += v[1] * DT / v[2]; }
-    if (x.burnT > 0) { x.burnT -= DT; x.hp -= x.burnP * x.maxhp * DT; if (x.hp <= 0) { die(i, -1); if (!x.alive) return; } }
+    if (x.burnT > 0) { x.burnT -= DT; float d = x.burnP * x.maxhp * DT, k = std::min(d, x.shield); x.shield -= k; x.hp -= d - k; x.taken += d; if (x.burnSrc >= 0) { x.hurtBy |= 1u << x.burnSrc; u[x.burnSrc].dealt += d; dmgSum[1 - x.side] += d; } if (x.hp <= 0) { die(i, x.burnSrc); if (!x.alive) return; } }
     if (x.venom > 0.5f && every(0.5f)) { float d = std::min(x.venom, x.venom / std::max(1.f, x.venomR * 0.5f) * 0.5f + 1); x.venom -= d; if (x.venomSrc >= 0) { hit(x.venomSrc, i, d, MAGIC, F_AB | F_DOT); if (!x.alive) return; } }
     bool second = every(1.f); gainMana(x, x.regen * DT);
     if (x.tm) for (int b = 0; b < ntm[x.side]; b++) if (x.tm >> b & 1) { const TMod &m = tmods[x.side][b]; if (m.kind == CM_STAT) { if (prevBelow(x.age, m.a)) addStat(x, m.stat, m.v); } else if (every((float)std::max(1, m.stat / 100)) && (m.a >= 0 ? x.age <= m.a + 0.05f : x.age >= 0.95f - m.a)) addStat(x, m.stat % 100, m.v); }      // growth up to a time, or from a time when it is negative
@@ -625,7 +643,7 @@ class Combat {
       case P_DAWN: case P_DUSK: { int z; bool both = proc(x, x.procs[q] == P_DAWN ? P_DUSK : P_DAWN, &z); if (every(both ? v[0] * 0.5f : v[0])) { int o[MAX_UNITS], c = inRange(x.cell, 1, 1 - x.side, o); for (int k = 0; k < c; k++) { float &r = x.procs[q] == P_DAWN ? u[o[k]].armor : u[o[k]].mr; float st = std::min(std::max(r, 0.f), v[1]); r -= st; (x.procs[q] == P_DAWN ? x.armor : x.mr) += st; if (x.procs[q] == P_DUSK) hit(i, o[k], x.mr * v[2] * (1 + 0.15f * stage[x.side]), MAGIC, F_DOT); } if (x.procs[q] == P_DAWN) heal(i, x.armor * v[2] * stage[x.side]); } break; }
       case P_PACT: if (x.bind >= 0 && every(v[0])) shield(x.bind, v[1] * 100 * AP(x), 5); break;
       case P_EFRONT: if (every(v[0])) x.ps[q] = 1; break;
-      case P_SUNFIRE: if (every(v[1])) { int o[MAX_UNITS], c = inRange(x.cell, 2, 1 - x.side, o); int best = -1; for (int k = 0; k < c; k++) if (best < 0 || u[o[k]].burnT < u[best].burnT) best = o[k]; if (best >= 0) burn(u[best], v[0], v[2]); } break;
+      case P_SUNFIRE: if (every(v[1])) { int o[MAX_UNITS], c = inRange(x.cell, 2, 1 - x.side, o); int best = -1; for (int k = 0; k < c; k++) if (best < 0 || u[o[k]].burnT < u[best].burnT) best = o[k]; if (best >= 0) burn(i, u[best], v[0], v[2]); } break;
       case P_IONIC: if (second) { int o[MAX_UNITS], c = inRange(x.cell, 2, 1 - x.side, o); for (int k = 0; k < c; k++) shredMR(u[o[k]], v[0], 1.2f); } break;
       case P_EVENSHROUD: if (second) { int o[MAX_UNITS], c = inRange(x.cell, (int)v[3], 1 - x.side, o); for (int k = 0; k < c; k++) sunder(u[o[k]], v[0], 1.2f); } break;
       case P_GARGOYLE: if (second) { int c = 0; for (int k = 0; k < n; k++) c += u[k].alive && u[k].side != x.side && u[k].tgt == i; x.armor += (c - x.ps[q]) * v[0]; x.mr += (c - x.ps[q]) * v[0]; x.ps[q] = (float)c; } break;
@@ -642,6 +660,7 @@ class Combat {
     { int k; if (proc(x, P_FISHBONES, &k) && x.atkT <= 0) { int o[MAX_UNITS], c = inRange(x.cell, x.range, 1 - x.side, o); if (c) x.tgt = o[rng.below(c)]; } }
 
     if (x.tgt >= 0 && (!u[x.tgt].alive || u[x.tgt].untT > 0 || H.dist[x.cell][u[x.tgt].cell] > x.range)) x.tgt = -1;
+    if (x.tgt < 0 && !x.summon && !x.hero && x.natk > 0 && hops(x)) { int j = nearest(i); if (j >= 0) dashTo(i, j); x.tgt = -1; }
     if (x.tgt < 0) {
       int bd = 99, b = -1; float bt = 0;
       for (int j = 0; j < n; j++) {
@@ -651,6 +670,7 @@ class Combat {
         if (d < bd || (d == bd && w > bt)) { bd = d; b = j; bt = w; }
       }
       x.tgt = b; if (b >= 0 && !x.summon && !x.hero) champNewTarget(i);
+      if (b < 0 && x.manamax > 0 && x.mana >= x.manamax) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side && u[j].untT > 0 && misty(u[j]) && H.dist[x.cell][u[j].cell] <= x.range) { startCast(i); return; }      // abilities still reach those who hide from attacks
     }
     if (x.tgt >= 0) {
       if (x.manamax > 0 && x.mana >= x.manamax) { startCast(i); return; }
@@ -670,7 +690,7 @@ class Combat {
   }
   void startCast(int i) {
     U &x = u[i]; float spent = x.manamax; x.spent += spent; { int k; if (proc(x, P_EPRODIGY, &k)) gainHp(x, x.maxhp * x.pv[k][0] * std::floor(spent / x.pv[k][1])); if (proc(x, P_EMANAGER, &k)) for (int j = 0; j < n; j++) if (j != i && u[j].alive && u[j].spot && u[j].side == x.side) gainMana(u[j], x.pv[k][0] * spent); }
-    x.mana = std::min(x.manamax * 0.9f, std::max(0.f, x.mana - x.manamax)); x.castT = x.d->cast; x.lockT = std::max(0.1f, x.d->lock); x.lockSh = x.d->lockShield; { int k; if (proc(x, P_DAWNCORE, &k)) x.manamax = std::max(x.pv[k][2], x.manamax * (1 - x.pv[k][1])); if (proc(x, P_LICH, &k)) x.lichT = 1; if (proc(x, P_MANAZANE, &k) && !x.ps[k]) { x.ps[k] = 1; over(O_MANA, i, i, x.pv[k][0] / 10, x.pv[k][1] / 10, 10); } for (int j = 0; j < n; j++) if (u[j].alive && u[j].bind == i && proc(u[j], P_PACT, &k)) gainMana(u[j], 10); }
+    x.mana = std::min(x.manamax * 0.9f, std::max(0.f, x.mana - x.manamax)); x.castT = x.d->cast; x.lockT = std::max(0.1f, x.d->lock); x.lockSh = x.d->lockShield; if (!x.summon && !x.hero) champStart(i); { int k; if (proc(x, P_DAWNCORE, &k)) x.manamax = std::max(x.pv[k][2], x.manamax * (1 - x.pv[k][1])); if (proc(x, P_LICH, &k)) x.lichT = 1; if (proc(x, P_MANAZANE, &k) && !x.ps[k]) { x.ps[k] = 1; over(O_MANA, i, i, x.pv[k][0] / 10, x.pv[k][1] / 10, 10); } for (int j = 0; j < n; j++) if (u[j].alive && u[j].bind == i && proc(u[j], P_PACT, &k)) gainMana(u[j], 10); }
     if (const CMod *c = has1(x, TS_IONIC) ? fxOf(x.side, FX_HEARTS) : nullptr) for (heartMana[x.side] += spent; heartMana[x.side] >= c->v1; heartMana[x.side] -= c->v1) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == x.side && has1(u[j], TS_IONIC)) shield(j, c->v2 * u[j].maxhp, c->v3);
     for (int j = 0; j < n; j++) { if (!u[j].alive || u[j].side == x.side || dist(i, j) > 2) continue; if (float k = procSum(u[j], P_IONIC, 1)) { hit(j, i, k * spent, MAGIC, F_DOT); if (!x.alive) return; } }
   }
@@ -699,6 +719,7 @@ class Combat {
     if (!replaced) hit(i, b, x.aa * AD(x), PHYS, F_ATK);
     if (x.d->script == M_DRAGON && x.alive) { int o[MAX_UNITS], c = coneOf(i, b, x.range + 1.f, o); for (int q = 1; q < c; q++) hit(i, o[q], x.aa * AD(x), PHYS, F_ATK | F_BOUNCE); }      // splashes behind the target; the size is a guess
     if (!x.alive) return;
+    if (x.onhitT > 0) hit(i, b, x.onhit, MAGIC, F_DOT);
     if (!(replaced && !x.summon && !x.hero && x.d->script == ASHE)) gainMana(x, before);      // no mana from her flurries
     for (int q = 0; q < x.np; q++) { const float *v = x.pv[q]; switch (x.procs[q]) {
       case P_KRAKEN: if (x.ps[q] < v[2]) { x.ps[q]++; x.ad += v[0]; if (x.ps[q] >= v[2]) x.asb += v[1]; } break;
@@ -737,7 +758,7 @@ class Combat {
       case SETT: hit(i, tg, A(x, 380 * k), PHYS, F_AB); if (u[tg].alive && u[tg].hp < 0.15f * u[tg].maxhp) { u[tg].hp = 0; die(tg, i); } break;
       case RENEKTON: aoe(i, x.cell, 1, A(x, 170 * k), PHYS); heal(i, 0.1f * x.maxhp); break;
       case LILLIA: x.c[0]++; heal(i, 0.08f * x.maxhp); aoe(i, x.cell, 1, M(x, 170 * k), MAGIC); break;
-      case ANNIE: c = coneOf(i, tg, 4, o); for (int q = 0; q < c; q++) { burn(u[o[q]], 4); hit(i, o[q], M(x, 190 * k), MAGIC, F_AB); } break;
+      case ANNIE: c = coneOf(i, tg, 4, o); for (int q = 0; q < c; q++) { burn(i, u[o[q]], 4); hit(i, o[q], M(x, 190 * k), MAGIC, F_AB); } break;
       case ELISE: for (int z = 0; z < 4; z++) { int j = z ? -1 : tg; if (z) for (int q = 0; q < n; q++) if (u[q].alive && u[q].side != x.side && u[q].hp < 0.4f * u[q].maxhp && (j < 0 || u[q].hp < u[j].hp)) j = q; if (j < 0) break; hit(i, j, M(x, 250 * k), MAGIC, F_AB); if (u[j].alive) break; } break;
       case KENNEN: { int before = x.kills; c = nearestN(i, x.cell, 3, o, 1 - x.side); for (int q = 0; q < c; q++) { hit(i, o[q], M(x, 120 * k), MAGIC, F_AB); hit(i, o[q], (20 + 12 * x.c[0]) * k, TRUE_DMG, F_AB); } x.c[0] += x.kills - before; break; }
       default: break;

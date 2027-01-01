@@ -1,26 +1,7 @@
 {
-"source": "published damage per second (tftraits.com, patch 19.2) against build/dps, square root of the ratio",
+"source": "published damage per second (tftraits.com, patch 19.2) against build/dps raw, square root of the ratio",
 "fit": {
-"DA_Zeri19": 0.316,
-"DA_Kayn19": 0.177,
-"DA_Ziggs19": 0.16,
-"DA_Yasuo19": 0.156,
-"DA_Seraphine19_Indie": 0.151,
-"DA_Locke19": 0.147,
-"DA_Syndra19": 0.147,
-"DA_AkaliKDA19": 0.138,
-"DA_Qiyana19": 0.138,
-"DA_Yone19": 0.123,
-"DA_Yuumi19": 0.121,
-"DA_Mordekaiser19": -0.097,
-"DA_Lucian19": -0.115,
-"DA_Gnar19": -0.118,
-"DA_Teemo19": -0.125,
-"DA_Varus19": -0.13,
-"DA_Smeech19": -0.144,
-"DA_Vladimir19": -0.153,
-"DA_Sona19": -0.163,
-"DA_LeeSin19": -0.165,
-"DA_Jhin19": -0.174
+"DA_Teemo19": -0.117,
+"DA_Gnar19": -0.144
 }
 }

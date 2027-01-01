@@ -1,9 +1,10 @@
-import re,html,glob,json,collections
-M=json.load(open('/home/user/investor-council/tft-coach/data/set19.json')); names={}
+import re,html,glob,json,collections,os
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')+'/'
+M=json.load(open(R+'data/set19.json')); names={}
 for u in M['units']: names.setdefault(u['name'].split(' (')[0],u['id'])
 alias={'K/DA Akali':'DA_AkaliKDA19','True Damage Akali':'DA_Akali_TrueDamage19'}; it={i['name'].lower():i['id'] for i in M['items'] if i['kind']==1}
 mine=collections.defaultdict(dict); base={}
-for l in open('/home/user/investor-council/tft-coach/build/dpsi.txt'): a=l.split(); mine[a[0]][a[1]]=float(a[3]); base[a[0]]=float(a[2])
+for l in open(R+'build/dpsi.txt'): a=l.split(); mine[a[0]][a[1]]=float(a[3]); base[a[0]]=float(a[2])
 D=collections.defaultdict(list); rho=[]
 for f in glob.glob('/tmp/claude-0/s/076394375056/scratchpad/web/ch/*.html'):
     s=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?is)<(script|style|svg)\b.*?</\1>',' ',open(f).read())))); n=re.search(r'Champions / (.+?) \1',s); d=re.search(r'([\d,]+) DPS ?★',s); k=re.search(r'in DPS, with no other item\. (.*?) Builds by level',s)

@@ -1,8 +1,9 @@
-import re,html,glob,json,collections,statistics as st
-M=json.load(open('/home/user/investor-council/tft-coach/data/set19.json')); names={}
+import re,html,glob,json,collections,statistics as st,os
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')+'/'
+M=json.load(open(R+'data/set19.json')); names={}
 for u in M['units']: names.setdefault(u['name'].split(' (')[0],u['id'])
 it={i['name'].lower():i['id'] for i in M['items'] if i['kind']==1}; mine=collections.defaultdict(dict)
-for l in open('/home/user/investor-council/tft-coach/build/tank.txt'): a=l.split(); mine[a[0]][a[1]]=float(a[2])
+for l in open(R+'build/tank.txt'): a=l.split(); mine[a[0]][a[1]]=float(a[2])
 R=[]; D=collections.defaultdict(list)
 for f in glob.glob('/tmp/claude-0/s/076394375056/scratchpad/web/ch/*.html'):
     s=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?is)<(script|style|svg)\b.*?</\1>',' ',open(f).read())))); n=re.search(r'Champions / (.+?) \1',s); d=re.search(r'([\d,]+) effective health ?★',s); k=re.search(r'in effective health, with no other item\. (.*?) Builds by level',s)

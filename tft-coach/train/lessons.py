@@ -1,72 +1,62 @@
-"""What the trained AI does, and what happens when one seat is forced to break a habit."""
-import argparse, json, os
-import numpy as np
-import torch
-from sim import *
-from coach import Brain
+"""Run the study tool for normal play and for each habit, then print what matters for writing lessons.
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+usage: python train/lessons.py [--games 600] [--procs 4] [--rules base,randaug,...]
+Uses the exported network in web/, so run web/export_web.py first. Results go to runs/study/RULE.json.
+"""
+import argparse, json, os, subprocess
+from concurrent.futures import ThreadPoolExecutor
 
-
-def rules():
-    """name -> function(info rows) giving (forbidden actions, forced action or -1). Applied to seat 0 only."""
-    I = {k: i for i, k in enumerate(INFO)}; st = lambda x: x[:, I["stage"]] * 10 + x[:, I["round"]]; g = lambda x: x[:, I["gold"]]; none = lambda x: np.full(len(x), -1)
-    def forbid(f, acts): return lambda x: ([(a, f(x)) for a in acts], none(x))
-    def spend(x): r = none(x); r[(st(x) >= 21) & (g(x) >= 12)] = A_ROLL; return [], r                # roll every coin instead of saving
-    def rush(x): r = none(x); r[(st(x) >= 21) & (g(x) >= 4) & (x[:, I["level"]] < 10)] = A_XP; return [], r
-    return {"base": lambda x: ([], none(x)), "norollbefore32": forbid(lambda x: st(x) < 32, [A_ROLL]), "norollbefore41": forbid(lambda x: st(x) < 41, [A_ROLL]), "noroll": forbid(lambda x: st(x) > 0, [A_ROLL]), "noxp": forbid(lambda x: st(x) > 0, [A_XP]),
-            "save50": forbid(lambda x: (st(x) >= 31) & (g(x) < 54), [A_ROLL, A_XP]), "spend": spend, "rush": rush}
-
-
-def play(B, games, seed, rule=None, temp=1.3, record=False):
-    e = Env(B.S, games, seed); place = np.zeros((games, 8)); rec = {}; last = None; hero = np.arange(e.N) % 8 == 0
-    while True:
-        on = e.observe()
-        if not on.any(): break
-        inf = e.info(); i = np.nonzero(on)[0]; lg, _ = B.logits(e, i)
-        if rule:
-            h = np.nonzero(hero[i])[0]
-            if len(h):
-                fb, forced = rule(inf[i[h]])
-                for a, m in fb: lg[h[m], a] = -1e9
-                k = np.nonzero(forced >= 0)[0]; k = k[e.mask[i[h[k]], forced[k]] > 0]
-        a = torch.distributions.Categorical(logits=lg * temp).sample().numpy()
-        if rule and len(h) and len(k): f = h[k]; end = (a[f] == A_END) | (forced[k] == A_XP); a[f[end]] = forced[k[end]]
-        if record:
-            key = inf[i, 0] * 10 + inf[i, 1]
-            for q in np.nonzero(a == A_END)[0]: rec[(int(i[q]), int(key[q]))] = (inf[i[q], 2], inf[i[q], 3], inf[i[q], 4], inf[i[q], 8])
-            if (inf[:, 0] * 10 + inf[:, 1]).max() > 0: last = {int(s): e.units(int(s) // 8, int(s) % 8) for s in i if a[np.searchsorted(i, s)] == A_END}; B.boards.update(last)
-        act = np.zeros(e.N, np.int32); act[i] = a; e.step(act, autoreset=False); d = e.done.reshape(-1, 8) == 1; place[d] = e.place.reshape(-1, 8)[d]
-    return place, rec
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RULES = ["base", "save50", "spend", "rush", "noxp", "noroll", "noroll32", "noroll41", "randaug", "randmake", "randgive", "holditems", "randcar", "randgoal", "stay", "noform"]
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--run", default=os.path.join(ROOT, "runs", "v1")); ap.add_argument("--games", type=int, default=400); ap.add_argument("--out", default=os.path.join(ROOT, "runs", "stats.json")); A = ap.parse_args()
-    B = Brain(os.path.join(ROOT, "data", "set19.txt"), os.path.join(ROOT, "data", "ratings19.npz"), os.path.join(A.run, "last.pt")); B.boards = {}; torch.manual_seed(0); M = B.M; out = dict(decisions=int(B.total), games=A.games)
-    place, rec = play(B, A.games, 501, record=True); pl = place.ravel(); rounds = sorted({k[1] for k in rec}); R = {}
-    for r in rounds:
-        v = np.array([(pl[s],) + tuple(x) for (s, k), x in rec.items() if k == r]); top, bot = v[:, 0] <= 2, v[:, 0] >= 6
-        R[f"{r // 10}-{r % 10}"] = dict(n=len(v), **{f"{nm}_{g}": float(v[m, c].mean()) for g, m in (("top", top), ("bot", bot), ("all", v[:, 0] > 0)) if m.sum() > 20 for nm, c in (("level", 1), ("gold", 2), ("hp", 3), ("rolls", 4))})
-    out["rounds"] = R
-    tr, ca, un = {}, {}, {}
-    for s, u in B.boards.items():
-        b = u[u[:, 2] == 1]; p = pl[s]; best = {}
-        for d, st, *_ in b: best[d] = max(best.get(d, 0), st)
-        cnt = {}
-        for d, st in best.items():
-            un.setdefault(d, []).append(p)
-            for t in M["units"][d]["traits"]: cnt[t] = cnt.get(t, 0) + (st if M["traits"][t]["stars"] else 1)
-        for t, c in cnt.items():
-            k = [n for n in M["traits"][t]["tiers"] if c >= n]
-            if k and not M["traits"][t]["unique"]: tr.setdefault((M["traits"][t]["name"], k[-1]), []).append(p)
-        it = (b[:, 3:] >= 0).sum(1); dmg = [i for i in range(len(b)) if not M["units"][b[i, 0]]["role"].endswith("Tank")]
-        if dmg: i = max(dmg, key=lambda i: (it[i], b[i, 1], M["units"][b[i, 0]]["cost"])); ca.setdefault(M["units"][b[i, 0]]["name"], []).append(p)
-    tab = lambda D, lo: sorted([[" ".join(map(str, k)) if isinstance(k, tuple) else str(k), len(v), float(np.mean(v)), float(np.mean(np.array(v) <= 4))] for k, v in D.items() if len(v) >= lo], key=lambda x: x[2])
-    N = len(B.boards); out["traits"], out["carries"], out["units"] = tab(tr, N * .01), tab(ca, N * .01), tab({M["units"][k]["name"]: v for k, v in un.items()}, N * .02)
-    out["tests"] = {}
-    for nm, f in rules().items(): p, _ = play(B, A.games, 901, f); h = p[:, 0]; out["tests"][nm] = [float(h.mean()), float(h.std() / np.sqrt(len(h))), float((h <= 4).mean())]; print(nm, [round(x, 3) for x in out["tests"][nm]], flush=True)
-    json.dump(out, open(A.out, "w"), ensure_ascii=False, indent=1)
-    print(json.dumps({k: {q: round(v, 1) for q, v in x.items() if q.startswith(("level", "gold"))} for k, x in R.items() if k in ("2-1", "2-5", "3-2", "3-5", "4-1", "4-2", "5-1")})); print("traits", out["traits"][:10]); print("carries", out["carries"][:10])
+    ap = argparse.ArgumentParser(); ap.add_argument("--games", type=int, default=600); ap.add_argument("--procs", type=int, default=4); ap.add_argument("--rules", default=",".join(RULES)); ap.add_argument("--web", default=os.path.join(R, "web")); ap.add_argument("--set", default=os.path.join(R, "data", "set19.txt")); A = ap.parse_args()
+    I = json.load(open(os.path.join(A.web, "set.json")))[0]; out = os.path.join(R, "runs", "study"); os.makedirs(out, exist_ok=True); per = 100
+
+    def run(job):
+        rule, k = job; n = A.games * (3 if rule == "base" else 1)
+        if k * per >= n: return rule, None
+        return rule, json.loads(subprocess.run([os.path.join(R, "build", "study"), A.set, os.path.join(A.web, "rate.bin"), os.path.join(A.web, "mind.bin"), str(I["hid"]), str(I["k"]), str(per), str(1000 + k * per), rule], capture_output=True, text=True, check=True).stdout)
+
+    D = {}
+    with ThreadPoolExecutor(A.procs) as ex:
+        for rule, d in ex.map(run, [(r, k) for r in A.rules.split(",") for k in range(3 * A.games // per)]):
+            if d: D.setdefault(rule, []).append(d)
+    for rule, L in D.items(): D[rule] = merge(L); json.dump(D[rule], open(os.path.join(out, rule + ".json"), "w"))
+    report(I, out)
+
+
+def merge(L):
+    n = sum(d["games"] for d in L); o = dict(rule=L[0]["rule"], games=n); o.update({k: sum(d[k] * d["games"] for d in L) / n for k in ("place", "top4", "win", "switched")})
+    o["se"] = (sum((d["se"] ** 2 + (d["place"] - o["place"]) ** 2 / max(1, d["games"])) * d["games"] ** 2 for d in L)) ** .5 / n
+    add = lambda a, b: [a[0] + b[0]] + [(x * a[0] + y * b[0]) / max(1, a[0] + b[0]) for x, y in zip(a[1:], b[1:])]
+    o["rounds"] = {b: {} for b in ("all", "top", "bottom")}; o["offered"] = {}
+    for d in L:
+        for b in o["rounds"]:
+            for k, x in d["rounds"][b].items(): o["rounds"][b][k] = add(o["rounds"][b][k], x) if k in o["rounds"][b] else x
+        for k, x in d["offered"].items(): o["offered"][k] = o["offered"].get(k, 0) + x
+        for t, v in d.items():
+            if isinstance(v, dict) and t not in ("rounds", "offered"):
+                q = o.setdefault(t, {})
+                for k, x in v.items(): q[k] = add(q[k], x) if k in q else x
+    return o
+
+
+def report(I, out):
+    D = {f[:-5]: json.load(open(os.path.join(out, f))) for f in os.listdir(out) if f.endswith(".json") and f != "all.json"}; b = D["base"]; un, tn, an, it = [u[0] for u in I["units"]], [t[0] for t in I["traits"]], I["augments"], [i[0] for i in I["items"]]
+    print("habit: average place against the same field (base %.2f, %d games)" % (b["place"], b["games"]))
+    for r, d in sorted(D.items(), key=lambda x: x[1]["place"]): print("  %-10s %.2f  costs %+.2f ± %.2f  top4 %.0f%%" % (r, d["place"], d["place"] - b["place"], 1.96 * (d["se"] ** 2 + b["se"] ** 2) ** .5, 100 * d["top4"]))
+    print("round: level/gold kept/health, top two then bottom three"); print("  " + " | ".join("%s %.1f/%.0f/%.0f vs %.1f/%.0f/%.0f" % (k, *b["rounds"]["top"][k][1:4], *b["rounds"]["bottom"][k][1:4]) for k in b["rounds"]["top"] if k in b["rounds"]["bottom"] and k < "6"))
+    tot = 8 * b["games"]; tab = lambda t, name, lo, n=14: print(t + ": " + ", ".join("%s %.0f%% %.2f" % (name(k), 100 * x[0] / tot, x[1]) for k, x in sorted(b[t].items(), key=lambda q: q[1][1]) if x[0] >= lo * tot)[:1800])
+    tab("goal", lambda k: tn[int(k)] if int(k) >= 0 else "-", .002); tab("carry", lambda k: un[int(k)], .008); tab("unlocks", str, 0); tab("locked", lambda k: un[int(k)], .003); tab("level", str, 0); tab("form", str, 0)
+    tab("trait", lambda k: tn[int(k) // 10] + " " + str(I["traits"][int(k) // 10][1][int(k) % 10]), .02)
+    print("switched target between 2-1 and 4-1: %.0f%%" % (100 * b["switched"]))
+    pick = [(b["aug"][k][0] / x, b["aug"][k][1], k, x) for k, x in b["offered"].items() if k in b["aug"] and x >= 25]
+    for z in range(3): q = sorted([p for p in pick if an[int(p[2])][1] == z], reverse=True); print("augments tier %d most picked: %s\n   least: %s" % (z, ", ".join("%s %.0f%% %.2f" % (an[int(k)][0], 100 * p, pl) for p, pl, k, x in q[:12]), ", ".join("%s %.0f%%" % (an[int(k)][0], 100 * p) for p, pl, k, x in q[-8:])))
+    by = {}
+    for k, x in b["item"].items(): by.setdefault(int(k) // 1000, []).append((x[0], it[int(k) % 1000]))
+    print("items on carries: " + " | ".join("%s: %s" % (un[int(u)], ", ".join(n for _, n in sorted(by[int(u)], reverse=True)[:4])) for u, x in sorted(b["carry"].items(), key=lambda q: -q[1][0])[:16] if int(u) in by))
 
 
 if __name__ == "__main__":

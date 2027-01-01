@@ -7,3 +7,7 @@ clean:
 web/tft.wasm: $(wildcard engine/*)
 	$(PYTHON) -m ziglang c++ -target wasm32-wasi -mexec-model=reactor -std=c++17 -O3 -ffast-math -fno-exceptions -fno-rtti -msimd128 -s -o $@ engine/wasm.cpp
 PYTHON ?= python3
+
+# Self-play study tool used by train/lessons.py
+build/study: $(wildcard engine/*)
+	$(CXX) -std=c++17 -O3 -march=native -ffast-math -Wno-attributes -o $@ engine/study.cpp

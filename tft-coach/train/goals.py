@@ -14,7 +14,7 @@ class Goals:
         self.nt = int((self.ids < 1000).sum()); self.names = [M["traits"][t]["name"] if t < 1000 else M["comps"][t - 1000]["name"] for t in self.ids]; self.ut = np.zeros((S.U + 1, S.T), np.float32); self.it = np.full(S.I + 1, -1)
         for u, x in enumerate(M["units"]): self.ut[u + 1, x["traits"]] = 1
         for i, x in enumerate(M["items"]): self.it[i + 1] = x["trait"]
-        self.tc = GLOBAL + 4 * S.U; self.gl = self.tc + 2 * S.T; self.ex = S.D - 6 - S.T - 6
+        self.tc = GLOBAL + 4 * S.U; self.gl = self.tc + 2 * S.T; self.ex = self.gl + S.T + 2 + S.ncomp + 2 * len(M["locked"])      # counted from the front, so later blocks can be added at the end
 
     def due(self, e, inf):
         """Seats at the very start of a round where the direction can change."""

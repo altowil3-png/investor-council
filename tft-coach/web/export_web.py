@@ -4,12 +4,13 @@ import numpy as np
 import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-import sys; sys.path.insert(0, os.path.join(ROOT, "train")); from net import ORDER
+import sys; sys.path.insert(0, os.path.join(ROOT, "train")); from net import ORDER, upgrade
+from sim import Set
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", default=os.path.join(ROOT, "runs", "v1")); ap.add_argument("--out", default=os.path.join(ROOT, "web")); A = ap.parse_args()
-    z = torch.load(os.path.join(A.run, "last.pt"), weights_only=False, map_location="cpu"); n = z["net"]; w = np.concatenate([n[k].float().numpy().ravel() for k in ORDER])
+    z = torch.load(os.path.join(A.run, "last.pt"), weights_only=False, map_location="cpu"); n = upgrade(z["net"], Set(os.path.join(ROOT, "data", "set19.txt")).D); w = np.concatenate([n[k].float().numpy().ravel() for k in ORDER])
     r = np.load(os.path.join(ROOT, "data", "ratings19.npz")); rt = np.concatenate([r["unit"].ravel(), r["trait"].ravel(), r["item"].ravel()]).astype(np.float32)
     w.astype(np.float16).tofile(os.path.join(A.out, "mind.bin")); rt.tofile(os.path.join(A.out, "rate.bin"))
     M = json.load(open(os.path.join(ROOT, "data", "set19.json"))); txt = open(os.path.join(ROOT, "data", "set19.txt")).read()

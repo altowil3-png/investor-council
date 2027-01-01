@@ -46,9 +46,10 @@ void dumpSeat(const Game &g, int s) {
   for (int i = 0; i < NCAR; i++) push({p.phase == PH_CAR ? g.carUnit[i] : -1, p.phase == PH_CAR ? g.carItem[i] : -1});
   Cand c[NCAND]; int k = p.phase == PH_PLAN && p.ni ? g.cands(p, c) : 0; out.push_back(k); for (int i = 0; i < k; i++) out.push_back(c[i].item); for (size_t i = 0; i < g.S->locks.size(); i++) out.push_back(p.open >> i & 1 ? 100 : (int)(100 * std::min(0.99f, g.progress(p, g.S->locks[i]))));
 }
-// One readable step: kind (1 roll, 2 level, 3 buy, 4 sell, 5 make item, 6 give it to, 7 augment, 8 reroll augment, 9 carousel, 10 formation), subject, detail.
+// One readable step: kind (1 roll, 2 level, 3 buy, 4 sell, 5 make item, 6 give it to, 7 augment, 8 reroll augment, 9 carousel, 10 formation, 11 lock, 12 remover, 13 reforger, 20 move a champion to a hex), subject, detail.
 void describe(const Game &g, int s, int a, int *d) {
   const Player &p = g.P[s]; d[0] = a == A_END ? 0 : a == A_ROLL ? 1 : a == A_XP ? 2 : a < A_UNIT0 ? 3 : a < A_ITEM0 ? (p.phase == PH_GIVE ? 6 : 4) : a < A_AUG0 ? 5 : a < A_AUGR0 ? 7 : a < A_CAR0 ? 8 : a < A_FORM0 ? 9 : a < A_LOCK ? 10 : a == A_LOCK ? 11 : 0; d[1] = d[2] = -1; if (d[0] == 6 && p.tool) { d[0] = 11 + p.tool; d[1] = p.own[a - A_UNIT0].def; d[2] = p.own[a - A_UNIT0].star; }
+  if (p.phase == PH_MOVE) { d[0] = 0; d[1] = d[2] = -1; return; } if (a >= A_HEX0 && a <= A_HEXN) { d[0] = 20; d[1] = p.own[p.mover].def; d[2] = a - A_HEX0; return; }      // picking the champion is half a step, told together with its hex
   if (d[0] == 3) d[1] = p.shop[a - A_BUY0]; if (d[0] == 4 || d[0] == 6) { d[1] = p.own[a - A_UNIT0].def; d[2] = p.own[a - A_UNIT0].star; } if (d[0] == 5) { Cand c[NCAND]; int k = g.cands(p, c); if (a - A_ITEM0 < k) d[1] = c[a - A_ITEM0].item; } if (d[0] == 7) d[1] = p.offer[a - A_AUG0]; if (d[0] == 8) d[1] = a - A_AUGR0; if (d[0] == 9) { d[1] = g.carUnit[a - A_CAR0]; d[2] = g.carItem[a - A_CAR0]; } if (d[0] == 10) d[1] = a - A_FORM0;
 }
 int starOf(const Player &p, int def) { int st = 0; for (int i = 0; i < p.no; i++) if (p.own[i].def == def) st = std::max(st, (int)p.own[i].star); return st; }
@@ -76,9 +77,9 @@ __attribute__((export_name("w_state"))) int w_state(int t, int seat) { out.clear
 // units: [n][5] = champion, star, three items. shop: 5 champions or -1; shop[0] == -2 draws a random one. goal -2: let the network pick.
 __attribute__((export_name("w_seat"))) void w_seat(int t, int seat, int hp, int gold, int level, int xp, int streak, int goal, const int *un, int n, const int *inv, int ni, const int *shop, const int *augs, int na) {
   Game &g = tables[t]; Player &p = g.P[seat]; g.clearShop(p); while (p.no) g.drop(p, 0, false);
-  p.hp = hp; p.gold = gold; p.level = level; p.xp = xp; p.streak = streak; p.ni = p.acts = p.rolls = p.na = p.teamPlus = p.freeRolls = 0; p.ended = false; p.alive = true; p.phase = PH_PLAN; p.hold = -1;
+  p.hp = hp; p.gold = gold; p.level = level; p.xp = xp; p.streak = streak; p.ni = p.acts = p.rolls = p.na = p.teamPlus = p.freeRolls = 0; p.ended = false; p.alive = true; p.phase = PH_PLAN; p.hold = -1; p.tool = p.moves = 0;
   for (int i = 0; i < na && p.na < MAX_AUG; i++) { int k = p.na++; p.augs[k] = (int16_t)augs[i]; const auto &ops = S->augs[augs[i]].ops; for (size_t z = 0; z < ops.size() && z < MAX_OPS; z++) { p.left[k][z] = (int8_t)std::min(120, ops[z].arg); if (ops[z].kind == K_TEAMSIZE || ops[z].kind == K_CAP || ops[z].kind == K_NOINTEREST || ops[z].kind == K_XPBONUS || ops[z].kind == K_XPCOST) g.reward(p, ops[z]); } }
-  for (int i = 0; i < n && p.no < MAX_OWN - 1; i++) { Own &o = p.own[p.no++]; o.def = (int16_t)un[i * 5]; o.star = (int8_t)un[i * 5 + 1]; o.board = 0; for (int k = 0; k < 3; k++) o.it[k] = (int16_t)un[i * 5 + 2 + k]; g.pool[o.def] -= gold3(o.star); int l = S->lockOf[o.def]; if (l >= 0) p.open |= 1ull << l; }
+  for (int i = 0; i < n && p.no < MAX_OWN - 1; i++) { Own &o = p.own[p.no++]; o = Own(); o.def = (int16_t)un[i * 5]; o.star = (int8_t)un[i * 5 + 1]; o.board = 0; for (int k = 0; k < 3; k++) o.it[k] = (int16_t)un[i * 5 + 2 + k]; g.pool[o.def] -= gold3(o.star); int l = S->lockOf[o.def]; if (l >= 0) p.open |= 1ull << l; }
   for (int i = 0; i < ni && p.ni < MAX_INV; i++) p.inv[p.ni++] = (int16_t)inv[i];
   if (shop[0] == -2) g.rollShop(p); else for (int i = 0; i < SHOP; i++) { p.shop[i] = (int16_t)shop[i]; if (shop[i] >= 0) g.pool[shop[i]]--; }
   Rng r(t + 5); g.arrange(p); if (goal == -2) net.chooseGoal(g, seat, r, 0); else { g.setTarget(p, goal); g.arrange(p); }
@@ -95,7 +96,7 @@ __attribute__((export_name("w_eval"))) int w_eval(int t, int seat) { float lg[N_
 // What the network itself does this round: steps of [kind, subject, detail, gold].
 __attribute__((export_name("w_policy"))) int w_policy(int t, int seat, int seed) {
   Game g = tables[t]; Rng r(seed); out.clear(); Player &p = g.P[seat];
-  for (int k = 0; k < 90; k++) { float lg[N_ACT]; net.run(g, seat, lg); int a = net.sample(lg, r, 3.f), d[3]; if (a == A_END) break; describe(g, seat, a, d); int had = starOf(p, d[1]); if (d[0] == 9) { push({9, d[1], d[2], p.gold}); break; } g.act(seat, a); if (d[0] == 3) { int st = starOf(p, d[1]); d[2] = st > had && had ? st + 10 : st; } if (d[0] == 2) d[2] = p.level; push({d[0], d[1], d[2], p.gold}); }
+  for (int k = 0; k < 90; k++) { float lg[N_ACT]; net.run(g, seat, lg); int a = net.sample(lg, r, 3.f), d[3]; if (a == A_END) break; describe(g, seat, a, d); int had = starOf(p, d[1]); if (d[0] == 9) { push({9, d[1], d[2], p.gold}); break; } g.act(seat, a); if (d[0] == 3) { int st = starOf(p, d[1]); d[2] = st > had && had ? st + 10 : st; } if (d[0] == 2) d[2] = p.level; if (d[0]) push({d[0], d[1], d[2], p.gold}); }
   return (int)out.size() / 4;
 }
 // Full recorded game. out: per decision [seat, stage, round, kind, subject, detail, gold, level, hp, xp, streak, goal], then places and the event.
@@ -123,7 +124,7 @@ __attribute__((export_name("w_fight"))) int w_fight(int k) {
 // Win rate of one lineup against the other seven boards on a table, for a given placement. cells: one per unit.
 __attribute__((export_name("w_placement"))) float w_placement(int t, int seat, const int *cells, int reps, int seed) {
   Game &g = tables[t]; Team me = g.teamOf(g.P[seat]); if (cells) for (int i = 0; i < me.n; i++) me.u[i].cell = cells[i]; float w = 0; int n = 0; Rng r(seed);
-  for (int k = 0; k < reps; k++) for (int j = 0; j < SEATS; j++) { if (j == seat || !g.P[j].alive) continue; Player q = g.P[j]; q.form = r.below(2); Combat c(*S, r.next()); c.addTeam(me, 0); c.addTeam(g.teamOf(q), 1); Result x = c.run(); w += x.winner == 0 ? 1.f : x.winner < 0 ? 0.5f : 0.f; n++; }
+  for (int k = 0; k < reps; k++) for (int j = 0; j < SEATS; j++) { if (j == seat || !g.P[j].alive) continue; Player q = g.P[j]; g.setForm(q, r.below(2)); Combat c(*S, r.next()); c.addTeam(me, 0); c.addTeam(g.teamOf(q), 1); Result x = c.run(); w += x.winner == 0 ? 1.f : x.winner < 0 ? 0.5f : 0.f; n++; }
   return n ? w / n : 0;
 }
 __attribute__((export_name("w_team"))) int w_team(int t, int seat) { Team m = tables[t].teamOf(tables[t].P[seat]); out.clear(); for (int i = 0; i < m.n; i++) push({m.u[i].def, m.u[i].star, m.u[i].cell, m.u[i].items[0], m.u[i].items[1], m.u[i].items[2]}); return m.n; }

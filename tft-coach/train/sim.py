@@ -24,6 +24,7 @@ L.env_set_seat.argtypes = [P] + [C.c_int] * 7 + [P, C.c_int, P, C.c_int, P]
 
 
 L.env_set_goal.argtypes = [P, P]; L.env_get_goal.argtypes = [P, P]; L.tft_goals.argtypes = [P, P, P]; L.env_augs.argtypes = [P, C.c_int, C.c_int, P]; L.env_open.argtypes = [P, C.c_int, C.c_int]; L.env_open.restype = C.c_longlong
+L.mind_new.restype = P; L.mind_new.argtypes = [P] + [C.c_int] * 6; L.mind_free.argtypes = [P]; L.mind_free.restype = None; L.mind_act.argtypes = [P, C.c_int, P, P, P, P, P, C.c_uint64, P, P, P]; L.mind_act.restype = None; L.env_goal_values.argtypes = [P, P, C.c_int, P, P]; L.env_goal_values.restype = None
 L.tft_tune.argtypes = [C.c_float, C.c_float]; L.tft_tune.restype = None
 L.env_trace.argtypes = [P, C.c_int]; L.env_trace_get.argtypes = [P, C.c_int, P, P, P, C.c_int]; L.env_inv.argtypes = [P, C.c_int, C.c_int, P]
 
@@ -132,3 +133,19 @@ class Env:
 
     def trace_count(self):
         return L.env_trace_count()
+
+
+class Mind:
+    """The network copied into the simulator, for fast self-play."""
+    def __init__(self, st, weights, hid, k):
+        w = np.ascontiguousarray(weights, np.float32); self.S, self.seed = st, int(np.random.randint(1 << 30)); self.h = L.mind_new(ptr(w), st.U, st.I, st.G, st.D, hid, k)
+
+    def __del__(self):
+        if getattr(self, "h", None): L.mind_free(self.h); self.h = None
+
+    def act(self, e, i):
+        i = np.ascontiguousarray(i, np.int32); n = len(i); a, lp, v = np.zeros(n, np.int32), np.zeros(n, np.float32), np.zeros(n, np.float32); self.seed += 1
+        L.mind_act(self.h, n, ptr(i), ptr(e.obs), ptr(e.ids), ptr(e.sf), ptr(e.mask), self.seed, ptr(a), ptr(lp), ptr(v)); return a, lp, v
+
+    def goal_values(self, e, i, goals):
+        i = np.ascontiguousarray(i, np.int32); o = np.zeros((len(i), goals), np.float32); L.env_goal_values(e.h, self.h, len(i), ptr(i), ptr(o)); return o

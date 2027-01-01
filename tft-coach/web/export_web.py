@@ -4,7 +4,7 @@ import numpy as np
 import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORDER = ["eu.weight", "ei.weight", "ea.weight", "slot.0.weight", "slot.0.bias", "body.0.weight", "body.0.bias", "body.1.weight", "body.1.bias", "body.3.weight", "body.3.bias", "body.4.weight", "body.4.bias", "base.weight", "base.bias", "key.weight", "key.bias", "bias.weight", "bias.bias", "val.0.weight", "val.0.bias", "val.2.weight", "val.2.bias"]
+import sys; sys.path.insert(0, os.path.join(ROOT, "train")); from net import ORDER
 
 
 def main():

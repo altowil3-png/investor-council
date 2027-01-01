@@ -22,6 +22,7 @@ class Goals:
     @torch.no_grad()
     def values(self, net, e, i):
         """Value of each seat for every target trait: [seats, goals]."""
+        if not isinstance(net, torch.nn.Module): return net.goal_values(e, i, len(self.ids))
         n, T = len(i), self.S.T; out = np.zeros((n, len(self.ids)), np.float32); ids = torch.from_numpy(e.ids[i]); mask = torch.from_numpy(e.mask[i]); tok = e.ids[i][:, :self.S.tok * 3].reshape(n, self.S.tok, 3)
         for k, t in enumerate(self.ids):
             o, f = e.obs[i].copy(), e.sf[i].copy(); o[:, self.gl:self.gl + T + 2] = 0; o[:, self.gl + t] = 1; o[:, self.gl + T] = o[:, self.tc + t] * 8 / self.need[k]

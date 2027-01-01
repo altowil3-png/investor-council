@@ -1,5 +1,5 @@
 // C interface used from Python through ctypes.
-#include "observe.hpp"
+#include "mind.hpp"
 #include <memory>
 using namespace tft;
 
@@ -77,6 +77,24 @@ void env_obs(void *h, float *o, int32_t *ids, float *tf, uint8_t *mask, uint8_t 
     int q = i * SEATS + s; Game &g = e.g[i]; bool on = !g.over && g.P[s].alive && !g.P[s].ended; act[q] = on; if (!on) continue;
     if (o) observe(g, s, o + (size_t)q * D, ids + (size_t)q * N_IDS, tf + (size_t)q * NTOK * TOK_F); if (mask) g.maskOf(s, mask + (size_t)q * N_ACT);
   }
+}
+// A copy of the network for fast self-play. rows index into the observation arrays filled by env_obs.
+void *mind_new(const float *w, int U, int I, int G, int D, int H, int K) { auto *m = new Mind; m->load(w, U, I, G, D, H, K); return m; }
+void mind_free(void *m) { delete (Mind *)m; }
+void mind_act(void *m, int n, const int32_t *rows, const float *o, const int32_t *ids, const float *tf, const uint8_t *mask, uint64_t seed, int32_t *a, float *lp, float *v) {
+  const Mind &M = *(Mind *)m;
+#pragma omp parallel for schedule(dynamic, 16)
+  for (int i = 0; i < n; i++) {
+    size_t q = rows[i]; float lg[N_ACT], p[N_ACT], top = -1e9f, t = 0; v[i] = M.infer(o + q * M.D, ids + q * N_IDS, tf + q * NTOK * TOK_F, mask + q * N_ACT, lg); Rng r(seed * 1000003 + q); r.next();
+    for (float x : lg) top = std::max(top, x); for (int k = 0; k < N_ACT; k++) t += p[k] = lg[k] < -1e8f ? 0 : std::exp(lg[k] - top); float z = r.uni() * t; int c = -1; for (int k = 0; k < N_ACT; k++) if (p[k] > 0) { c = k; if ((z -= p[k]) < 0) break; }
+    a[i] = c; lp[i] = std::log(p[c] / t);
+  }
+}
+// Value of each listed seat (ascending order) for every target trait: out[n][goals].
+void env_goal_values(void *h, void *m, int n, const int32_t *seats, float *out) {
+  auto &e = *(Env *)h; const Mind &M = *(Mind *)m; int G = (int)e.S->goals.size(); std::vector<int> st; for (int i = 0; i < n; i++) if (!i || seats[i] / SEATS != seats[i - 1] / SEATS) st.push_back(i); st.push_back(n);
+#pragma omp parallel for schedule(dynamic, 1)
+  for (int b = 0; b < (int)st.size() - 1; b++) for (int i = st[b]; i < st[b + 1]; i++) { auto v = M.goalValues(e.g[seats[i] / SEATS], seats[i] % SEATS); std::copy(v.begin(), v.end(), out + (size_t)i * G); }
 }
 // Steps every seat that is still planning. kind[q] > 0 uses a scripted bot. Finished games restart when autoreset is set.
 void env_step(void *h, const int32_t *a, const int32_t *kind, float *rew, uint8_t *done, int32_t *place, int autoreset) {

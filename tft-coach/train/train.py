@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from torch.distributions import Categorical
 from sim import *
-from net import make
+from net import make, mind
 from goals import Goals
 from calibrate import load
 
@@ -17,25 +17,14 @@ def knobs(prog):
     return 0.3 * max(0., min(1., (0.7 - prog) / 0.3)), 0.006 + 0.024 * max(0., min(1., (0.85 - prog) / 0.35))
 
 
-def to(e, i):
-    return [torch.from_numpy(x[i]) for x in (e.obs, e.ids, e.sf, e.mask)]
-
-
-@torch.no_grad()
-def act(net, e, i, greedy=False):
-    lg, v = net(*to(e, i)); d = Categorical(logits=lg)
-    a = lg.argmax(1) if greedy else d.sample()
-    return a.numpy(), d.log_prob(a).numpy(), v.numpy()
-
-
 def evaluate(net, S, GL, kind, games=200, seed=77, net_seats=1):
     """Average finish of the network when the other seats are scripted bots (4.5 = no better than them)."""
-    e = Env(S, games, seed); k = np.full(e.N, kind, np.int32); k.reshape(games, 8)[:, :net_seats] = 0; pl = np.zeros(e.N)
+    net = mind(S, net); e = Env(S, games, seed); k = np.full(e.N, kind, np.int32); k.reshape(games, 8)[:, :net_seats] = 0; pl = np.zeros(e.N)
     while True:
         on = e.observe()
         if not on.any(): break
         a = np.zeros(e.N, np.int32); i = np.nonzero(on & (k == 0))[0]; new = None
-        if len(i): a[i] = act(net, e, i)[0]; d = np.nonzero(on & (k == 0) & GL.due(e, e.info()))[0]; new = GL.choose(net, e, d, None, 0) if len(d) else None
+        if len(i): a[i] = net.act(e, i)[0]; d = np.nonzero(on & (k == 0) & GL.due(e, e.info()))[0]; new = GL.choose(net, e, d, None, 0) if len(d) else None
         e.step(a, k, autoreset=False)
         if new is not None: e.set_goal(new)
         pl = np.where(e.done == 1, e.place, pl)
@@ -51,10 +40,10 @@ def main():
     A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); torch.manual_seed(A.seed); np.random.seed(A.seed)
     S = Set(A.set)
     if A.ratings: load(S, A.ratings)
-    net = make(S); GL = Goals(S, A.set); rng = np.random.default_rng(A.seed); opt = torch.optim.Adam(net.parameters(), A.lr, eps=1e-5); ck = os.path.join(A.out, "last.pt")
+    net = make(S); GL = Goals(S, A.set); rng = np.random.default_rng(A.seed); opt = torch.optim.Adam(net.parameters(), A.lr, eps=1e-5, fused=True); ck = os.path.join(A.out, "last.pt")
     it = total = games = 0; spent = 0.0; past = []
     if os.path.exists(ck):
-        z = torch.load(ck, weights_only=False); net.load_state_dict(z["net"]); opt.load_state_dict(z["opt"]); it, total, spent, past = z["it"], z["total"], z["spent"], z["past"]; games = z.get("games", 0)
+        z = torch.load(ck, weights_only=False); net.load_state_dict(z["net"]); opt.load_state_dict(z["opt"]); [g.update(fused=True, foreach=None) for g in opt.param_groups]; it, total, spent, past = z["it"], z["total"], z["spent"], z["past"]; games = z.get("games", 0)
         print("resumed at", it, flush=True)
     else: past = [copy.deepcopy(net.state_dict())]
     L.tft_tune(*knobs(spent / 60 / max(A.total, spent / 60 + A.minutes))); e = Env(S, A.games, A.seed + 1000 * it + 1); old = make(S)
@@ -62,9 +51,9 @@ def main():
     kind = np.zeros((A.games, 8), np.int32); isold = np.zeros((A.games, 8), bool)
     isold[:A.games // 2, 6:] = True; kind[-A.games // 8:, 5:] = [3, 4, 2]; kind, isold = kind.ravel(), isold.ravel()
     learn = (kind == 0) & ~isold; N, T, t0 = e.N, A.steps, time.time(); log = open(os.path.join(A.out, "log.jsonl"), "a")
-    last_eval = last_save = t0 - 1e9
+    last_eval = last_save = t0 - 1e9; halted = False
     while (time.time() - t0) / 60 < A.minutes:
-        old.load_state_dict(past[np.random.randint(len(past))])
+        old.load_state_dict(past[np.random.randint(len(past))]); me, them = mind(S, net), mind(S, old)
         prog = min(1, (spent + time.time() - t0) / 60 / max(A.total, spent / 60 + A.minutes)); ent = 0.02 * (1 - prog) + 0.004
         sv, gw = knobs(prog); L.tft_tune(sv, gw)
         for g in opt.param_groups: g["lr"] = A.lr * (1 - 0.8 * prog)
@@ -73,15 +62,15 @@ def main():
         for t in range(T):
             on = e.observe(); a = np.zeros(N, np.int32); i = np.nonzero(on & learn)[0]; j = np.nonzero(on & isold)[0]
             if len(i):
-                a[i], LP[t, i], V[t, i] = act(net, e, i); On[t, i] = True; Act[t, i] = a[i]
+                a[i], LP[t, i], V[t, i] = me.act(e, i); On[t, i] = True; Act[t, i] = a[i]
                 buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), e.mask[i].copy()))
-            if len(j): a[j] = act(old, e, j)[0]
-            d = np.nonzero(on & (kind == 0) & GL.due(e, e.info()))[0]; new = GL.choose(net, e, d, rng, 0.06, 0.3) if len(d) else None
+            if len(j): a[j] = them.act(e, j)[0]
+            d = np.nonzero(on & (kind == 0) & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06, 0.3) if len(d) else None
             e.step(a, kind); R[t], Dn[t] = e.rew, e.done == 1; games += float(e.done.sum()) / 8; pl += list(e.place[(e.done == 1) & learn])
             if new is not None: new[e.done == 1] = -2; e.set_goal(new)
         # Value of each seat's next decision; seats waiting for others are bridged over.
         on = e.observe(); i = np.nonzero(on & learn)[0]; boot = np.zeros(N, np.float32); known = np.zeros(N, bool)
-        if len(i): boot[i] = act(net, e, i)[2]; known[i] = True
+        if len(i): boot[i] = me.act(e, i)[2]; known[i] = True
         adv, ok = np.zeros((T, N), np.float32), np.zeros((T, N), bool); nv, na, pr, pd = boot, np.zeros(N, np.float32), np.zeros(N, np.float32), np.zeros(N, bool)
         for t in range(T - 1, -1, -1):
             pr = pr + R[t]; 
@@ -95,23 +84,26 @@ def main():
         k = ok[tt, ss]; X = [torch.from_numpy(x[k]) for x in I]; tt, ss = tt[k], ss[k]; ad = torch.from_numpy(adv[tt, ss]); v0 = torch.from_numpy(V[tt, ss]); ret = ad + v0
         ac, lp = torch.from_numpy(Act[tt, ss]), torch.from_numpy(LP[tt, ss]); n = len(ac); total += n; kl = 0.0; nb = 0
         for ep in range(A.epochs):
-            p = torch.randperm(n)
-            for q in range(0, n, A.batch):
-                m = p[q:q + A.batch]; lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
+            p = torch.randperm(n)[:n if ep == 0 else n // 2]          # the second pass revisits half
+            for q in range(0, len(p), A.batch):
+                m = p[q:q + A.batch]; lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg, validate_args=False); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
                 g = ad[m]; g = (g - g.mean()) / (g.std() + 1e-6)
                 pi = -torch.min(r * g, r.clamp(.8, 1.2) * g).mean(); vl = (v - ret[m]).pow(2).mean(); en = D.entropy().mean()
                 loss = pi + .5 * vl - ent * en; opt.zero_grad(); loss.backward(); nn = torch.nn.utils.clip_grad_norm_(net.parameters(), .5); opt.step(); kl += (lp[m] - nl).mean().item(); nb += 1
             if kl / nb > 0.03: break
         it += 1; ev = 1 - ((ret - v0).var() / ret.var()).item()
         if it % 25 == 0: past.append(copy.deepcopy(net.state_dict())); past = past[:1] + past[1:][-19:]
+        stop = os.path.join(A.out, "stop"); halted = os.path.exists(stop)          # create this file to save and leave early
         now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), games=round(games), saver=round(sv, 2), goal=round(gw, 3), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / nb, 4))
         if now - last_eval > EVERY:
             last_eval = now
             L.tft_tune(0, gw)
             for name, b in BOTS.items(): rec[name] = [round(x, 3) for x in evaluate(net, S, GL, b)]
         if "curve" in rec or it % 10 == 0: log.write(json.dumps(rec) + "\n"); log.flush(); print(rec, flush=True)
+        if halted: os.remove(stop); break
         if now - last_save > 180: last_save = now; torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, spent=spent + now - t0, past=past), ck + ".tmp"); os.replace(ck + ".tmp", ck)
     torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, spent=spent + time.time() - t0, past=past), ck)
+    if halted: print("stopped at", it, flush=True); return
     L.tft_tune(0, 0.006); fin = {name: evaluate(net, S, GL, b, 600, 991) for name, b in BOTS.items()}; print("final", fin, flush=True); log.write(json.dumps(dict(final=fin, it=it, decisions=total)) + "\n")
 
 

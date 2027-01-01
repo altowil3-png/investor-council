@@ -161,6 +161,7 @@ class Game {
         if (real) for (int m = 0; m < (int)S->metas.size(); m++) { bool used = std::find(pastGoal[s], pastGoal[s] + MEMORY, META0 + m) != pastGoal[s] + MEMORY; for (int z = 0; z < s; z++) used |= P[z].meta == m; if (!used) ok.push_back(META0 + m); }
         if (ok.empty()) ok = S->goals; int code = ok[rng.below((int)ok.size())]; setTarget(p, code); auto it = std::find(gs.begin(), gs.end(), code); if (it != gs.end()) gs.erase(it);
         for (int c : pastCarry[s]) if (c >= 0) { const auto &v = S->units[c].traits; bool need = p.wants(c); if (std::find(v.begin(), v.end(), (int)p.goal) != v.end()) { int k = 0; for (const auto &q : S->units) k += q.cost <= 5 && std::find(q.traits.begin(), q.traits.end(), (int)p.goal) != q.traits.end(); need |= k <= S->goalNeed[p.goal] + 2; } if (!need) p.ban[c >> 6] |= 1ull << (c & 63); }      // a small team keeps all its champions
+        if (p.meta >= 0) for (int c = 0; c < (int)S->units.size(); c++) if (S->units[c].cost >= 3 && S->units[c].role != TANK && !p.wants(c)) p.ban[c >> 6] |= 1ull << (c & 63);      // no strong damage dealers from outside the comp
       }
     }
     beginRound();
@@ -351,7 +352,7 @@ class Game {
     if (p.phase == PH_PICK) { for (int i = 0; i < p.np; i++) m[A_PICK0 + i] = 1; return; }
     if (p.phase == PH_CAR) { bool any = false; for (int i = 0; i < NCAR; i++) any |= (m[A_CAR0 + i] = p.bot || !p.barred(carUnit[i])); if (!any) for (int i = 0; i < NCAR; i++) m[A_CAR0 + i] = 1; return; }
     if (p.phase == PH_GIVE && p.tool) { bool any = false; for (int i = 0; i < p.no; i++) any |= (m[A_UNIT0 + i] = p.own[i].it[0] >= 0); if (!any) m[A_END] = 1; return; }
-    if (p.phase == PH_GIVE) { bool any = false; for (int i = 0; i < p.no; i++) any |= (m[A_UNIT0 + i] = canHold(p.own[i], p.hold)); if (!any) m[A_END] = 1; bool due = false; for (int i = 0; i < p.no; i++) due |= m[A_UNIT0 + i] && listed(p, p.own[i].def, p.hold); if (due) for (int i = 0; i < p.no; i++) m[A_UNIT0 + i] &= listed(p, p.own[i].def, p.hold); return; }      // the comp's item goes to the comp's holder
+    if (p.phase == PH_GIVE) { bool any = false; for (int i = 0; i < p.no; i++) any |= (m[A_UNIT0 + i] = canHold(p.own[i], p.hold)); if (!any) m[A_END] = 1; bool due = false; for (int i = 0; i < p.no; i++) due |= m[A_UNIT0 + i] && listed(p, p.own[i].def, p.hold); if (due) for (int i = 0; i < p.no; i++) m[A_UNIT0 + i] &= listed(p, p.own[i].def, p.hold); else if (TUNE_VARY && p.meta >= 0 && !p.bot) { bool own = false; for (int i = 0; i < p.no; i++) own |= m[A_UNIT0 + i] && p.wants(p.own[i].def); if (own) for (int i = 0; i < p.no; i++) m[A_UNIT0 + i] &= p.wants(p.own[i].def); } return; }      // the comp's item goes to the comp's holder, others to its champions
     m[A_END] = 1; if (p.acts >= MAX_ACTS) return;
     m[A_ROLL] = (p.gold >= 2 || p.freeRolls > 0) && !p.skip; m[A_XP] = p.gold >= p.xpCost && p.level < S->R.maxLevel && (p.bot || !holding(p));
     for (int i = 0; i < SHOP; i++) { int d = p.shop[i]; m[A_BUY0 + i] = d >= 0 && (p.bot || !p.barred(d)) && p.gold >= S->units[d].cost && (p.no < std::min(MAX_OWN - 1, 9 + slots(p)) || copies(p, d, 1) >= 2); }

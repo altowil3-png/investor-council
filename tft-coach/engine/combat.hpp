@@ -36,7 +36,7 @@ class Combat {
  public:
   const SetData &S; Rng rng; U u[MAX_UNITS]; int n = 0; uint64_t occ = 0; float t = 0;
   std::vector<Frame> *rec = nullptr; float limit = MAX_TIME, drip = 0, taken0 = 0; bool horn = true;      // drip: steady half-physical, half-magic damage on side 0, for measuring tanks
-  const float *T[2][N_TS]; int tcount[2][N_TS]; int stage[2], level[2], ghouls[2]; float dmgSum[2]; int idol[2];
+  const float *T[2][N_TS]; int tcount[2][N_TS]; int stage[2], level[2], ghouls[2], mix[2] = {0, 0}; float dmgSum[2]; int idol[2];
   Over ov[160]; int no = 0; UnitDef sdef[4];
   struct TMod { int16_t kind, stat; float v, a; } tmods[2][24]; int ntm[2] = {0, 0}; CMod fx[2][24]; int nfx[2] = {0, 0}; float gold[2] = {0, 0}; int bareDead[2] = {0, 0}, statues[2] = {0, 0}, dummyIx[2] = {-1, -1}, actor = -1; int pgold[2] = {30, 30}; uint32_t prism[2] = {0, 0}; float capSec[2] = {0, 0}; int insp[2] = {0, 0}; bool illAP[2] = {false, false}; int maiden[2] = {0, 0};
   Combat(const SetData &s, uint64_t seed) : S(s), rng(seed) {
@@ -73,7 +73,7 @@ class Combat {
     }
   }
   void addTeam(const Team &tm, int side) {
-    int cnt[MAX_TRAITS], tier[MAX_TRAITS], first = n, nT = (int)S.traits.size(); stage[side] = tm.stage; level[side] = tm.level; pgold[side] = tm.gold; prism[side] = tm.prism;
+    int cnt[MAX_TRAITS], tier[MAX_TRAITS], first = n, nT = (int)S.traits.size(); stage[side] = tm.stage; level[side] = tm.level; pgold[side] = tm.gold; prism[side] = tm.prism; mix[side] = tm.mix;
     traitCounts(S, tm, cnt); noteTeam(tm, side); int activeTraits = 0; float team[N_STATS] = {0};
     for (int k = 0; k < nT; k++) {
       int ti = tier[k] = tierOf(S.traits[k], cnt[k]); if (ti < 0) continue;
@@ -216,9 +216,9 @@ class Combat {
     if (const float *v = T[side][TS_HYPERPOP]) if (has1(x, TS_HYPERPOP)) { float hype = (float)std::max(0, stage[side] - 1); st[S_HP] += v[0] + v[2] * hype; st[S_AS] += v[1] + v[3] * hype; }
     if (const float *v = T[side][TS_CHOREO]) { float k = has1(x, TS_CHOREO) ? 2.f : 1.f; if (p.cell >= 14) { x.shield += v[0] * k; x.shieldT = 20; } else st[S_AMP] += v[1] * k; }
     if (const float *v = T[side][TS_FRONTMAN]) if (has1(x, TS_FRONTMAN)) st[S_HP_PCT] += v[0];
-    if (const float *v = T[side][TS_ILL]) {      // mixer: three fifths of the Decibels on damage, the rest on health
+    if (const float *v = T[side][TS_ILL]) {      // mixer: damage goes to whichever of AD or AP the carry uses; gold is paid after the fight
       static const float ad[11] = {0, .035f, .07f, .102f, .134f, .162f, .19f, .215f, .24f, .26f, .28f}, ap[11] = {0, .032f, .064f, .094f, .124f, .149f, .174f, .197f, .22f, .24f, .26f}, hp[11] = {0, .018f, .036f, .052f, .068f, .084f, .10f, .116f, .132f, .146f, .16f};
-      int total = (int)v[0], d = std::min(10, (total * 3 + 4) / 5), h = std::min(10, total - d); float k = v[2] * (has1(x, TS_ILL) ? 1.f : v[1]); st[illAP[side] ? S_AP : S_AD] += k * (illAP[side] ? ap[d] : ad[d]); st[S_HP_PCT] += k * hp[h]; }
+      Mix x1 = mixOf((int)v[0], mix[side]); int d = x1.dmg, h = x1.hp; float k = v[2] * (has1(x, TS_ILL) ? 1.f : v[1]); st[illAP[side] ? S_AP : S_AD] += k * (illAP[side] ? ap[d] : ad[d]); st[S_HP_PCT] += k * hp[h]; }
     if (const float *v = T[side][TS_BEACH]) if (x.emp && has1(x, TS_BEACH)) st[S_AS] += v[0];
   }
   bool has1(const U &x, int ts) const { return x.tr >> ts & 1; }

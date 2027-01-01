@@ -94,7 +94,7 @@ async function evaluate(setupArgs, plans, seat, total, onUpdate) {       // same
 function summarize(R) {
   const full = []; for (let i = 0; i < Math.max(...R.map(r => r.length)); i++) if (R.every(r => r[i] > 0)) full.push(i); if (full.length < 4) return null;
   const mean = R.map(r => full.reduce((a, i) => a + r[i], 0) / full.length), best = mean.indexOf(Math.min(...mean));
-  return R.map((r, k) => { const d = full.map(i => r[i] - R[best][i]), m = d.reduce((a, b) => a + b, 0) / d.length, se = Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / d.length / d.length); return { k, place: mean[k], top4: full.filter(i => r[i] <= 4).length / full.length, gap: m, tie: k === best || m < 1.96 * se, best: k === best, n: full.length }; });
+  return R.map((r, k) => { const d = full.map(i => r[i] - R[best][i]), m = d.reduce((a, b) => a + b, 0) / d.length, se = Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / d.length / d.length); return { k, place: mean[k], top4: full.filter(i => r[i] <= 4).length / full.length, gap: m, tie: k === best || m <= 1.96 * se, best: k === best, n: full.length }; });
 }
 function showResult(el, plans, S, done, pick) {
   if (!S) { el.innerHTML = `<p class="wait">กำลังลองเล่นต่อ…</p>`; return; } const o = [...S].sort((a, b) => a.place - b.place);
@@ -120,7 +120,7 @@ async function question() {
 async function answer(i) {
   const q = Q; $("qopts").innerHTML = ""; showResult($("qres"), q.P, null, 0, i); $("qres").scrollIntoView({ block: "nearest", behavior: "smooth" });
   const R = await evaluate(q.args, q.P, q.seat, 120, (R, d) => showResult($("qres"), q.P, summarize(R), d, i)); if (!R || Q !== q) return; const S = summarize(R), me = S[i]; showResult($("qres"), q.P, S, 1, i); score.n++; score.good += me.tie; score.loss += me.best ? 0 : Math.max(0, me.gap); store.set("score", score); showScore();
-  const best = S.find(s => s.best); $("qres").insertAdjacentHTML("afterbegin", `<p class="say">${me.best ? "ข้อนี้คุณเลือกทางที่ดีที่สุด" : me.tie ? "ใช้ได้ ทางที่คุณเลือกแทบไม่ต่างจากทางที่ดีที่สุด" : `ทางที่ดีกว่าคือ “${esc(q.P[best.k].name)}” ทางที่คุณเลือกจบแย่กว่าเฉลี่ย ${me.gap.toFixed(1)} อันดับ`}</p>`);
+  const best = S.find(s => s.best); $("qres").insertAdjacentHTML("afterbegin", `<p class="say">${S.every(s => s.tie) ? "ข้อนี้เลือกทางไหนก็จบใกล้เคียงกัน" : me.best ? "ข้อนี้คุณเลือกทางที่ดีที่สุด" : me.tie ? "ใช้ได้ ทางที่คุณเลือกแทบไม่ต่างจากทางที่ดีที่สุด" : `ทางที่ดีกว่าคือ “${esc(q.P[best.k].name)}” ทางที่คุณเลือกจบแย่กว่าเฉลี่ย ${me.gap.toFixed(1)} อันดับ`}</p>`);
   $("qai").innerHTML = `<h3>ถ้าเป็น AI จะทำแบบนี้</h3><ol>${steps(q.ai.map(x => [x[0], x[1], x[2]]))}</ol>`;
 }
 $("qnew").onclick = question;

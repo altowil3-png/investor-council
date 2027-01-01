@@ -45,7 +45,14 @@ template <class Stop> void play(Game &g, Rng &r, int hero, const Plan *pl, Stop 
   int st = g.stage, rd = g.round;
   while (!g.over) {
     if (stop(g)) return;
-    for (int s = 0; s < SEATS; s++) { bool fin = false; while (g.P[s].alive && !g.P[s].ended && !fin) fin = g.act(s, choose(g, s, r, s == hero && pl && g.stage == st && g.round == rd ? pl : nullptr)); if (fin) { g.resolve(); break; } }
+    for (int s = 0; s < SEATS; s++) {
+      bool fin = false, mine = s == hero && pl && g.stage == st && g.round == rd; int used = 0;
+      while (g.P[s].alive && !g.P[s].ended && !fin) {
+        if (mine && used++ < 300) g.P[s].acts = std::min(g.P[s].acts, 40);      // a plan is carried out in full, past the usual action cap
+        fin = g.act(s, choose(g, s, r, mine ? pl : nullptr));
+      }
+      if (fin) { g.resolve(); break; }
+    }
   }
 }
 void push(std::initializer_list<int> v) { out.insert(out.end(), v); }

@@ -106,7 +106,7 @@ class Combat {
         if (c.kind == CM_STAT && c.v3 <= 0) st[(int)c.v1] += c.v2;
       }
       static const float HPM[4] = {1.f, 1.8f, 3.24f, 4.68f};
-      int s0 = std::min(std::max(p.star, 1), 4) - 1; if (prism[side] >> TS_KDA & 1 && (x.tr >> TS_KDA & 1)) s0 = 3;
+      int s0 = std::min(std::max(p.star, 1), 4) - 1;
       x.d = &d; x.side = side; x.star = s0; x.alive = true; x.cost = d.cost; x.role = d.role; x.tgt = -1; x.venomSrc = -1; x.mul = 1; x.bind = -1; x.front = p.cell / COLS >= 2; x.bare = x.items == 0;
       x.cell = side == 0 ? p.cell : CELLS - 1 - p.cell;
       if (occ >> x.cell & 1) x.cell = freeNear(x.cell);
@@ -161,6 +161,13 @@ class Combat {
     float stg = 600.f + 450.f * tm.stage; auto stand = [&](float hp, float res) { int cell = side == 0 ? 23 : CELLS - 1 - 23; int z = summon(side, cell, hp, 0, 0.5f, 1, res, true); if (z >= 0) { u[z].aa = 0; dummyIx[side] = z; } return z; };
     if (fxOf(side, FX_DUMMY)) { int z = stand(stg, 70); if (z >= 0) u[z].dr = 0.1f; } if (fxOf(side, FX_TOWER)) stand(stg * 1.4f, 40); if (fxOf(side, FX_PINATA)) stand(stg + 450, 20); if (const CMod *c = fxOf(side, FX_SACRIFICE)) { int z = stand(stg, 20); if (z >= 0) u[z].dr = c->v1; } if (tm.dummy > 0) stand(tm.dummy, 30);
     int kk; for (int i = first, e = n; i < e; i++) if (proc(u[i], P_ZZROT, &kk)) summon(side, u[i].cell, 500 + 350.f * tm.stage, 40 + 10.f * tm.stage, 0.6f, 1, 30, true);
+  }
+  void addCamp(const Camp &m, int side, bool crabs = false) {      // monsters: plain attackers without mana, items or traits; crabs take their place and barely fight
+    for (auto &w : m.who) if (n < MAX_UNITS) {
+      const UnitDef &m0 = S.npcs[w.first], &d = crabs ? S.npcs.back() : m0; U &x = u[n]; std::memset((void *)&x, 0, sizeof x); x.d = &d; x.side = side; x.alive = true; x.role = d.role; x.tgt = x.venomSrc = x.bind = -1; x.adm = x.apm = x.mul = 1; x.cost = 1;
+      x.cell = side == 0 ? w.second : CELLS - 1 - w.second; if (occ >> x.cell & 1) x.cell = freeNear(x.cell);
+      x.hp = x.maxhp = m0.hp; x.aa = d.aa[0]; x.as0 = d.as; x.armor = d.armor; x.mr = d.mr; x.crit = d.crit; x.critdmg = d.critdmg; x.range = d.range; x.front = w.second >= 14; x.atkT = 0.2f * rng.uni(); occ |= 1ull << x.cell; n++;
+    }
   }
   const CMod *fxOf(int side, int code, int arg = -1) const { for (int i = 0; i < nfx[side]; i++) if (fx[side][i].a == code && (arg < 0 || (int)fx[side][i].v1 == arg)) return &fx[side][i]; return nullptr; }
   // Champions that an augment turns into a different role. Their numbers are not in the data, so these are estimates.
@@ -397,6 +404,7 @@ class Combat {
   }
   void teamTick(int s) {
     auto at = [&](float q) { return t + 1e-4f >= q && t + 1e-4f < q + DT; }; auto every = [&](float p) { int a = (int)((t + DT) / p + 1e-3f), b = (int)(t / p + 1e-3f); return a != b; }; int foe = 1 - s;
+    if (prism[s] >> TS_KDA & 1 && T[s][TS_KDA] && every(2.5f)) ascend(s);
     if (prism[s] >> TS_PENTAKILL & 1 && T[s][TS_PENTAKILL] && every(1.f)) for (int j = 0; j < n; j++) if (u[j].alive) { if (u[j].side == foe) { u[j].hp -= 0.12f * u[j].maxhp * 0.5f; if (u[j].hp <= 0) die(j, -1); } else heal(j, 0.10f * u[j].maxhp * 0.5f); }
     for (int q = 0; q < nfx[s]; q++) { const CMod &c = fx[s][q]; switch (c.a) {
       case FX_MASSSTUN: if (at(c.v1) || at(c.v2)) for (int j = 0; j < n; j++) if (u[j].side == foe) { actor = -1; stun(j, c.v3); } break;
@@ -427,6 +435,7 @@ class Combat {
     for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == x.side && u[j].bind == i) { int z; if (proc(u[j], P_PACT, &z)) { u[j].regen += u[j].pv[z][2]; u[j].ap += u[j].pv[z][3]; } u[j].bind = -1; }
     if (const CMod *c = fxOf(x.side, FX_STATUE)) if (!x.summon && statues[x.side] < (int)c->v1) { statues[x.side]++; int z = summon(x.side, x.cell, 0.3f * x.maxhp, 0, 0.5f, 1, 40, true); if (z >= 0) { u[z].aa = 0; } int o[MAX_UNITS], w = inRange(x.cell, 1, foe, o); for (int q = 0; q < w; q++) captivate(i, o[q], c->v2); }
     if (const float *v = T[1 - x.side][TS_CLASSICAL]) if (x.capT > 0 && v[3] > 0) { int b = -1; float f = 2; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side && has1(u[j], TS_CLASSICAL) && u[j].hp / u[j].maxhp < f) { f = u[j].hp / u[j].maxhp; b = j; } if (b >= 0) heal(b, v[3] * u[b].maxhp); }
+    if (x.d->script > MON) monsterDeath(x);
     onDeath(i, by);
   }
   float hit(int ai, int bi, float v, int type, int fl) {
@@ -505,6 +514,21 @@ class Combat {
   }
   void titan(U &x, int q) { const float *v = x.pv[q]; if (x.ps[q] >= v[1]) return; x.ps[q]++; x.ad += v[0]; x.ap += v[0]; if (x.ps[q] >= v[1]) { float g = x.maxhp * v[2]; gainHp(x, g); x.immT = 99; } }
 
+  // ------------------------------------------------------------ monsters
+  void monsterBegin(int i) {
+    U &x = u[i]; int f = -1;
+    if (x.d->script == M_WOLF) { f = farthest(i); if (f >= 0) moveTo(x, freeNear(u[f].cell)); }      // leaps to the back line
+    if (x.d->script == M_HERALD && (f = prim(i)) >= 0) { int o[MAX_UNITS], c = lineOf(i, f, 12, o, 0.9f); dashTo(i, f); x.tgt = -1; actor = -1; for (int q = 0; q < c; q++) { hit(i, o[q], 0.5f * u[o[q]].maxhp, MAGIC, F_DOT); stun(o[q], 1.5f); } }      // charges; the stun time is a guess
+  }
+  void monsterDeath(const U &x) {          // Krugs heal to full, Raptors speed up (by how much is a guess)
+    for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == x.side && u[j].d->script == x.d->script) { if (x.d->script == M_KRUG) u[j].hp = u[j].maxhp; else if (x.d->script == M_RAPTOR) u[j].asb += 0.25f; }
+  }
+  // K/DA's prismatic tier: in a fight its members rise to four stars one at a time, the cheapest first.
+  void ascend(int s) {
+    int b = -1; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == s && !u[j].summon && u[j].star < 3 && has1(u[j], TS_KDA) && (b < 0 || u[j].cost < u[b].cost)) b = j;
+    if (b < 0) return; U &x = u[b]; gainHp(x, x.d->hp * (4.68f - (x.star == 0 ? 1.f : x.star == 1 ? 1.8f : 3.24f))); x.star = 3; x.aa = x.d->aa[3];
+  }
+
   // ------------------------------------------------------------ start of fight
   void begin(int i) {
     U &x = u[i];
@@ -523,6 +547,7 @@ class Combat {
     if (const CMod *c = fxOf(x.side, FX_ROWSHIELD)) { bool row = false; int pr = -1; for (size_t z = 0; z < S.items.size(); z++) if ((int)z == (int)c->v1) pr = (int)z; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == x.side && u[j].cell / COLS == x.cell / COLS) for (int q = 0; q < 3; q++) row |= u[j].itemIx[q] == pr; if (row) shield(i, c->v2 * x.maxhp, 15); }
     if (x.spot) managerTick(x);
     if (has(x, TS_KDA)) kdaPulse(i);
+    if (x.d->script > MON) { monsterBegin(i); return; }
     if (!x.summon && !x.hero) champBegin(i);
   }
   void managerTick(U &x) { const float *v = T[x.side][TS_MANAGER]; x.ad += v[0]; x.ap += v[0]; gainMana(x, v[1]); }
@@ -631,6 +656,7 @@ class Combat {
     U &x = u[i]; int b = x.tgt; x.natk++;
     float before = x.manamax > 0 ? x.manaatk : 0; bool replaced = x.summon || x.hero ? false : champAttack(i, b);
     if (!replaced) hit(i, b, x.aa * AD(x), PHYS, F_ATK);
+    if (x.d->script == M_DRAGON && x.alive) { int o[MAX_UNITS], c = coneOf(i, b, x.range + 1.f, o); for (int q = 1; q < c; q++) hit(i, o[q], x.aa * AD(x), PHYS, F_ATK | F_BOUNCE); }      // splashes behind the target; the size is a guess
     if (!x.alive) return;
     if (!(replaced && !x.summon && !x.hero && x.d->script == ASHE)) gainMana(x, before);      // no mana from her flurries
     for (int q = 0; q < x.np; q++) { const float *v = x.pv[q]; switch (x.procs[q]) {

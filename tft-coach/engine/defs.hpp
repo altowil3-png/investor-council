@@ -109,6 +109,7 @@ enum Champ {
   AHRI, ALISTAR, ALUNE, AURORA, GAREN, GRAVES, JHIN, JINX, KAYLE, LEONA, LOCKE, MEL, SHYVANA, THRESH, VAYNE, WUKONG, XAYAH, YASUO, YONE, YORICK, YUUMI, ZAC,
   AKALI_KDA, AKALI_TD, APHELIOS, BARON, MUNDO, GWEN, JANNA, LEESIN, MISSFORTUNE, MORDEKAISER, NIDALEE, NUNU, PYKE, RAKAN, RELL, SMEECH, SONA, TALIYAH, TEEMO, TWISTEDFATE, VI, VLADIMIR, ZERI
 };
+enum Monster { MON = 200, M_KRUG, M_WOLF, M_RAPTOR, M_DRAGON, M_HERALD };      // scripts of monsters, apart from the champions
 enum TraitScript { TS_NONE, TS_BEACH, TS_CHOREO, TS_CLASSICAL, TS_COLLAB, TS_EDM, TS_ENCORE, TS_FRONTMAN, TS_GUFENG, TS_HEARTSTEEL, TS_HITMAKER, TS_HYPERPOP, TS_IONIC, TS_JAZZ, TS_JUGG, TS_KDA, TS_MANAGER, TS_PENTAKILL, TS_RNB, TS_ROCK, TS_SLAYER, TS_SWIFT, TS_TRICKSHOT, TS_TRUEDMG, TS_ILL, N_TS };
 
 struct Bind { const char *id; int script; const char *params; };
@@ -242,8 +243,10 @@ inline const std::vector<Bind> &traitBinds() {
   return B;
 }
 
+struct Camp { int stage, round; std::vector<std::pair<int, int>> who; };      // monsters of one round: index and cell
 struct SetData {
-  std::vector<UnitDef> units;
+  std::vector<UnitDef> units, npcs;
+  std::vector<Camp> camps;
   std::vector<ItemDef> items;
   std::vector<TraitDef> traits;
   int traitOf[N_TS];

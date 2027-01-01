@@ -26,6 +26,19 @@ XP 2 2 6 10 20 36 60 68 68 9999
 DMG 0 2 6 7 10 12 17 150
 STREAK 0 0 1 1 1 2 3 3"""
 
+# Monsters: script, health, attack damage, attack speed, armor, magic resist, range. Character records of the game files (patch 19.2).
+MONSTERS = [("TFT_ChaosMinionMelee", 0, 250, 20, 0.8, 10, 10, 1), ("TFT_ChaosMinionRanged", 0, 150, 40, 0.8, 10, 10, 3), ("TFT_Krug", 1, 1200, 110, 0.8, 50, 25, 1), ("TFT_Murkwolf", 2, 1300, 230, 1, 15, 15, 1), ("TFT_MurkwolfMini", 2, 550, 135, 1, 15, 15, 1),
+            ("TFT_Razorbeak", 3, 2400, 230, 0.8, 25, 25, 1), ("TFT_RazorbeakMini", 3, 1450, 180, 0.8, 25, 25, 1), ("TFT16_PVE_Dragon", 4, 8000, 750, 0.8, 50, 50, 2), ("TFT_RiftHerald", 5, 10000, 600, 1, 100, 100, 1),
+            ("TFT9_SLIME_Crab", 0, 0, 20, 0.8, 10, 10, 1)]      # last: the crab of Scuttle Party, which takes the health of the monster it replaces (a guess)
+# Who stands where: stage, round, then (monster, cell) with cell 0-27 counted from that side's back row. The order of rounds is that of Set 18, the newest in the files;
+# counts are from the game's wiki. Cells of the first two rounds are in the files, the others are guesses. The last camp repeats in later stages.
+CAMPS = [(1, 2, [(0, 16), (0, 18)]), (1, 3, [(0, 16), (0, 18), (1, 8)]), (1, 4, [(0, 16), (0, 18), (1, 8), (1, 12)]), (2, 7, [(2, 22), (2, 24), (2, 26)]), (3, 7, [(3, 24), (4, 22), (4, 23), (4, 25), (4, 26)]), (4, 7, [(5, 24), (6, 22), (6, 23), (6, 25), (6, 26)]), (5, 7, [(7, 24)]), (6, 7, [(8, 24)])]
+# Carousels (tftflow.com and littlebuddybot.com, patch 19.2): stage, weight, and the costs of the nine champions. The last stage repeats.
+CAROUSELS = [(2, 92, "122223333"), (2, 5, "222233333"), (2, 3, "333333333"), (3, 90, "122233344"), (3, 10, "333344444"), (4, 80, "122334455"), (4, 10, "334455555"), (4, 5, "554444455"), (4, 5, "444444444"), (5, 80, "333444555"), (5, 10, "334455555"), (5, 5, "554444455"), (5, 5, "444444444")]
+# What they carry: stage, weight, components (-1: one of each, then random), Spatulas or Pans, finished items, emblems, Tactician's items, and whether the finished items share a component.
+# Half and half on stage 6 is read as five finished items and four components.
+CAR_ITEMS = [(2, 82, -1, 0, 0, 0, 0, 0), (2, 15, -1, 1, 0, 0, 0, 0), (2, 3, 6, 3, 0, 0, 0, 0), (5, 50.4, 0, 0, 9, 0, 0, 0), (5, 24, 0, 0, 8, 1, 0, 1), (5, 15, 0, 0, 7, 2, 0, 0), (5, 10, 0, 0, 6, 3, 0, 0), (5, 0.6, 0, 0, 0, 0, 9, 0), (6, 50, 4, 0, 5, 0, 0, 0), (6, 25, 0, 0, 9, 0, 0, 0), (6, 15, 0, 0, 7, 2, 0, 0), (6, 10, 0, 0, 6, 3, 0, 0)]
+
 # Health values missing from the data file, from published champion pages.
 HP_FIX = {"DA_Locke19": 1000, "DA_Sona19": 1000, "DA_Shyvana19": 1000, "DA_Tibbers19": 1000}
 
@@ -230,6 +243,8 @@ def main():
                 if len(meta["traits"][t]["tiers"]) > 1 and meta["traits"][t]["name"] not in ("Jazz", "R&B", "Manager", "EDM", "Collab"): cnt[t] = cnt.get(t, 0) + 1
         named = [i for n, i in GO.items() if n in c["title"] and i in cnt]; main = named[0] if named else max(cnt, key=cnt.get); hold = int(re.search(r"Reroll (\d)", c["title"])[1]) if c["reroll"] else 0
         out.append(f"META {main} {hold} {len(us)} " + " ".join(map(str, us)) + " " + (lambda w: f"{len(w)} " + " ".join(f"{u} {i}" for u, i in w))([(uid[u], inm[x]) for u, its in c["units"] for x in its if x in inm])); meta["comps"].append(dict(name=re.sub(r"^\[\] | (Reroll|Fast leveling) \d+$", "", c["title"]), main=main, hold=hold, units=us, place=c["place"], win=c["win"], top4=c["top4"], games=c["games"], items={str(uid[u]): i for u, i in c["units"] if i}))
+    out += ["NPC " + " ".join(map(str, x)) for x in MONSTERS] + [f"CAMP {st} {rd} {len(ms)} " + " ".join(f"{u} {c}" for u, c in ms) for st, rd, ms in CAMPS]
+    out += [f"CAR {st} {w} " + " ".join(cs) for st, w, cs in CAROUSELS] + ["CARITEM " + " ".join(map(str, x)) for x in CAR_ITEMS]
     print(len(augs), "augments;", "not used:", [x[0] for x in left])
     meta["locked"] = [uid[l[0]] for l in LOCKS]
     open(A.out, "w").write("\n".join(out) + "\n"); json.dump(meta, open(os.path.splitext(A.out)[0] + ".json", "w"), ensure_ascii=False, indent=0)

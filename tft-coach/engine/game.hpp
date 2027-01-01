@@ -22,10 +22,12 @@ struct AugDef { std::string id; int tier, rounds, needTrait, needCount; std::vec
 struct TabRow { int at; float w; std::vector<AugOp> ops; };
 struct Meta { int main, hold; std::vector<int> units; std::vector<std::pair<int, int>> items; };      // a comp real players use; hold: level to stay at until its cheap carry has three stars
 struct Table { std::string id; std::vector<TabRow> rows; };
+struct CarRow { int stage; float w; int cost[9]; }; struct CarLoad { int stage; float w; int comps, pans, full, emblems, crowns, theme; };      // what a carousel offers: champion costs, then items
 // One event is rolled per game. Weights are the published shares.
 enum Event { EV_CRESCENDO, EV_CHEAP, EV_GOLDEN, EV_SCOUT, EV_START_ITEM, EV_START_COMPS, EV_GOLDSUB, EV_GOLD_FIRST, EV_GIFTS, EV_FORGE, EV_ROLLSUB, EV_CRABS, EV_TWO, EV_THREE, EV_UPGRADED, EV_BEATDROP, EV_EMBLEMS, EV_PRIS_FIRST, EV_PRIS_ALL, EV_STAR, EV_LUCKY, EV_TOUR, EV_SUPERSTAR, EV_GOLD_LAST, EV_PRIS_LAST, N_EVENTS };
 
 // Training knobs: share of seats made to save until 4-1, and the reward a round for playing the chosen trait.
+inline bool TUNE_PVEHP = true;      // losing to monsters costs health; public sources disagree on this
 inline float TUNE_SAVER = 0, TUNE_GOAL = 0.01f;
 // Variety: each seat is dealt a different target team and may not repeat the team or carry of its last MEMORY games; later it may.
 inline bool TUNE_VARY = false; constexpr int MEMORY = 5; inline std::atomic<int> CARRIES[256];
@@ -39,7 +41,7 @@ struct Rules { float odds[11][5]; int copies[5], xpNeed[11], baseDmg[9], streak[
 struct Lock { int unit, level, kind, need, a, b, c; };
 
 struct FullSet : SetData {
-  Rules R; std::vector<Lock> locks; std::vector<AugDef> augs; std::vector<int> byCost[5], lockOf, byTier[3], goals, goalNeed; std::vector<Table> tables; std::vector<std::vector<int>> collab; std::vector<Meta> metas; int tab[16] = {0};
+  Rules R; std::vector<Lock> locks; std::vector<AugDef> augs; std::vector<int> byCost[5], lockOf, byTier[3], goals, goalNeed; std::vector<Table> tables; std::vector<std::vector<int>> collab; std::vector<Meta> metas; int tab[16] = {0}; std::vector<CarRow> cars; std::vector<CarLoad> loads; int freeMove = -1, blindPick = -1, crown = -1;      // augments that change who picks first and last
   std::vector<std::array<float, 4>> unitR; std::vector<std::vector<float>> traitR, itemR; int nComp = 0; std::vector<std::vector<int>> craft; int idx[128] = {0};
 #ifndef __wasm__
   void load(const std::string &path) { std::ifstream f(path); if (!f) fail("cannot open " + path); parse(f); }
@@ -70,10 +72,18 @@ struct FullSet : SetData {
       else if (k == "TABLE") { Table t; int nr; f >> t.id >> nr; while (nr--) { TabRow r; int no; f >> r.at >> r.w >> no; while (no--) { AugOp o; f >> o.when >> o.arg >> o.kind; for (float &v : o.v) f >> v; r.ops.push_back(o); } t.rows.push_back(r); } tables.push_back(t); }
       else if (k == "META") { Meta t; int m; f >> t.main >> t.hold >> m; t.units.resize(m); for (int &x : t.units) f >> x; f >> m; t.items.resize(m); for (auto &x : t.items) f >> x.first >> x.second; metas.push_back(t); }
       else if (k == "COLLAB") { int m; f >> m; std::vector<int> g(m); for (int &x : g) f >> x; collab.push_back(g); }
+      else if (k == "NPC") { UnitDef u; f >> u.id >> u.script >> u.hp >> u.ad >> u.as >> u.armor >> u.mr >> u.range; u.script += MON; u.mana = 0; u.role = u.range >= 3 ? MARKSMAN : FIGHTER; u.aa[0] = u.ad; npcs.push_back(u); }
+      else if (k == "CAMP") { Camp c; int m; f >> c.stage >> c.round >> m; c.who.resize(m); for (auto &x : c.who) f >> x.first >> x.second; camps.push_back(c); }
+      else if (k == "CAR") { CarRow c; f >> c.stage >> c.w; for (int &x : c.cost) f >> x; cars.push_back(c); }
+      else if (k == "CARITEM") { CarLoad c; f >> c.stage >> c.w >> c.comps >> c.pans >> c.full >> c.emblems >> c.crowns >> c.theme; loads.push_back(c); }
       else fail("bad token " + k);
       if (!f) fail("bad data near " + k);
     }
     if (traits.size() > MAX_TRAITS) fail("too many traits");
+    if (npcs.empty() || camps.empty() || cars.empty() || loads.empty()) fail("no monsters or carousels: run data/build_set.py");
+    for (const Camp &c : camps) for (auto &w : c.who) if (w.first < 0 || w.first >= (int)npcs.size() || w.second < 0 || w.second >= 28) fail("bad camp");
+    for (size_t i = 0; i < augs.size(); i++) { if (augs[i].id == "DA_YoungAndWildAndFree") freeMove = (int)i; if (augs[i].id == "DA_HardBargain") blindPick = (int)i; }
+    for (size_t i = 0; i < items.size() && crown < 0; i++) if (items[i].kind == IK_CROWN) crown = (int)i;
     craft.assign(nComp, std::vector<int>(nComp, -1));
     for (size_t i = nComp; i < items.size(); i++) if (items[i].comp[0] >= 0) { int a = items[i].comp[0], b = items[i].comp[1]; craft[a][b] = craft[b][a] = (int)i; }
     lockOf.assign(units.size(), -1); for (size_t i = 0; i < locks.size(); i++) lockOf[locks[i].unit] = (int)i;
@@ -466,16 +476,45 @@ class Game {
     if (round == 1) evGold = 3 + rng.below(8);
     for (Player &p : P) if (p.alive) { income(p); if (!(stage == 1 && round == 2)) addXp(p, 2); roundRules(p); }
     bool car = stage >= 2 && round == 4; int ak = stage == 2 && round == 1 ? 0 : stage == 3 && round == 2 ? 1 : stage == 4 && round == 2 ? 2 : -1;
-    if (car) for (int i = 0; i < NCAR; i++) { int lv = std::min(9, 3 + stage), t = 0; float r = rng.uni() * 100; for (; t < 4; t++) { r -= S->R.odds[lv][t]; if (r < 0) break; } carUnit[i] = (int16_t)randomUnit(P[0], t + 1); carItem[i] = (int16_t)(rng.uni() < 0.06f ? 8 + rng.below(2) : rng.below(8)); }
+    if (car) setCarousel();
     for (int s = 0; s < SEATS; s++) { Player &p = P[s]; if (!p.alive) continue; p.ended = false; p.acts = 0; p.formed = 0; for (int i = 0; i < p.no; i++) p.own[i].fresh = 0; p.rolls = 0; p.phase = PH_PLAN; p.hold = -1; carPick[s] = -1; if (car) { p.phase = PH_CAR; continue; } if (!(stage == 1 && round == 2) && !p.shopLock) rollShop(p); p.shopLock = 0; if (ak >= 0) offerAugs(p, ak); arrange(p); }
   }
+  template <class V> const typename V::value_type &byStage(const V &L) {      // a weighted row for this stage, or for the last stage listed
+    int at = 0; float tot = 0; for (auto &r : L) if (r.stage <= stage) at = std::max(at, r.stage); for (auto &r : L) if (r.stage == at) tot += r.w;
+    float z = rng.uni() * tot; size_t last = 0; for (size_t i = 0; i < L.size(); i++) if (L[i].stage == at) { last = i; if ((z -= L[i].w) < 0) break; } return L[last];
+  }
+  void setCarousel() {        // nine champions, no two alike where possible. Real ones sometimes have eleven or thirteen, but only nine can be shown.
+    const CarRow &c = byStage(S->cars); const CarLoad &l = byStage(S->loads); int it[NCAR + 1], m = 0; auto put = [&](int x) { if (m < NCAR) it[m++] = x; };
+    for (int i = 0; i < NCAR; i++) { for (int z = 0; z < 12; z++) { carUnit[i] = (int16_t)randomUnit(P[0], c.cost[i]); if (std::find(carUnit, carUnit + i, carUnit[i]) == carUnit + i) break; } }
+    for (int k = 0; k < l.pans; k++) put(8 + rng.below(2)); for (int k = 0; k < l.crowns; k++) put(S->crown); int th = l.theme ? rng.below(8) : -1;
+    for (int k = 0; k < l.emblems; k++) { int e = -1; for (int z = 0; z < 40; z++) { e = S->emblems[rng.below((int)S->emblems.size())]; if (th < 0 || S->items[e].comp[0] == th || S->items[e].comp[1] == th) break; } put(e); }
+    for (int k = 0; k < l.full; k++) put(randomItem(S->fullItems, th)); if (l.comps < 0) for (int k = 0; k < 8; k++) put(k); else for (int k = 0; k < l.comps; k++) put(rng.below(8)); while (m < NCAR) put(rng.below(8));
+    for (int i = NCAR - 1; i > 0; i--) std::swap(it[i], it[rng.below(i + 1)]); for (int i = 0; i < NCAR; i++) carItem[i] = (int16_t)it[i];
+  }
+  float carWorth(const Player &p, int i) const {      // how much a player wants carousel champion i: the target and pairs, then what the item does on the board
+    int d = carUnit[i], it = carItem[i], c1 = copies(p, d, 1); float v = 0.15f * S->units[d].cost + (fits(p, d) ? 0.8f : 0) + (c1 == 2 ? 1.5f : c1 == 1 ? 0.5f : 0) - (!p.bot && p.barred(d) ? 9 : 0), b = 0;
+    auto use = [&](int x) { float m = 0; for (int u = 0; u < p.no; u++) if (p.own[u].it[2] < 0) m = std::max(m, S->itemR[p.own[u].def][x] * (1 + 0.15f * p.own[u].star)); return m; }; int kd = S->items[it].kind;
+    if (kd == IK_CROWN) b = 3; else if (kd == IK_EMBLEM) b = S->items[it].trait == p.goal ? 2.f : 1.f; else if (kd != IK_COMP) b = use(it); else { b = it >= 8 ? 0.9f : 0.3f; for (int k = 0; k < p.ni; k++) if (p.inv[k] < S->nComp) { int x = S->craft[it][p.inv[k]]; if (x >= 0) b = std::max(b, S->items[x].kind == IK_CROWN ? 3.f : 0.8f * use(x)); } }
+    return v + b;
+  }
+  // Players are let go two at a time, the lowest health first. Whoever finds their choice gone takes the best of what is left for them.
   void carousel() {
-    int o[SEATS], m = 0; for (int s = 0; s < SEATS; s++) if (P[s].alive) o[m++] = s; std::sort(o, o + m, [&](int a, int b) { return P[a].hp != P[b].hp ? P[a].hp < P[b].hp : a < b; }); bool taken[NCAR] = {false};
-    for (int k = 0; k < m; k++) { int c = std::max(0, (int)carPick[o[k]]); if (taken[c]) { int free[NCAR], z = 0; for (int i = 0; i < NCAR; i++) if (!taken[i]) free[z++] = i; c = free[rng.below(z)]; } taken[c] = true; Player &p = P[o[k]]; grant(p, carUnit[c]); addInv(p, carItem[c]); fire(p, W_CAROUSEL); }
+    int o[SEATS], grp[SEATS], m = 0; for (int s = 0; s < SEATS; s++) if (P[s].alive) o[m++] = s; for (int i = m - 1; i > 0; i--) std::swap(o[i], o[rng.below(i + 1)]);      // equal health: in random order
+    auto has = [&](int s, int a) { for (int i = 0; i < P[s].na; i++) if (a >= 0 && P[s].augs[i] == a) return true; return false; };
+    std::stable_sort(o, o + m, [&](int a, int b) { int x = has(a, S->blindPick) ? 2 : has(a, S->freeMove) ? 0 : 1, y = has(b, S->blindPick) ? 2 : has(b, S->freeMove) ? 0 : 1; return x != y ? x < y : P[a].hp < P[b].hp; });
+    for (int k = 0, q = 0; k < m; k++) grp[k] = has(o[k], S->blindPick) ? 99 : has(o[k], S->freeMove) ? -1 : q++ / 2;
+    for (int k = 0; k + 1 < m; k++) for (int e = k + 1; e < m && grp[e] == grp[k]; e++) if (rng.below(2)) std::swap(o[k], o[e]);      // within a pair either may get there first
+    bool taken[NCAR] = {false};
+    for (int k = 0; k < m; k++) {
+      Player &p = P[o[k]]; int c = carPick[o[k]], b = -1; float bv = -1e9f;
+      if (grp[k] == 99) { int z = 0; for (int i = 0; i < NCAR; i++) if (!taken[i] && rng.below(++z) == 0) c = i; }      // Hard Bargain: handed one nobody took
+      if (c < 0 || c >= NCAR || taken[c]) { for (int i = 0; i < NCAR; i++) if (!taken[i]) { float v = carWorth(p, i); if (v > bv) { bv = v; b = i; } } c = b; }
+      taken[c] = true; grant(p, carUnit[c]); addInv(p, carItem[c]); fire(p, W_CAROUSEL);
+    }
   }
   void fight(int i, int j, bool ghost) {   // ghost: j is a copy and takes no result
     uint64_t seed = rng.next(); Combat c(*S, seed); Team ta = teamOf(P[i]), tb = teamOf(P[j]); if (trace) trace->push_back({ta, tb, seed, i, j, ghost, stage, round});
-    c.addTeam(ta, 0); int n0 = c.n; c.addTeam(tb, 1); Result r = c.run(); fights++;
+    c.addTeam(ta, 0); int n0 = c.n; c.addTeam(tb, 1); Result r = c.run(); fights++; for (int q = 0; q < ta.n && q < n0; q++) if (c.u[q].star == 3) ta.u[q].star = 4; for (int q = 0; q < tb.n && n0 + q < c.n; q++) if (c.u[n0 + q].star == 3) tb.u[q].star = 4;      // four stars reached during the fight count for what follows
     int hpi = P[i].hp, hpj = P[j].hp; settle(P[i], ta, r, 0, 0, hpj > hpi, tb); P[i].lastOpp2 = P[i].lastOpp; P[i].lastOpp = j;
     if (!ghost) { settle(P[j], tb, r, 1, n0, hpi > hpj, ta); P[j].lastOpp2 = P[j].lastOpp; P[j].lastOpp = i; if (P[i].pyramid && !P[j].pyramid) { P[j].pyramid = 1; P[j].gold = std::max(0, P[j].gold - 1); P[i].gold++; } else if (P[j].pyramid && !P[i].pyramid) { P[i].pyramid = 1; P[i].gold = std::max(0, P[i].gold - 1); P[j].gold++; } }
   }
@@ -512,6 +551,18 @@ class Game {
       case R_QUEST: { int q = (int)o.v[1]; if (cnt[q] >= (int)o.v[2] && !(p.prism >> S->traits[q].script & 1) && ++p.quest >= (int)o.v[3]) { p.prism |= 1u << S->traits[q].script; loot(p, 20); } break; }
       case R_BAREGOLD: for (int z = 0; z < r.bareDead[side]; z++) p.gold += rng.uni() < o.v[1]; break; case R_TREASURE: for (int z = 0; z < cnt1(TS_BEACH); z++) if (rng.uni() < o.v[1]) giveRow(p, S->tab[9], std::min(6, stage)); break; default: break; }
   }
+  // A monster round. Every monster carries a share of the published loot of this stage and drops it when it dies; stage 1 spreads one table over its three rounds.
+  const Camp &camp() const { const Camp *b = &S->camps[0]; for (const Camp &c : S->camps) if (c.stage < stage || (c.stage == stage && c.round <= round)) b = &c; return *b; }
+  void hunt(Player &p) {
+    const Camp &m = camp(); Combat c(*S, rng.next()); c.horn = false; c.addTeam(teamOf(p), 0); int n0 = c.n; c.addCamp(m, 1, event == EV_CRABS); int k = c.n - n0; Result r = c.run(); p.gold += (int)r.gold[0];
+    int left = 0, s = (int)(&p - P), off = rng.below(std::max(1, k)), at = 0; for (int i = 0; i < k; i++) left += c.u[n0 + i].alive; auto dropped = [&]() { return k > 0 && !c.u[n0 + (off + at++) % k].alive; }; hunts[std::min(stage, 7) - 1][left > 0]++;
+    int lt = -1; std::string nm = "LOOT" + std::to_string(std::min(6, stage)); for (size_t z = 0; z < S->tables.size(); z++) if (S->tables[z].id == nm) lt = (int)z;
+    if (stage > 1 || round == 2) lootRow[s] = drawRow(lt, 0);
+    if (const TabRow *row = lootRow[s]) { int q = 0; for (const AugOp &o : row->ops) { AugOp one = o; int cnt = std::max(1, (int)o.v[1]); one.v[1] = 1; for (int z = 0; z < cnt; z++, q++) if (stage > 1 || q % 3 == round - 2) if (dropped()) reward(p, one); } }
+    if (event == EV_CRABS) for (int z = 2 + rng.below(3); z > 0; z--) p.gold += dropped(); if (const AugOp *o = rule(p, R_BONUSORB)) for (int z = 0; z < (stage == 1 ? 2 : 4); z++) if (dropped() && rng.uni() < o->v[1]) p.gold += 2;
+    if (left && stage > 1 && TUNE_PVEHP) { int dmg = S->R.baseDmg[std::min(stage, 8)] + left; p.hp -= dmg; p.rew -= 0.002f * dmg; }      // the same rule as against players; nothing in stage 1
+  }
+  long hunts[7][2] = {{0}};      // monster rounds played and lost, by stage
   void resolve() {
     if (stage >= 2 && round == 4) { carousel(); round = 5; for (Player &p : P) if (p.alive) arrange(p); beginRound(); return; }
     for (Player &p : P) if (p.alive) { if (p.bot) autoItems(p, 0); else if (p.ni > 9) autoItems(p, 8); arrange(p); }
@@ -520,10 +571,7 @@ class Game {
       int q[SEATS], m = 0; for (int i = 0; i < SEATS; i++) if (P[i].alive) q[m++] = i;
       for (int tries = 0; tries < 8; tries++) { for (int i = m - 1; i > 0; i--) std::swap(q[i], q[rng.below(i + 1)]); bool ok = true; for (int i = 0; i + 1 < m; i += 2) ok &= P[q[i]].lastOpp != q[i + 1] && P[q[i + 1]].lastOpp != q[i]; if (ok) break; }
       for (int i = 0; i + 1 < m; i += 2) fight(q[i], q[i + 1], false); if (m & 1) fight(q[m - 1], q[rng.below(m - 1)], true);
-    } else for (Player &p : P) if (p.alive) {        // monsters: the published loot table for this stage, stage 1 spread over its three rounds
-      int lt = -1; std::string nm = "LOOT" + std::to_string(std::min(6, stage)); for (size_t z = 0; z < S->tables.size(); z++) if (S->tables[z].id == nm) lt = (int)z;
-      if (stage > 1) giveRow(p, lt, 0); else { if (round == 2) { lootRow[&p - P] = drawRow(lt, 0); } if (const TabRow *r = lootRow[&p - P]) { int k = 0; for (const AugOp &o : r->ops) { AugOp one = o; int m = std::max(1, (int)o.v[1]); one.v[1] = 1; for (int z = 0; z < m; z++, k++) if (k % 3 == round - 2) reward(p, one); } } }
-      if (event == EV_CRABS) p.gold += 2 + rng.below(3); if (const AugOp *o = rule(p, R_BONUSORB)) for (int k = 0; k < (stage == 1 ? 2 : 4); k++) if (rng.uni() < o->v[1]) p.gold += 2; }
+    } else for (Player &p : P) if (p.alive) hunt(p);
     for (Player &p : P) if (p.alive) unlocks(p);
     int dead[SEATS], nd = 0; for (int i = 0; i < SEATS; i++) if (P[i].alive && P[i].hp <= 0) dead[nd++] = i;      // lower remaining health finishes lower
     std::sort(dead, dead + nd, [&](int a, int b) { return P[a].hp != P[b].hp ? P[a].hp < P[b].hp : a < b; }); for (int k = 0; k < nd; k++) finish(P[dead[k]], alive--);

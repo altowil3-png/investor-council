@@ -3,6 +3,7 @@ import json, os
 import numpy as np
 import torch
 
+STICK = 0.12                          # a new direction after stage 2 must look clearly better (as in engine/mind.hpp)
 GLOBAL, ACTS = 110, 19                 # layout of the observation (engine/observe.hpp)
 ROUNDS = ((2, 1), (3, 1), (4, 1))     # when a player may change direction
 
@@ -30,11 +31,12 @@ class Goals:
             out[:, k] = net(torch.from_numpy(o), ids, torch.from_numpy(f), mask)[1].numpy()
         return out
 
-    def choose(self, net, e, i, rng, temp=0.06, keep=0.0):
+    def choose(self, net, e, i, rng, temp=0.06, keep=None):
         """New target traits for seats i, favouring high values. Returns an array for Env.set_goal."""
         g = np.full(e.N, -2, np.int32)
-        if len(i) and keep: i = i[rng.random(len(i)) >= keep]
+        # In training most seats keep the trait they were dealt, so every team gets played to the end.
+        if len(i) and keep: i = i[rng.random(len(i)) >= np.where(e.info()[i, 0] == 2, *keep)]
         if not len(i): return g
-        v = self.values(net, e, i)
+        v = self.values(net, e, i); v += STICK * ((self.ids[None] == e.goal()[i, None]) & (e.info()[i, 0] > 2)[:, None])
         if temp <= 0: g[i] = self.ids[v.argmax(1)]; return g
         p = np.exp((v - v.max(1, keepdims=True)) / temp); p /= p.sum(1, keepdims=True); g[i] = self.ids[(p.cumsum(1) > rng.random((len(i), 1))).argmax(1)]; return g

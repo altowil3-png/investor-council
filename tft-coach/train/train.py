@@ -13,8 +13,8 @@ BOTS = {"spend": 2, "curve": 3, "slowroll": 4}
 
 
 def knobs(prog):
-    """Saving seats and the reward for following the target trait: strong early, gone or faint by the end, so final play aims only at placement."""
-    return 0.3 * max(0., min(1., (0.7 - prog) / 0.3)), 0.006 + 0.024 * max(0., min(1., (0.85 - prog) / 0.35))
+    """Share of saving seats (gone by the end) and the reward for following the target trait (halved by the end, so every team stays playable)."""
+    return 0.3 * max(0., min(1., (0.7 - prog) / 0.3)), 0.04 + 0.04 * max(0., min(1., (0.85 - prog) / 0.35))
 
 
 def evaluate(net, S, GL, kind, games=200, seed=77, net_seats=1):
@@ -65,7 +65,7 @@ def main():
                 a[i], LP[t, i], V[t, i] = me.act(e, i); On[t, i] = True; Act[t, i] = a[i]
                 buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), e.mask[i].copy()))
             if len(j): a[j] = them.act(e, j)[0]
-            d = np.nonzero(on & (kind == 0) & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06, 0.3) if len(d) else None
+            d = np.nonzero(on & (kind == 0) & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06, (0.7, 0.8)) if len(d) else None
             e.step(a, kind); R[t], Dn[t] = e.rew, e.done == 1; games += float(e.done.sum()) / 8; pl += list(e.place[(e.done == 1) & learn])
             if new is not None: new[e.done == 1] = -2; e.set_goal(new)
         # Value of each seat's next decision; seats waiting for others are bridged over.
@@ -104,7 +104,7 @@ def main():
         if now - last_save > 180: last_save = now; torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, spent=spent + now - t0, past=past), ck + ".tmp"); os.replace(ck + ".tmp", ck)
     torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, spent=spent + time.time() - t0, past=past), ck)
     if halted: print("stopped at", it, flush=True); return
-    L.tft_tune(0, 0.006); fin = {name: evaluate(net, S, GL, b, 600, 991) for name, b in BOTS.items()}; print("final", fin, flush=True); log.write(json.dumps(dict(final=fin, it=it, decisions=total)) + "\n")
+    L.tft_tune(0, 0.04); fin = {name: evaluate(net, S, GL, b, 600, 991) for name, b in BOTS.items()}; print("final", fin, flush=True); log.write(json.dumps(dict(final=fin, it=it, decisions=total)) + "\n")
 
 
 if __name__ == "__main__":

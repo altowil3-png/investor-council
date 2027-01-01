@@ -355,7 +355,7 @@ class Game {
   void arrange(Player &p) {        // strongest legal lineup, leaning toward the trait this player aims for
     bool on[MAX_OWN] = {false}; int idx[MAX_OWN], cnt[MAX_TRAITS]; for (int i = 0; i < p.no; i++) idx[i] = i;
     auto rate = [&](int i) { const Own &o = p.own[i]; float v = S->unitR[o.def][o.star - 1]; for (int16_t q : o.it) if (q >= 0) v += 0.8f; if (p.goal >= 0) for (int t : S->units[o.def].traits) if (t == p.goal) v += 0.3f; return v; };
-    auto value = [&]() { float v = boardStrength(p, on, cnt); return p.goal < 0 ? v : v + 0.12f * std::min(cnt[p.goal], S->goalNeed[p.goal]); };
+    auto value = [&]() { float v = boardStrength(p, on, cnt); return p.goal < 0 ? v : v + 0.3f * std::min(cnt[p.goal], S->goalNeed[p.goal]); };
     std::sort(idx, idx + p.no, [&](int a, int b) { float x = rate(a), y = rate(b); return x != y ? x > y : a < b; });
     bool early = stage < 4 || (stage == 4 && round < 6); auto barred = [&](int i) { return early && p.star5 >= 0 && p.own[i].def == p.star5; };      // the gifted five-cost waits for 4-6
     int m = std::min(p.no, std::min(slots(p), MAX_SIDE - 3)), used = 0; for (int i = 0; i < p.no && used < m; i++) { int w = S->units[p.own[idx[i]].def].script == BARON ? 2 : 1; if (used + w > m || barred(idx[i])) continue; on[idx[i]] = true; used += w; }
@@ -477,7 +477,7 @@ class Game {
     if (stage >= 2 && round == 4) { carousel(); round = 5; for (Player &p : P) if (p.alive) arrange(p); beginRound(); return; }
     for (Player &p : P) if (p.alive) { if (p.bot) autoItems(p, 0); else if (p.ni > 9) autoItems(p, 8); arrange(p); }
     if (pvp()) {
-      for (Player &p : P) if (p.alive && p.goal >= 0) { int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); p.rew += TUNE_GOAL * std::min(1.f, (float)cnt[p.goal] / S->goalNeed[p.goal]); }
+      for (Player &p : P) if (p.alive && p.goal >= 0) { int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); float f = std::min(1.f, (float)cnt[p.goal] / S->goalNeed[p.goal]); p.rew += TUNE_GOAL * f * f; }
       int q[SEATS], m = 0; for (int i = 0; i < SEATS; i++) if (P[i].alive) q[m++] = i;
       for (int tries = 0; tries < 8; tries++) { for (int i = m - 1; i > 0; i--) std::swap(q[i], q[rng.below(i + 1)]); bool ok = true; for (int i = 0; i + 1 < m; i += 2) ok &= P[q[i]].lastOpp != q[i + 1] && P[q[i + 1]].lastOpp != q[i]; if (ok) break; }
       for (int i = 0; i + 1 < m; i += 2) fight(q[i], q[i + 1], false); if (m & 1) fight(q[m - 1], q[rng.below(m - 1)], true);

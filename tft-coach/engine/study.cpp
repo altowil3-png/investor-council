@@ -18,7 +18,7 @@ int main(int argc, char **v) {
     Game g(S, (uint64_t)(seed + q) * 7919 + 13); Rng r(seed + q); struct Snap { int seat, key, level, gold, hp, rolls; }; std::vector<Snap> snaps; int g21[SEATS];
     while (!g.over) {
       int key = g.stage * 10 + g.round;
-      if (goalRound(g)) for (int s = 0; s < SEATS; s++) if (g.P[s].alive && !g.P[s].ended) { Player &p = g.P[s]; int was = p.goal; if (s == 0 && rule == "randgoal") { p.goal = (int16_t)S->goals[r.below((int)S->goals.size())]; g.arrange(p); } else if (s == 0 && rule == "stay" && key > 21) continue; else net.chooseGoal(g, s, r, 0.06f); if (key == 21) g21[s] = p.goal; else if (key == 41) { goals++; changed += p.goal != g21[s]; } (void)was; }
+      if (goalRound(g)) for (int s = 0; s < SEATS; s++) if (g.P[s].alive && !g.P[s].ended) { Player &p = g.P[s]; int was = p.goal; if (s == 0 && rule == "randgoal") { p.goal = (int16_t)S->goals[r.below((int)S->goals.size())]; g.arrange(p); } else if (s == 0 && rule == "stay" && key > 21) continue; else if (rule == "dealt" && p.goal >= 0) { if (key == 21) g21[s] = p.goal; else if (key == 41) { goals++; changed += p.goal != g21[s]; } continue; } else net.chooseGoal(g, s, r, 0.06f); if (key == 21) g21[s] = p.goal; else if (key == 41) { goals++; changed += p.goal != g21[s]; } (void)was; }
       for (int s = 0; s < SEATS; s++) {
         bool fin = false; while (g.P[s].alive && !g.P[s].ended && !fin) {
           Player &p = g.P[s]; float lg[N_ACT]; net.run(g, s, lg); int a = -1;

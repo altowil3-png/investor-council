@@ -21,7 +21,7 @@ def main():
 
     D = {}
     with ThreadPoolExecutor(A.procs) as ex:
-        for rule, d in ex.map(run, [(r, k) for r in A.rules.split(",") for k in range(3 * A.games // per)]):
+        for rule, d in ex.map(run, [(r, k) for r in A.rules.split(",") for k in range(max(1, 3 * A.games // per))]):
             if d: D.setdefault(rule, []).append(d)
     for rule, L in D.items(): D[rule] = merge(L); json.dump(D[rule], open(os.path.join(out, rule + ".json"), "w"))
     report(I, out)

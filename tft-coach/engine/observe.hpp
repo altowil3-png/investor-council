@@ -7,7 +7,7 @@ namespace tft {
 inline int nU(const FullSet &S) { return (int)S.units.size(); }
 inline int nT(const FullSet &S) { return (int)S.traits.size(); }
 constexpr int G_GLOBAL = 84 + N_EVENTS + 1, NTOK = SHOP + MAX_OWN + NCAND + NAUG + NCAR, TOK_F = 10, N_IDS = NTOK * 3 + MAX_AUG;
-inline int obsDim(const FullSet &S) { return G_GLOBAL + 4 * nU(S) + 3 * nT(S) + 2 + S.nComp + 2 * (int)S.locks.size(); }
+inline int obsDim(const FullSet &S) { return G_GLOBAL + 4 * nU(S) + 3 * nT(S) + 2 + S.nComp + 2 * (int)S.locks.size() + 6 + nT(S) + NFORM; }
 
 // Tokens in order: shop slots, owned units, items that could be placed, offered augments, carousel picks.
 // Each has three ids (champion, item, augment; 0 = none) and a few facts. The last ids are the augments already taken.
@@ -34,6 +34,9 @@ inline void observe(const Game &g, int s, float *o, int32_t *ids, float *tf) {
   if (p.goal >= 0) { gl[p.goal] = 1; gl[T] = (float)cnt[p.goal] / S.goalNeed[p.goal]; } else gl[T + 1] = 1;
   for (int i = 0; i < p.ni; i++) if (p.inv[i] < S.nComp) cp[p.inv[i]] += 0.5f;
   for (int i = 0; i < L; i++) { bool op = p.open >> i & 1; lk[i] = op ? 0 : g.progress(p, S.locks[i]); lk[L + i] = op; }
+  float *ex = lk + 2 * L; ex[0] = p.shopLock; ex[1] = std::min(3, p.removers) / 3.f; ex[2] = std::min(3, p.reforgers) / 3.f; ex[3] = p.tool == 1; ex[4] = p.tool == 2;      // tools in hand
+  for (int i = 0; i < SEATS; i++) if (i != s && g.P[i].alive) { int oc[MAX_TRAITS]; g.countTraits(g.P[i], nullptr, oc); for (int t : S.goals) if (oc[t] * 5 >= S.goalNeed[t] * 3) ex[6 + t] += 1 / 7.f; ex[6 + T + g.P[i].form] += 1 / 7.f; }      // scouting: teams and formations of the others
+  if (p.goal >= 0) ex[5] = ex[6 + p.goal];
   auto fits = [&](int d) { const auto &tr = S.units[d].traits; return p.goal >= 0 && std::find(tr.begin(), tr.end(), (int)p.goal) != tr.end(); }; auto has = [&](int d) { for (int i = 0; i < p.no; i++) if (p.own[i].def == d) return true; return false; };
   int q = 0; auto tok = [&](int u, int it, int a) { ids[q * 3] = u + 1; ids[q * 3 + 1] = it + 1; ids[q * 3 + 2] = a + 1; return tf + q * TOK_F; };
   auto unitFacts = [&](float *f, int d) { f[0] = S.units[d].cost / 5.f; f[1] = g.copies(p, d, 1) / 2.f; f[2] = g.copies(p, d, 2) / 2.f; f[4] = fits(d); f[5] = !has(d); f[6] = S.unitR[d][0]; f[7] = S.lockOf[d] >= 0; };

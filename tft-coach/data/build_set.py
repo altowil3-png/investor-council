@@ -216,7 +216,7 @@ def main():
             if k[0] == "d": return f("DUP", int(k[1]), n)
             if k[0] == "t": return f("TUNIT", tapi["DA_TrueDamage19"], n)
             return f("RUNIT", int(k[1]), int(k[3]), n, -1)
-        k, n = q[1], int(q[2]); return {"g": lambda: f("GOLD", n), "c": lambda: f("COMP", -1, n), "cu": lambda: f("COMP", -2, n), "ci": lambda: f("ITEM", -1, n, -1, -1), "rad": lambda: f("RADIANT", -1, n), "art": lambda: f("ITEM", -2, n, -1, -1), "em": lambda: f("EMBLEM", -1, n), "crown": lambda: f("TEAMSIZE", n), "spat": lambda: f("COMP", 8, n), "pan": lambda: f("COMP", 9, n), "roll": lambda: f("ROLL", n), "xp": lambda: f("XP", n)}[k]()
+        k, n = q[1], int(q[2]); return {"g": lambda: f("GOLD", n), "c": lambda: f("COMP", -1, n), "cu": lambda: f("COMP", -2, n), "ci": lambda: f("ITEM", -1, n, -1, -1), "rad": lambda: f("RADIANT", -1, n), "art": lambda: f("ITEM", -2, n, -1, -1), "em": lambda: f("EMBLEM", -1, n), "crown": lambda: f("TEAMSIZE", n), "spat": lambda: f("COMP", 8, n), "pan": lambda: f("COMP", 9, n), "roll": lambda: f("ROLL", n), "rm": lambda: f("REMOVER", n), "rf": lambda: f("REFORGER", n), "xp": lambda: f("XP", n)}[k]()
     for k, rows in TAB["tables"].items(): out.append(f"TABLE {k} {len(rows)} " + " ".join((lambda o: f"{r[0]} {r[1]} {len(o)} " + " ".join(" ".join(num(x) for x in z) for z in o))([z for w in r[2] for z in op(w)]) for r in rows))
     for g in TAB["collab"]: ids = [names[x] for x in g if x in names]; out.append(f"COLLAB {len(ids)} " + " ".join(map(str, ids)))
     print(len(augs), "augments;", "not used:", [x[0] for x in left])

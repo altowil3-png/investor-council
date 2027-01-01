@@ -8,13 +8,13 @@
 namespace tft {
 
 constexpr int SEATS = 8, MAX_OWN = 20, MAX_INV = 24, SHOP = 5, NCAND = 12, NAUG = 3, NCAR = 9, NFORM = 6, MAX_AUG = 6, MAX_OPS = 8;
-enum Act { A_END, A_ROLL, A_XP, A_BUY0, A_UNIT0 = A_BUY0 + SHOP, A_ITEM0 = A_UNIT0 + MAX_OWN, A_AUG0 = A_ITEM0 + NCAND, A_AUGR0 = A_AUG0 + NAUG, A_CAR0 = A_AUGR0 + NAUG, A_FORM0 = A_CAR0 + NCAR, N_ACT = A_FORM0 + NFORM };
+enum Act { A_END, A_ROLL, A_XP, A_BUY0, A_UNIT0 = A_BUY0 + SHOP, A_ITEM0 = A_UNIT0 + MAX_OWN, A_AUG0 = A_ITEM0 + NCAND, A_AUGR0 = A_AUG0 + NAUG, A_CAR0 = A_AUGR0 + NAUG, A_FORM0 = A_CAR0 + NCAR, A_LOCK = A_FORM0 + NFORM, A_REMOVE, A_REFORGE, N_ACT };      // lock the shop for next round; strip or reroll the items of one champion
 enum Phase { PH_PLAN, PH_AUG, PH_GIVE, PH_CAR };
 constexpr int MAX_ACTS = 120;     // per round, per player
 
 // Augment effects: when it happens, what it gives. Orders match data/augments.py.
 enum { W_NOW, W_ROUND, W_STAGE, W_AFTER_ROUNDS, W_NEXT_ROUNDS, W_LEVEL, W_LEVELUP, W_AFTER_COMBATS, W_EVERY_COMBATS, W_WIN, W_LOSS, W_COMBAT, W_CAROUSEL, W_NEXT_STAGES, W_NEXT_WINS, W_NEXT_LOSSES };
-enum { K_GOLD, K_XP, K_ROLL, K_HP, K_COMP, K_ITEM, K_EMBLEM, K_RADIANT, K_RUNIT, K_UNIT, K_TUNIT, K_DUP, K_PACK, K_AUGMENT, K_TEAMSIZE, K_CAP, K_NOINTEREST, K_XPBONUS, K_XPCOST, K_FREEROLL, K_STREAK, K_STAT, K_GROW, K_FX, K_HPINT, K_DLOSS, K_FSTREAK, K_NEXTTIER, K_PERM, K_RULE, K_TABLE };
+enum { K_GOLD, K_XP, K_ROLL, K_HP, K_COMP, K_ITEM, K_EMBLEM, K_RADIANT, K_RUNIT, K_UNIT, K_TUNIT, K_DUP, K_PACK, K_AUGMENT, K_TEAMSIZE, K_CAP, K_NOINTEREST, K_XPBONUS, K_XPCOST, K_FREEROLL, K_STREAK, K_STAT, K_GROW, K_FX, K_HPINT, K_DLOSS, K_FSTREAK, K_NEXTTIER, K_PERM, K_RULE, K_TABLE, K_REMOVER, K_REFORGER };
 enum { R_INVESTED = 1, R_KINGSLAYER, R_LUCKY, R_CRAFTROLL, R_CLEARMIND, R_CLUTTERED, R_SLAMMIN, R_NOSCOUT, R_THREESTAR1, R_EARLY, R_CLONING, R_SALVAGE, R_VIRTUE, R_EGG, R_SPREE, R_MIXITEMS, R_MIXBENCH, R_RECOMB, R_NO3STAR, R_DICE, R_CHAOS, R_COOKPOT, R_STATCONS, R_AIMHIGH,
        R_HIGHROLL, R_STARPOWER, R_LADDER, R_WARPATH, R_PILFER, R_PYRAMID, R_QUEST, R_CHEAT, R_SOLO, R_WEIGHT, R_BONUSORB, R_BAREGOLD, R_TIMESKIP, R_EXPEDITION, R_TREASURE, R_REFORGE, R_DUMMYSELF, N_RULES };
 struct AugOp { int when, arg, kind; float v[4]; };
@@ -100,6 +100,7 @@ struct FullSet : SetData {
 struct Own { int16_t def; int8_t star, board; int16_t it[3]; int8_t fresh = 0; };      // fresh: bought this round
 struct Player {
   int hp, gold, level, xp, streak, place, no, ni, acts, lastOpp, lastOpp2, rolls, lastDmg, lastWin, form, formed, phase, hold, na, nextTier, offerRolled;
+  int8_t shopLock, tool; int removers, reforgers;      // tool: 1 remover or 2 reforger in hand, waiting for a champion
   uint64_t ban[2]; bool barred(int d) const { return ban[d >> 6] >> (d & 63) & 1; }
   int freeRolls, cap, noInterest, xpBonus, xpCost, teamPlus, doubleLoss, fastStreak, totalRolls, combats, rounds, bought, memo;
   int8_t scroll; int beats, beatReq; float beast;      // Gu Feng scroll (1 prayer, 2 beast), Smeech's beats
@@ -250,7 +251,7 @@ class Game {
       case K_PACK: { int g = (int)v[0]; while (g > 0) { int c = std::min(g, 1 + rng.below(std::min(5, stage + 1))); grant(p, randomUnit(p, c)); g -= c; } break; }
       case K_AUGMENT: takeAug(p, pickAug(p, (int)v[0], true)); break; case K_TEAMSIZE: p.teamPlus += (int)v[0]; break; case K_CAP: p.cap += (int)v[0]; break; case K_NOINTEREST: p.noInterest = 1; break; case K_XPBONUS: p.xpBonus += (int)v[0]; break; case K_XPCOST: p.xpCost -= (int)v[0]; break;
       case K_FREEROLL: p.freeChance = v[0]; break; case K_STREAK: p.streak = (int)v[0]; break; case K_HPINT: p.hpPerInterest = v[0]; break; case K_DLOSS: p.doubleLoss = 1; break; case K_FSTREAK: p.fastStreak = 1; break; case K_NEXTTIER: p.nextTier = (int)v[0]; break;
-      case K_RULE: startRule(p, o); break; case K_TABLE: for (int k = 0; k < std::max(1, n); k++) giveRow(p, (int)v[0], 0); break; default: break;       // combat effects are read when a team is built
+      case K_RULE: startRule(p, o); break; case K_REMOVER: p.removers += (int)v[0]; break; case K_REFORGER: p.reforgers += (int)v[0]; break; case K_TABLE: for (int k = 0; k < std::max(1, n); k++) giveRow(p, (int)v[0], 0); break; default: break;       // combat effects are read when a team is built
     }
   }
   void loot(Player &p, float worth) {                    // a mixed bag of roughly this much gold value
@@ -305,6 +306,7 @@ class Game {
     std::memset(m, 0, N_ACT); const Player &p = P[s]; if (!p.alive || p.ended) return;
     if (p.phase == PH_AUG) { for (int i = 0; i < NAUG; i++) { m[A_AUG0 + i] = 1; m[A_AUGR0 + i] = (p.offerRolled >> (2 * i) & 3) < (event == EV_SCOUT ? 2 : 1); } return; }
     if (p.phase == PH_CAR) { bool any = false; for (int i = 0; i < NCAR; i++) any |= (m[A_CAR0 + i] = p.bot || !p.barred(carUnit[i])); if (!any) for (int i = 0; i < NCAR; i++) m[A_CAR0 + i] = 1; return; }
+    if (p.phase == PH_GIVE && p.tool) { bool any = false; for (int i = 0; i < p.no; i++) any |= (m[A_UNIT0 + i] = p.own[i].it[0] >= 0); if (!any) m[A_END] = 1; return; }
     if (p.phase == PH_GIVE) { bool any = false; for (int i = 0; i < p.no; i++) any |= (m[A_UNIT0 + i] = canHold(p.own[i], p.hold)); if (!any) m[A_END] = 1; return; }
     m[A_END] = 1; if (p.acts >= MAX_ACTS) return;
     m[A_ROLL] = (p.gold >= 2 || p.freeRolls > 0) && !p.skip; m[A_XP] = p.gold >= p.xpCost && p.level < S->R.maxLevel;
@@ -312,6 +314,7 @@ class Game {
     if (p.no > 1) for (int i = 0; i < p.no; i++) m[A_UNIT0 + i] = !(p.noSell && p.own[i].board) && !(p.own[i].fresh && p.no < 9 + slots(p));      // a champion just bought is only sold again when space runs out
     if (p.ni > 0) { Cand c[NCAND]; int k = cands(p, c); for (int i = 0; i < k; i++) { bool any = S->items[c[i].item].kind == IK_CROWN; for (int j = 0; j < p.no && !any; j++) any = canHold(p.own[j], c[i].item); m[A_ITEM0 + i] = any; } }
     for (int i = 0; i < NFORM; i++) m[A_FORM0 + i] = i != p.form && !p.formed;
+    { bool worn = false; for (int i = 0; i < p.no; i++) worn |= p.own[i].it[0] >= 0; m[A_REMOVE] = p.removers > 0 && worn && p.ni + 3 <= MAX_INV; m[A_REFORGE] = p.reforgers > 0 && worn; bool any = false; for (int d : p.shop) any |= d >= 0; m[A_LOCK] = any && !p.shopLock; }
     if (p.saver && !p.bot && stage >= 2 && stage < 4 && p.hp > 35) {      // no rolling below 54 gold, experience only at set rounds, no stray buys that drop an interest step
       if (p.gold < 54 && !p.freeRolls) m[A_ROLL] = 0; if (p.gold < 54 && round != 1 && round != 5) m[A_XP] = 0;
       if (p.gold >= 10) for (int i = 0; i < SHOP; i++) if (m[A_BUY0 + i] && (p.gold - S->units[p.shop[i]].cost) / 10 < p.gold / 10 && !copies(p, p.shop[i], 1)) m[A_BUY0 + i] = 0;
@@ -321,6 +324,12 @@ class Game {
   void takeFrom(Player &p, int a, int b) { if (b > a) std::swap(a, b); p.inv[a] = p.inv[--p.ni]; if (b >= 0) p.inv[b] = p.inv[--p.ni]; }
   void putItem(Player &p, int unit, const Cand &c) { takeFrom(p, c.a, c.b); if (unit < 0) { addInv(p, c.item); return; } for (auto &q : p.own[unit].it) if (q < 0) { q = (int16_t)c.item; break; } if (c.b >= 0) if (const AugOp *r = rule(p, R_CRAFTROLL)) p.freeRolls += (int)r->v[1]; }
 
+  void useTool(Player &p, Own &o) {          // a remover returns the items; a reforger turns each into another of its kind
+    for (int16_t &q : o.it) if (q >= 0) { int k = S->items[q].kind; if (p.tool == 1) { addInv(p, q); q = -1; } else { const auto &L = k == IK_FULL ? S->fullItems : k == IK_RADIANT ? S->radiants : k == IK_ARTIFACT ? S->artifacts : S->emblems; if (k == IK_COMP) q = (int16_t)((q + 1 + rng.below(7)) % 8); else for (int z = 0; z < 12; z++) { int c = L[rng.below((int)L.size())]; if (c != q && S->items[c].proc != P_THIEF && !(k == IK_EMBLEM && hasTraitId(o.def, S->items[c].trait))) { q = (int16_t)c; break; } } } }
+    if (p.tool == 1) p.removers -= p.removers < 90; else p.reforgers--;
+  }
+  bool hasTraitId(int def, int t) const { const auto &v = S->units[def].traits; return std::find(v.begin(), v.end(), t) != v.end(); }
+
   // Applies one action. Returns true when the whole table has finished.
   bool act(int s, int a) {
     Player &p = P[s]; if (!legal(s, a)) { uint8_t m[N_ACT]; maskOf(s, m); a = A_END; if (!m[A_END]) for (int i = 0; i < N_ACT; i++) if (m[i]) { a = i; break; } }
@@ -328,9 +337,10 @@ class Game {
     if (p.cheatNeed > 0 && (a == p.cheatKind || (p.cheatKind == A_BUY0 && a >= A_BUY0 && a < A_UNIT0)) && ++p.cheatCount >= p.cheatNeed) { loot(p, (float)p.cheatPay); p.cheatNeed = 0; }
     if (p.phase == PH_AUG) { if (a >= A_AUGR0) { int i = a - A_AUGR0, t = S->augs[p.offer[i]].tier; p.offerRolled += 1 << (2 * i); p.offer[i] = (int16_t)pickAug(p, t); } else { int k = p.offer[a - A_AUG0]; p.phase = PH_PLAN; for (auto &o : p.offer) o = -1; takeAug(p, k); arrange(p); } return false; }
     if (p.phase == PH_CAR) { carPick[s] = (int8_t)(a - A_CAR0); p.ended = true; }
+    else if (p.phase == PH_GIVE && p.tool) { if (a >= A_UNIT0 && a < A_ITEM0) useTool(p, p.own[a - A_UNIT0]); p.tool = 0; p.phase = PH_PLAN; arrange(p); }
     else if (p.phase == PH_GIVE) { Cand c[NCAND]; int k = cands(p, c), z = -1; for (int i = 0; i < k; i++) if (c[i].item == p.hold) z = i; if (a >= A_UNIT0 && a < A_ITEM0 && z >= 0) putItem(p, a - A_UNIT0, c[z]); p.phase = PH_PLAN; p.hold = -1; arrange(p); }
     else if (a == A_END) p.ended = true;
-    else if (a == A_ROLL) { bool free = p.freeRolls > 0; if (free) p.freeRolls--; else { p.gold -= 2; p.pop += 2; } p.pop += free; p.rolls++; p.totalRolls++; if (p.freeChance > 0 && rng.uni() < p.freeChance) p.freeRolls++; rollShop(p); if (stage == 2 && round <= 4) unlocks(p); if (p.pop >= 20 && owns(p, SERAPHINE)) { p.pop -= 20; grant(p, randomUnit(p, std::min(4, std::max(1, p.level - 4)))); } }
+    else if (a == A_ROLL) { p.shopLock = 0; bool free = p.freeRolls > 0; if (free) p.freeRolls--; else { p.gold -= 2; p.pop += 2; } p.pop += free; p.rolls++; p.totalRolls++; if (p.freeChance > 0 && rng.uni() < p.freeChance) p.freeRolls++; rollShop(p); if (stage == 2 && round <= 4) unlocks(p); if (p.pop >= 20 && owns(p, SERAPHINE)) { p.pop -= 20; grant(p, randomUnit(p, std::min(4, std::max(1, p.level - 4)))); } }
     else if (a == A_XP) { p.gold -= p.xpCost; addXp(p, 4 + p.xpBonus); }
     else if (a < A_UNIT0) {
       int16_t &d = p.shop[a - A_BUY0]; int def = d; p.gold -= S->units[def].cost; d = -1; p.bought++;
@@ -338,6 +348,7 @@ class Game {
       if (p.aim > 0 && S->units[def].cost >= 5 && S->lockOf[def] >= 0) { p.aim--; p.gold += 7; addInv(p, S->ideal[def][0]); }
     } else if (a < A_ITEM0) drop(p, a - A_UNIT0, true);
     else if (a < A_AUG0) { Cand c[NCAND]; cands(p, c); const Cand &k = c[a - A_ITEM0]; if (S->items[k.item].kind == IK_CROWN) putItem(p, -1, k); else { p.hold = k.item; p.phase = PH_GIVE; } }
+    else if (a == A_LOCK) p.shopLock = 1; else if (a > A_LOCK) { p.tool = (int8_t)(a - A_LOCK); p.phase = PH_GIVE; }
     else { p.form = a - A_FORM0; p.formed = 1; }      // one change a round, or self-play wastes its turns shuffling
     if (a >= A_XP && a < A_ITEM0 && p.phase == PH_PLAN) arrange(p);
     for (const Player &q : P) if (q.alive && !q.ended) return false;
@@ -437,7 +448,7 @@ class Game {
     for (Player &p : P) if (p.alive) { income(p); if (!(stage == 1 && round == 2)) addXp(p, 2); roundRules(p); }
     bool car = stage >= 2 && round == 4; int ak = stage == 2 && round == 1 ? 0 : stage == 3 && round == 2 ? 1 : stage == 4 && round == 2 ? 2 : -1;
     if (car) for (int i = 0; i < NCAR; i++) { int lv = std::min(9, 3 + stage), t = 0; float r = rng.uni() * 100; for (; t < 4; t++) { r -= S->R.odds[lv][t]; if (r < 0) break; } carUnit[i] = (int16_t)randomUnit(P[0], t + 1); carItem[i] = (int16_t)(rng.uni() < 0.06f ? 8 + rng.below(2) : rng.below(8)); }
-    for (int s = 0; s < SEATS; s++) { Player &p = P[s]; if (!p.alive) continue; p.ended = false; p.acts = 0; p.formed = 0; for (int i = 0; i < p.no; i++) p.own[i].fresh = 0; p.rolls = 0; p.phase = PH_PLAN; p.hold = -1; carPick[s] = -1; if (car) { p.phase = PH_CAR; continue; } if (!(stage == 1 && round == 2)) rollShop(p); if (ak >= 0) offerAugs(p, ak); arrange(p); }
+    for (int s = 0; s < SEATS; s++) { Player &p = P[s]; if (!p.alive) continue; p.ended = false; p.acts = 0; p.formed = 0; for (int i = 0; i < p.no; i++) p.own[i].fresh = 0; p.rolls = 0; p.phase = PH_PLAN; p.hold = -1; carPick[s] = -1; if (car) { p.phase = PH_CAR; continue; } if (!(stage == 1 && round == 2) && !p.shopLock) rollShop(p); p.shopLock = 0; if (ak >= 0) offerAugs(p, ak); arrange(p); }
   }
   void carousel() {
     int o[SEATS], m = 0; for (int s = 0; s < SEATS; s++) if (P[s].alive) o[m++] = s; std::sort(o, o + m, [&](int a, int b) { return P[a].hp != P[b].hp ? P[a].hp < P[b].hp : a < b; }); bool taken[NCAR] = {false};

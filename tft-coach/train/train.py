@@ -1,10 +1,10 @@
 """Self-play training with PPO. Resumable: checkpoints are written every few minutes."""
-import argparse, copy, json, os, time
+import argparse, json, os, time
 import numpy as np
 import torch
 from torch.distributions import Categorical
 from sim import *
-from net import make, mind
+from net import make, mind, upgrade
 from goals import Goals
 from calibrate import load
 
@@ -34,19 +34,19 @@ def evaluate(net, S, GL, kind, games=200, seed=77, net_seats=1):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True); ap.add_argument("--ratings"); ap.add_argument("--out", required=True)
-    ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--total", type=float, default=0, help="planned length over all runs, for the learning schedule"); ap.add_argument("--games", type=int, default=256)
+    ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--final", type=int, default=600, help="games in the closing evaluation"); ap.add_argument("--total", type=float, default=0, help="planned length over all runs, for the learning schedule"); ap.add_argument("--games", type=int, default=256)
     ap.add_argument("--steps", type=int, default=128); ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=2); ap.add_argument("--batch", type=int, default=4096)
     A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); torch.manual_seed(A.seed); np.random.seed(A.seed)
     S = Set(A.set)
     if A.ratings: load(S, A.ratings)
-    net = make(S); GL = Goals(S, A.set); rng = np.random.default_rng(A.seed); opt = torch.optim.Adam(net.parameters(), A.lr, eps=1e-5, fused=True); ck = os.path.join(A.out, "last.pt")
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu"); snap = lambda: {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}; net = make(S).to(dev); GL = Goals(S, A.set); rng = np.random.default_rng(A.seed); opt = torch.optim.Adam(net.parameters(), A.lr, eps=1e-5, fused=True); ck = os.path.join(A.out, "last.pt")
     names = [u["name"] for u in json.load(open(os.path.splitext(A.set)[0] + ".json"))["units"]]; share, car = np.zeros(S.U, np.float32), np.zeros(S.U, np.int32)
     it = total = games = 0; spent = 0.0; past = []
     if os.path.exists(ck):
-        z = torch.load(ck, weights_only=False); net.load_state_dict(z["net"]); opt.load_state_dict(z["opt"]); [g.update(fused=True, foreach=None) for g in opt.param_groups]; it, total, spent, past = z["it"], z["total"], z["spent"], z["past"]; games = z.get("games", 0); share = z.get("share", share)
+        z = torch.load(ck, weights_only=False, map_location="cpu"); same = z["net"]["body.0.weight"].shape == net.body[0].weight.shape; net.load_state_dict(upgrade(z["net"], S.D)); "opt" in z and same and opt.load_state_dict(z["opt"]); [g.update(fused=True, foreach=None) for g in opt.param_groups]; it, total, spent, past = z["it"], z["total"], z["spent"], [upgrade(q, S.D) for q in z.get("past", [])] or [snap()]; games = z.get("games", 0); share = z.get("share", share)
         print("resumed at", it, flush=True)
-    else: past = [copy.deepcopy(net.state_dict())]
+    else: past = [snap()]
     L.tft_vary(1); L.tft_tune(*knobs(spent / 60 / max(A.total, spent / 60 + A.minutes))); e = Env(S, A.games, A.seed + 1000 * it + 1); old = make(S)
     # Seat plan: most seats learn; some are earlier versions, and a few are scripted, so play stays varied.
     kind = np.zeros((A.games, 8), np.int32); isold = np.zeros((A.games, 8), bool)
@@ -81,10 +81,10 @@ def main():
             adv[t] = np.where(o & known, x, 0); ok[t] = o & known
             na = np.where(o, np.where(known, x, 0), na); nv = np.where(o, V[t], nv); pr = np.where(o, 0, pr); known = known | o
         I = [np.concatenate([b[q] for b in buf]) for q in range(2, 6)]; tt = np.concatenate([np.full(len(b[1]), b[0]) for b in buf]); ss = np.concatenate([b[1] for b in buf])
-        k = ok[tt, ss]; X = [torch.from_numpy(x[k]) for x in I]; tt, ss = tt[k], ss[k]; ad = torch.from_numpy(adv[tt, ss]); v0 = torch.from_numpy(V[tt, ss]); ret = ad + v0
-        ac, lp = torch.from_numpy(Act[tt, ss]), torch.from_numpy(LP[tt, ss]); n = len(ac); total += n; kl = 0.0; nb = 0
+        k = ok[tt, ss]; X = [torch.from_numpy(x[k]).to(dev) for x in I]; tt, ss = tt[k], ss[k]; ad = torch.from_numpy(adv[tt, ss]).to(dev); v0 = torch.from_numpy(V[tt, ss]).to(dev); ret = ad + v0
+        ac, lp = torch.from_numpy(Act[tt, ss]).to(dev), torch.from_numpy(LP[tt, ss]).to(dev); n = len(ac); total += n; kl = 0.0; nb = 0
         for ep in range(A.epochs):
-            p = torch.randperm(n)[:n if ep == 0 else n // 2]          # the second pass revisits half
+            p = torch.randperm(n, device=dev)[:n if ep == 0 else n // 2]          # the second pass revisits half
             for q in range(0, len(p), A.batch):
                 m = p[q:q + A.batch]; lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg, validate_args=False); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
                 g = ad[m]; g = (g - g.mean()) / (g.std() + 1e-6)
@@ -92,7 +92,7 @@ def main():
                 loss = pi + .5 * vl - ent * en; opt.zero_grad(); loss.backward(); nn = torch.nn.utils.clip_grad_norm_(net.parameters(), .5); opt.step(); kl += (lp[m] - nl).mean().item(); nb += 1
             if kl / nb > 0.03: break
         it += 1; ev = 1 - ((ret - v0).var() / ret.var()).item()
-        if it % 25 == 0: past.append(copy.deepcopy(net.state_dict())); past = past[:1] + past[1:][-19:]
+        if it % 25 == 0: past.append(snap()); past = past[:1] + past[1:][-19:]
         stop = os.path.join(A.out, "stop"); halted = os.path.exists(stop)          # create this file to save and leave early
         now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), games=round(games), saver=round(sv, 2), goal=round(gw, 3), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / nb, 4))
         if now - last_eval > EVERY:
@@ -104,7 +104,7 @@ def main():
         if now - last_save > 180: last_save = now; torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, share=share, spent=spent + now - t0, past=past), ck + ".tmp"); os.replace(ck + ".tmp", ck)
     torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, share=share, spent=spent + time.time() - t0, past=past), ck)
     if halted: print("stopped at", it, flush=True); return
-    L.tft_vary(0); L.tft_tune(0, 0.04); fin = {name: evaluate(net, S, GL, b, 600, 991) for name, b in BOTS.items()}; print("final", fin, flush=True); log.write(json.dumps(dict(final=fin, it=it, decisions=total)) + "\n")
+    L.tft_vary(0); L.tft_tune(0, 0.04); fin = {name: evaluate(net, S, GL, b, A.final, 991) for name, b in BOTS.items()}; print("final", fin, flush=True); log.write(json.dumps(dict(final=fin, it=it, decisions=total)) + "\n")
 
 
 if __name__ == "__main__":

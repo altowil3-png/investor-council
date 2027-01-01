@@ -4,12 +4,12 @@ import numpy as np
 import torch
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, os.path.join(R, "train"))
 from sim import *
-from net import make, mind
+from net import make, mind, upgrade
 from goals import Goals
 from calibrate import load
 
 f = os.path.join(R, "data", "set19.txt"); S = load(Set(f), os.path.join(R, "data", "ratings19.npz")); torch.manual_seed(1); net = make(S)
-if len(sys.argv) > 1: net.load_state_dict(torch.load(sys.argv[1], weights_only=False)["net"])
+if len(sys.argv) > 1: net.load_state_dict(upgrade(torch.load(sys.argv[1], weights_only=False, map_location="cpu")["net"], S.D))
 M, GL, e = mind(S, net), Goals(S, f), Env(S, 24, 3); worst = [0, 0, 0]; n = 0; tc = tt = 0
 for t in range(260):
     on = e.observe(); i = np.nonzero(on)[0]; a = np.zeros(e.N, np.int32); z = time.time(); a[i], lp, v = M.act(e, i); tc += time.time() - z; assert (e.mask[i, a[i]] > 0).all()

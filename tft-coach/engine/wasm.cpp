@@ -48,7 +48,7 @@ void dumpSeat(const Game &g, int s) {
 }
 // One readable step: kind (1 roll, 2 level, 3 buy, 4 sell, 5 make item, 6 give it to, 7 augment, 8 reroll augment, 9 carousel, 10 formation), subject, detail.
 void describe(const Game &g, int s, int a, int *d) {
-  const Player &p = g.P[s]; d[0] = a == A_END ? 0 : a == A_ROLL ? 1 : a == A_XP ? 2 : a < A_UNIT0 ? 3 : a < A_ITEM0 ? (p.phase == PH_GIVE ? 6 : 4) : a < A_AUG0 ? 5 : a < A_AUGR0 ? 7 : a < A_CAR0 ? 8 : a < A_FORM0 ? 9 : 10; d[1] = d[2] = -1;
+  const Player &p = g.P[s]; d[0] = a == A_END ? 0 : a == A_ROLL ? 1 : a == A_XP ? 2 : a < A_UNIT0 ? 3 : a < A_ITEM0 ? (p.phase == PH_GIVE ? 6 : 4) : a < A_AUG0 ? 5 : a < A_AUGR0 ? 7 : a < A_CAR0 ? 8 : a < A_FORM0 ? 9 : a < A_LOCK ? 10 : a == A_LOCK ? 11 : 0; d[1] = d[2] = -1; if (d[0] == 6 && p.tool) { d[0] = 11 + p.tool; d[1] = p.own[a - A_UNIT0].def; d[2] = p.own[a - A_UNIT0].star; }
   if (d[0] == 3) d[1] = p.shop[a - A_BUY0]; if (d[0] == 4 || d[0] == 6) { d[1] = p.own[a - A_UNIT0].def; d[2] = p.own[a - A_UNIT0].star; } if (d[0] == 5) { Cand c[NCAND]; int k = g.cands(p, c); if (a - A_ITEM0 < k) d[1] = c[a - A_ITEM0].item; } if (d[0] == 7) d[1] = p.offer[a - A_AUG0]; if (d[0] == 8) d[1] = a - A_AUGR0; if (d[0] == 9) { d[1] = g.carUnit[a - A_CAR0]; d[2] = g.carItem[a - A_CAR0]; } if (d[0] == 10) d[1] = a - A_FORM0;
 }
 int starOf(const Player &p, int def) { int st = 0; for (int i = 0; i < p.no; i++) if (p.own[i].def == def) st = std::max(st, (int)p.own[i].star); return st; }

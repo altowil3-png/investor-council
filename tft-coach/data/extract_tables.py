@@ -5,7 +5,9 @@ M=json.load(open('/home/user/investor-council/tft-coach/data/set19.json')); unit
 def word(n,k):
     l=n.lower().strip(); k=int(k)
     if 'gold coin' in l or l=='gold': return f'g{k}'
-    if re.search(r'item remover|reforger|magnetic|unique tactician|masterwork',l): return 'rad1' if 'masterwork' in l else 'x'
+    if re.search(r'item remover|magnetic',l): return f'rm{k}'
+    if 'reforger' in l: return f'rf{k}'
+    if re.search(r'unique tactician|masterwork',l): return 'rad1' if 'masterwork' in l else 'x'
     if 'component anvil' in l: return f'cu{k}'
     if re.fullmatch(r'(random |unique )?components?',l): return f'c{k}'
     if re.search(r'radiant lucky item chest|unique radiant item|random radiant',l): return f'rad{k}'

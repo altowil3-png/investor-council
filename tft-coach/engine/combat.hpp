@@ -25,7 +25,7 @@ struct U {
   float shield, shieldT, stun, castT, busy, atkT, moveT, age, untT, immT;
   float burnT, woundT, sunder, sunderT, shred, shredT, slow, slowT, weak, weakT, capT, vuln, vulnT, vampMiss, asMiss, captDA;
   float venom, venomR; int venomSrc, discs, nail, blues;
-  float lockT; bool lockSh; float mul, c[6], healedTot, recv, over, overCap, defer, deferR, lichT; int kills, hero, hitsTaken, bind; float elT, execu; bool front, bare; uint32_t tm;
+  float lockT; bool lockSh, emp; float mul, c[6], healedTot, recv, over, overCap, defer, deferR, lichT; int kills, hero, hitsTaken, bind; float elT, execu; bool front, bare; uint32_t tm;
   struct { int stat; float v, t; } buf[10]; int nb;
   int itemIx[3]; int procs[3]; const float *pv[3]; float ps[3]; int np;
   uint32_t tr;            // scripted traits this unit holds
@@ -84,11 +84,15 @@ class Combat {
     int nf = 0, allItems = 0; for (int i = 0; i < tm.n; i++) { nf += tm.u[i].cell / COLS == 3; for (int q : tm.u[i].items) allItems += q >= 0; }
     for (int k = 0; k < tm.nm; k++) if (tm.m[k].kind == CM_FX && nfx[side] < 24) fx[side][nfx[side]++] = tm.m[k];
     if (T[side][TS_ILL]) { float bs = -1; for (int i = 0; i < tm.n; i++) { int o[10], k = traitsOf(S, tm.u[i], o), its = 0; bool ill = false; for (int q = 0; q < k; q++) ill |= S.traits[o[q]].script == TS_ILL; for (int q : tm.u[i].items) its += q >= 0; const UnitDef &d = S.units[tm.u[i].def]; float v = its * 10 + d.cost * (1 + tm.u[i].star); if (d.role != TANK && (v + (ill ? 15 : 0)) > bs) { bs = v + (ill ? 15 : 0); illAP[side] = apUser(d.script); } } }
+    uint32_t emp = 0; if (T[side][TS_BEACH]) for (int z = 0, k = tcount[side][TS_BEACH] >= 5 ? 2 : 1; z < k; z++) {      // each instrument goes to the free hex that reaches the most champions, its own team first
+      int bc = -1, bs = 0; for (int c = 0; c < 28; c++) { int v = 0; bool used = false; for (int i = 0; i < tm.n; i++) { used |= tm.u[i].cell == c; if (emp >> i & 1 || hex().dist[tm.u[i].cell][c] != 1) continue; int o[10], q = traitsOf(S, tm.u[i], o); bool own = false; for (int a = 0; a < q; a++) own |= S.traits[o[a]].script == TS_BEACH; v += own ? 4 : 1; } if (!used && v > bs) { bs = v; bc = c; } }
+      if (bc >= 0) for (int i = 0; i < tm.n; i++) if (hex().dist[tm.u[i].cell][bc] == 1) emp |= 1u << i;
+    }
     int wild[2] = {-1, -1};
     if (fxOf(side, FX_RUNWILD)) for (int z = 0; z < 2; z++) { float bs = -1; for (int i = 0; i < tm.n; i++) { if (i == wild[0]) continue; int its = 0, o[10], c = traitsOf(S, tm.u[i], o); bool kda = false; for (int q = 0; q < c; q++) kda |= S.traits[o[q]].script == TS_KDA; for (int q : tm.u[i].items) its += q >= 0; float v = S.units[tm.u[i].def].cost * (1 + tm.u[i].star); if (kda && its < 3 && v > bs) { bs = v; wild[z] = i; } } }
     for (int i = 0; i < tm.n && n < MAX_UNITS; i++) {
       Placed p = tm.u[i]; const UnitDef &d = S.units[p.def]; float st[N_STATS]; std::memcpy(st, team, sizeof st);
-      U &x = u[n]; std::memset((void *)&x, 0, sizeof x); int mine[10], m = traitsOf(S, p, mine);
+      U &x = u[n]; std::memset((void *)&x, 0, sizeof x); x.emp = emp >> i & 1; int mine[10], m = traitsOf(S, p, mine);
       for (int q = 0; q < m; q++) { int t = mine[q]; if (S.traits[t].script) x.tr |= 1u << S.traits[t].script; if (tier[t] >= 0) for (int z = 0; z < N_STATS; z++) st[z] += S.traits[t].tiers[tier[t]].self[z]; }
       if (i == wild[0] || i == wild[1]) for (int k = 0; k < 3; k++) if (p.items[k] < 0) { p.items[k] = S.ideal[p.def][k]; st[S_HP] += 30; break; }
       int its[3] = {p.items[0], p.items[1], p.items[2]};
@@ -215,7 +219,7 @@ class Combat {
     if (const float *v = T[side][TS_ILL]) {      // mixer: three fifths of the Decibels on damage, the rest on health
       static const float ad[11] = {0, .035f, .07f, .102f, .134f, .162f, .19f, .215f, .24f, .26f, .28f}, ap[11] = {0, .032f, .064f, .094f, .124f, .149f, .174f, .197f, .22f, .24f, .26f}, hp[11] = {0, .018f, .036f, .052f, .068f, .084f, .10f, .116f, .132f, .146f, .16f};
       int total = (int)v[0], d = std::min(10, (total * 3 + 4) / 5), h = std::min(10, total - d); float k = v[2] * (has1(x, TS_ILL) ? 1.f : v[1]); st[illAP[side] ? S_AP : S_AD] += k * (illAP[side] ? ap[d] : ad[d]); st[S_HP_PCT] += k * hp[h]; }
-    if (const float *v = T[side][TS_BEACH]) if (has1(x, TS_BEACH)) st[S_AS] += v[0];
+    if (const float *v = T[side][TS_BEACH]) if (x.emp && has1(x, TS_BEACH)) st[S_AS] += v[0];
   }
   bool has1(const U &x, int ts) const { return x.tr >> ts & 1; }
 
@@ -607,12 +611,12 @@ class Combat {
   template <class F> void traitTick(int i, F every, bool second) {
     U &x = u[i]; const float *v;
     if (x.spot && (v = T[x.side][TS_MANAGER]) && every(v[2])) managerTick(x);
+    if (x.emp && (v = T[x.side][TS_BEACH]) && every(3.f)) { heal(i, v[2] * x.maxhp); if (has1(x, TS_BEACH)) gainMana(x, v[1]); }
     if (!x.tr) { if (x.summon && i == idol[x.side]) idolTick(i, every); return; }
     if ((v = T[x.side][TS_KDA]) && has1(x, TS_KDA) && prevBelow(x.age, v[9])) kdaPulse(i);
     if ((v = T[x.side][TS_IONIC]) && has1(x, TS_IONIC) && every(v[0])) { heal(i, v[1] * x.maxhp); x.asb += v[2]; }
     if ((v = T[x.side][TS_SWIFT]) && has1(x, TS_SWIFT) && every(v[1]) && x.age / v[1] <= v[2] + 0.5f) x.asb += v[0];
     if ((v = T[x.side][TS_BEACH]) && has1(x, TS_BEACH)) {
-      if (every(3.f)) { heal(i, v[2] * x.maxhp); gainMana(x, v[1]); }
       if (v[3] > 0 && every(10.f)) { heal(i, v[3] * x.maxhp); gainMana(x, v[4]); }
     }
     (void)second;

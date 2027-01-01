@@ -8,7 +8,7 @@ understood are left out of the offers rather than offered with a wrong effect.
 import re
 
 WHEN = ["NOW", "ROUND", "STAGE", "AFTER_ROUNDS", "NEXT_ROUNDS", "LEVEL", "LEVELUP", "AFTER_COMBATS", "EVERY_COMBATS", "WIN", "LOSS", "COMBAT", "CAROUSEL", "NEXT_STAGES", "NEXT_WINS", "NEXT_LOSSES"]
-KIND = ["GOLD", "XP", "ROLL", "HP", "COMP", "ITEM", "EMBLEM", "RADIANT", "RUNIT", "UNIT", "TUNIT", "DUP", "PACK", "AUGMENT", "TEAMSIZE", "CAP", "NOINTEREST", "XPBONUS", "XPCOST", "FREEROLL", "STREAK", "STAT", "GROW", "COMBAT_FX", "HP_PER_INTEREST", "DOUBLE_LOSS", "FAST_STREAK", "NEXT_TIER", "PERM", "RULE", "TABLE"]
+KIND = ["GOLD", "XP", "ROLL", "HP", "COMP", "ITEM", "EMBLEM", "RADIANT", "RUNIT", "UNIT", "TUNIT", "DUP", "PACK", "AUGMENT", "TEAMSIZE", "CAP", "NOINTEREST", "XPBONUS", "XPCOST", "FREEROLL", "STREAK", "STAT", "GROW", "COMBAT_FX", "HP_PER_INTEREST", "DOUBLE_LOSS", "FAST_STREAK", "NEXT_TIER", "PERM", "RULE", "TABLE", "REMOVER", "REFORGER"]
 W, K = {k: i for i, k in enumerate(WHEN)}, {k: i for i, k in enumerate(KIND)}
 # Who a combat stat applies to. 100+trait: units of a trait. 200+item: holders of an item.
 COND = {k: i for i, k in enumerate(["ALL", "BACK", "BACK2", "FRONT", "FRONT2", "BARE", "HOLDING", "FIVE", "MELEE", "CENTER", "EMBLEM3", "ONE", "UPTO4", "BOTTOMRIGHT", "TWINS", "BIGSMALL"])}
@@ -99,7 +99,9 @@ def reward(p, ctx):
     if re.fullmatch(r"(random )?(radiant items?|radiant lucky item chests?)", low): return [("RADIANT", -1, n)]
     if re.fullmatch(r"(random )?emblems?( of a random trait)?", low): return [("EMBLEM", -1, n)]
     if re.fullmatch(r"(lesser )?champion duplicators?", low): return [("DUP", 3 if "lesser" in low else 5, n)]
-    if re.fullmatch(r"(magnetic removers?|golden item removers?|reforgers?|tiny duplicators?)", low): return []
+    if re.fullmatch(r"(magnetic|item|golden item) removers?", low): return [("REMOVER", 99 if "golden" in low else n)]
+    if re.fullmatch(r"reforgers?", low): return [("REFORGER", n)]
+    if re.fullmatch(r"tiny duplicators?", low): return [("DUP", 1, n)]
     if low in ("spatula", "frying pan"): return [("COMP", 8 if low == "spatula" else 9, n)]
     m = re.fullmatch(r"random completed item that builds from (.+)", low)
     if m: c = next((i for k, i in ctx["compname"].items() if k.lower() == m[1].strip()), None); return None if c is None else [("ITEM", -1, n, c, -1)]

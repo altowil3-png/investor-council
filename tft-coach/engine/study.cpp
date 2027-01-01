@@ -38,6 +38,7 @@ int main(int argc, char **v) {
       }
     }
     for (auto &z : snaps) { int pl = g.P[z.seat].place; for (int b : {0, pl <= 2 ? 1 : pl >= 6 ? 2 : -1}) if (b >= 0) { Row &x = R[b][z.key]; x.n++; x.level += z.level; x.gold += z.gold; x.hp += z.hp; x.rolls += z.rolls; } }
+    for (int s = 0; s < SEATS; s++) { int c = g.carryOf(g.P[s]), k = 0, t = 0, st = 0; if (c < 0) continue; for (int z = 0; z < SEATS; z++) { k += g.carryOf(g.P[z]) == c; t += g.P[z].goal == g.P[s].goal; } for (int i = 0; i < g.P[s].no; i++) if (g.P[s].own[i].def == c) st = std::max(st, (int)g.P[s].own[i].star); ids("same_carry", k, g.P[s].place); ids("same_goal", t, g.P[s].place); ids("carry_star", k * 10 + st, g.P[s].place); }
     int h = g.P[0].place; hero += h; hero2 += h * h; htop += h <= 4; hwin += h == 1;
     for (int s = 0; s < SEATS; s++) {
       const Player &p = g.P[s]; int pl = p.place, cnt[MAX_TRAITS]; g.countTraits(p, nullptr, cnt); ids("goal", p.goal, pl); if (p.goal >= 0 && cnt[p.goal] >= S->goalNeed[p.goal]) ids("reached", p.goal, pl); ids("level", p.level, pl); ids("event", g.event, pl); ids("form", p.form, pl); for (int i = 0; i < p.na; i++) ids("aug", p.augs[i], pl);

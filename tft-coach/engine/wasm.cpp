@@ -21,6 +21,18 @@ int choose(const Game &g, int s, Rng &r, const Plan *pl) {
   return a == A_END && pl->floor >= 0 && (p.gold - 2 >= pl->floor || p.freeRolls > 0) && g.legal(s, A_ROLL) ? (int)A_ROLL : a;
 }
 bool goalRound(const Game &g) { return g.round == 1 && g.stage >= 2 && g.stage <= 4; }
+// For a game to watch: every seat takes its own favourite among the targets nobody else holds, leaving out the ones just watched and others built on the same trait.
+bool watched(int c, const int *skip, int ns) { auto base = [](int k) { return k >= Game::META0 ? S->metas[k - Game::META0].main : k; }; for (int i = 0; i < ns; i++) if (skip[i] >= 0 && skip[i] < Game::META0 + (int)S->metas.size() && base(skip[i]) == base(c)) return true; return false; }
+void dealGoals(Game &g, Rng &r, const int *skip, int ns) {
+  int ord[SEATS]; for (int i = 0; i < SEATS; i++) { int j = r.below(i + 1); ord[i] = ord[j]; ord[j] = i; }
+  if (g.stage == 2) for (Player &p : g.P) g.setTarget(p, -1);
+  for (int s : ord) {
+    Player &p = g.P[s]; if (!p.alive || p.ended) continue; auto v = net.goalValues(g, s); float top = -1e9f, t = 0;
+    for (size_t i = 0; i < v.size(); i++) { int c = Mind::option(*S, (int)i); bool out = watched(c, skip, ns); for (int z = 0; z < SEATS; z++) out |= z != s && g.P[z].alive && g.code(g.P[z]) == c; if (out) v[i] = -1e9f; else if (g.stage > 2 && c == g.code(p)) v[i] += Mind::STICK; top = std::max(top, v[i]); }
+    if (top < -1e8f) continue; for (float &x : v) t += x = x < -1e8f ? 0 : std::exp((x - top) / 0.06f); float z = r.uni() * t; int pick = -1; for (size_t i = 0; i < v.size(); i++) if (v[i] > 0) { pick = (int)i; if ((z -= v[i]) < 0) break; }
+    g.setTarget(p, Mind::option(*S, pick)); g.arrange(p);
+  }
+}
 // Plays until the game ends, or until `stop` says so at the start of a round.
 template <class Stop> void play(Game &g, Rng &r, int hero, const Plan *pl, Stop stop, bool keepGoal = false) {
   int st = g.stage, rd = g.round;
@@ -30,10 +42,11 @@ template <class Stop> void play(Game &g, Rng &r, int hero, const Plan *pl, Stop 
     for (int s = 0; s < SEATS; s++) {
       bool fin = false, mine = s == hero && pl && first; int used = 0;
       while (g.P[s].alive && !g.P[s].ended && !fin) {
+        if (mine && pl->level) g.P[s].bot = g.P[s].level < pl->level;         // the person may level even where the target says to stay
         if (mine && used < 300) g.P[s].acts = std::min(g.P[s].acts, 60);      // a plan is carried out in full, past the usual action cap
         int a = mine && used < (int)pl->force.size() ? pl->force[used] : choose(g, s, r, mine ? pl : nullptr); used++; fin = g.act(s, a);
       }
-      if (fin) { g.resolve(); break; }
+      if (mine) g.P[s].bot = false; if (fin) { g.resolve(); break; }
     }
   }
 }
@@ -99,11 +112,11 @@ __attribute__((export_name("w_policy"))) int w_policy(int t, int seat, int seed)
   for (int k = 0; k < 90; k++) { float lg[N_ACT]; net.run(g, seat, lg); int a = net.sample(lg, r, 3.f), d[3]; if (a == A_END) break; describe(g, seat, a, d); int had = starOf(p, d[1]); if (d[0] == 9) { push({9, d[1], d[2], p.gold}); break; } g.act(seat, a); if (d[0] == 3) { int st = starOf(p, d[1]); d[2] = st > had && had ? st + 10 : st; } if (d[0] == 2) d[2] = p.level; if (d[0]) push({d[0], d[1], d[2], p.gold}); }
   return (int)out.size() / 4;
 }
-// Full recorded game. out: per decision [seat, stage, round, kind, subject, detail, gold, level, hp, xp, streak, goal], then places and the event.
-__attribute__((export_name("w_game"))) int w_game(int seed) {
-  std::unique_ptr<Game> gp(new Game(S, (uint64_t)seed * 7919 + 13)); Game &g = *gp; fightLog.clear(); g.trace = &fightLog; Rng r(seed); out.clear(); int n = 0;
+// Full recorded game. skip: targets watched lately, kept out of this game. out: per decision [seat, stage, round, kind, subject, detail, gold, level, hp, xp, streak, goal], then places and the event.
+__attribute__((export_name("w_game"))) int w_game(int seed, const int *skip, int ns) {
+  std::unique_ptr<Game> gp(new Game(S, (uint64_t)seed * 7919 + 13)); Game &g = *gp; fightLog.clear(); g.trace = &fightLog; Rng r(seed); out.clear(); int n = 0; for (Player &p : g.P) if (p.goal >= 0 && watched(g.code(p), skip, ns)) g.setTarget(p, -1);
   while (!g.over) {
-    if (goalRound(g)) for (int s = 0; s < SEATS; s++) if (g.P[s].alive && !g.P[s].ended) net.chooseGoal(g, s, r, 0.06f);
+    if (goalRound(g)) dealGoals(g, r, skip, ns);
     for (int s = 0; s < SEATS; s++) {
       Player &p = g.P[s]; bool fin = false;
       while (p.alive && !p.ended && !fin) { int a = choose(g, s, r, nullptr), d[3], gold = p.gold, lv = p.level; describe(g, s, a, d); int had = d[0] == 3 ? starOf(p, d[1]) : 0; fin = g.act(s, a); if (d[0] == 3) { int st = starOf(p, d[1]); d[2] = st > had && had ? st + 10 : st; } if (d[0] == 2) d[2] = p.level; push({s, g.stage, g.round, d[0], d[1], d[2], gold, lv, p.hp, p.xp, p.streak, g.code(p)}); n++; }

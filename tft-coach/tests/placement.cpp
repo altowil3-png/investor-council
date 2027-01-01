@@ -31,7 +31,7 @@ int main(int argc, char **v) {
     if (!mb.empty()) play(g, r, -1, nullptr, stop); else while (!g.over && !stop(g)) for (int s = 0; s < SEATS; s++) { bool fin = false; while (g.P[s].alive && !g.P[s].ended && !fin) fin = g.act(s, bot(g, s, 2 + s % 3, r)); if (fin) { g.resolve(); break; } }
     if (g.over || g.stage != st || g.round != rd) continue; std::vector<Team> mine[SEATS], all; for (int s = 0; s < SEATS; s++) if (g.P[s].alive) { all.push_back(g.teamOf(g.P[s])); for (int j = 0; j < SEATS; j++) if (g.likely(s, j)) mine[s].push_back(g.teamOf(g.P[j])); }
     if (!other.empty()) for (int s = q % 4; s < SEATS && done < boards; s += 4) {
-      if (!g.P[s].alive || mine[s].empty()) continue; done++; g.P[s].phase = PH_PLAN; uint64_t sd = (uint64_t)(seed + q) * 1000003 + s; Game x[V] = {g, g, g, g, g};
+      if (!g.P[s].alive || mine[s].empty()) continue; done++; g.P[s].phase = PH_PLAN; g.P[s].nw = 0; uint64_t sd = (uint64_t)(seed + q) * 1000003 + s; Game x[V] = {g, g, g, g, g};
       for (int k = 0; k < MAX_MOVES; k++) for (int z = 0; z < 3; z++) { uint8_t m[N_ACT]; x[1].maskOf(s, m); int a = A_MOVE; if (z) do a = r.below(N_ACT); while (!m[a]); x[1].act(s, a); }
       int bf = g.P[s].form; float bv = -1; for (int f = 0; f < NFORM; f++) { Player p = g.P[s]; if (f != p.form) g.setForm(p, f); float y = win(g, p, mine[s], 16, sd + 7); if (y > bv) { bv = y; bf = f; } } for (int z : {2, 4}) if (bf != g.P[s].form) x[z].setForm(x[z].P[s], bf);
       improve(x[3], s, mine[s], sd + 77, &log); improve(x[4], s, mine[s], sd + 99);

@@ -64,7 +64,8 @@ def main():
         for t in range(T):
             on = e.observe(); a = np.zeros(N, np.int32); i = np.nonzero(on & learn)[0]; j = np.nonzero(on & isold)[0]
             if len(i):
-                mk = e.mask[i].copy(); wm, fl = e.wide(); fl = fl[i]; mk[fl] = wm[i[fl]]; Held[t, i] = fl; a[i], LP[t, i], V[t, i] = me.act(e, i); On[t, i] = True; Act[t, i] = a[i]
+                a[i], LP[t, i], V[t, i] = me.act(e, i); mk = e.mask[i].copy(); wm, fl = e.wide(); fl = fl[i] & (a[i] == A_END); mk[fl] = wm[i[fl]]; Held[t, i] = fl;      # only the choice to stop spending is copied
+                On[t, i] = True; Act[t, i] = a[i]
                 buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), mk))
             if len(j): a[j] = them.act(e, j)[0]
             d = np.nonzero(on & free & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06) if len(d) else None

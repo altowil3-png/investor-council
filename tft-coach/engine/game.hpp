@@ -178,7 +178,7 @@ class Game {
       if (event == EV_START_ITEM) offer(p, OF_FULL); if (event == EV_START_COMPS) { giveComp(p, -2); giveComp(p, -2); } if (event == EV_EMBLEMS) for (int k = 0; k < 3; k++) addInv(p, S->emblems[rng.below((int)S->emblems.size())]); if (event == EV_TOUR) for (int k = 0; k < 3; k++) grant(p, randomUnit(p, 1));
       p.star5 = -1; if (event == EV_STAR) { int f = randomUnit(p, 5); p.star5 = f; grant(p, f); for (int i = 0; i < p.no; i++) if (p.own[i].def == f) p.own[i].it[0] = (int16_t)S->ideal[f][0]; }
       if (!gs.empty() && rng.uni() < 0.9f) { int k = rng.below((int)gs.size()); setTarget(p, gs[k]); gs[k] = gs.back(); gs.pop_back(); }
-      int s = (int)(&p - P); if (TUNE_VARY && s == 1) p.saver = false; if (TUNE_VARY && s != 1) {
+      int s = (int)(&p - P); if (TUNE_VARY && s != 1) {
         // Seat 0 plays a comp real players use, seat 1 is left to choose for itself, the rest are dealt different traits; no repeats within MEMORY games.
         if (p.goal >= 0) { gs.push_back(p.goal); p.goal = -1; } bool real = !S->metas.empty() && s == 0; std::vector<int> ok; for (int z : gs) if (!real && std::find(pastGoal[s], pastGoal[s] + MEMORY, z) == pastGoal[s] + MEMORY) ok.push_back(z);
         if (real) for (int m = 0; m < (int)S->metas.size(); m++) { bool used = std::find(pastGoal[s], pastGoal[s] + MEMORY, META0 + m) != pastGoal[s] + MEMORY; for (int z = 0; z < s; z++) used |= P[z].meta == m; if (!used) ok.push_back(META0 + m); }

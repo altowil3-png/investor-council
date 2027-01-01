@@ -1,47 +1,42 @@
-// Eight-player game: economy, shared pool, shop, items, rounds, and combat.
+// Eight-player game: economy, shop, shared pool, unlock quests, augments, items, carousel, formations, rounds.
 #pragma once
 #include "combat.hpp"
 #include <fstream>
 #include <sstream>
-#include <stdexcept>
 
 namespace tft {
 
-constexpr int SEATS = 8, MAX_OWN = 20, MAX_INV = 16, SHOP = 5;
-enum Act { A_END, A_ROLL, A_XP, A_BUY0, A_SELL0 = A_BUY0 + SHOP, N_ACT = A_SELL0 + MAX_OWN };
-constexpr int MAX_ACTS = 100;      // per round, per player
+constexpr int SEATS = 8, MAX_OWN = 20, MAX_INV = 24, SHOP = 5, NCAND = 12, NAUG = 3, NCAR = 9, NFORM = 6, MAX_AUG = 6, MAX_OPS = 8;
+enum Act { A_END, A_ROLL, A_XP, A_BUY0, A_UNIT0 = A_BUY0 + SHOP, A_ITEM0 = A_UNIT0 + MAX_OWN, A_AUG0 = A_ITEM0 + NCAND, A_AUGR0 = A_AUG0 + NAUG, A_CAR0 = A_AUGR0 + NAUG, A_FORM0 = A_CAR0 + NCAR, N_ACT = A_FORM0 + NFORM };
+enum Phase { PH_PLAN, PH_AUG, PH_GIVE, PH_CAR };
+constexpr int MAX_ACTS = 120;     // per round, per player
 
-struct Rules {
-  float odds[11][5];
-  int copies[5];
-  int xpNeed[11];
-  int baseDmg[9];
-  int streak[8];                  // gold by streak length, capped at index 7
-  int maxLevel = 10;
-};
+// Augment effects: when it happens, what it gives. Orders match data/augments.py.
+enum { W_NOW, W_ROUND, W_STAGE, W_AFTER_ROUNDS, W_NEXT_ROUNDS, W_LEVEL, W_LEVELUP, W_AFTER_COMBATS, W_EVERY_COMBATS, W_WIN, W_LOSS, W_COMBAT, W_CAROUSEL, W_NEXT_STAGES, W_NEXT_WINS, W_NEXT_LOSSES };
+enum { K_GOLD, K_XP, K_ROLL, K_HP, K_COMP, K_ITEM, K_EMBLEM, K_RADIANT, K_RUNIT, K_UNIT, K_TUNIT, K_DUP, K_PACK, K_AUGMENT, K_TEAMSIZE, K_CAP, K_NOINTEREST, K_XPBONUS, K_XPCOST, K_FREEROLL, K_STREAK, K_STAT, K_GROW, K_FX, K_HPINT, K_DLOSS, K_FSTREAK, K_NEXTTIER, K_PERM, K_RULE, K_TABLE };
+enum { R_INVESTED = 1, R_KINGSLAYER, R_LUCKY, R_CRAFTROLL, R_CLEARMIND, R_CLUTTERED, R_SLAMMIN, R_NOSCOUT, R_THREESTAR1, R_EARLY, R_CLONING, R_SALVAGE, R_VIRTUE, R_EGG, R_SPREE, R_MIXITEMS, R_MIXBENCH, R_RECOMB, R_NO3STAR, R_DICE, R_CHAOS, R_COOKPOT, R_STATCONS, R_AIMHIGH,
+       R_HIGHROLL, R_STARPOWER, R_LADDER, R_WARPATH, R_PILFER, R_PYRAMID, R_QUEST, R_CHEAT, R_SOLO, R_WEIGHT, R_BONUSORB, R_BAREGOLD, R_TIMESKIP, R_EXPEDITION, R_TREASURE, R_REFORGE, R_DUMMYSELF, N_RULES };
+struct AugOp { int when, arg, kind; float v[4]; };
+struct AugDef { std::string id; int tier, rounds, needTrait, needCount; std::vector<AugOp> ops; };
+struct TabRow { int at; float w; std::vector<AugOp> ops; };
+struct Table { std::string id; std::vector<TabRow> rows; };
+// One event is rolled per game. Weights are the published shares.
+enum Event { EV_CRESCENDO, EV_CHEAP, EV_GOLDEN, EV_SCOUT, EV_START_ITEM, EV_START_COMPS, EV_GOLDSUB, EV_GOLD_FIRST, EV_GIFTS, EV_FORGE, EV_ROLLSUB, EV_CRABS, EV_TWO, EV_THREE, EV_UPGRADED, EV_BEATDROP, EV_EMBLEMS, EV_PRIS_FIRST, EV_PRIS_ALL, EV_STAR, EV_LUCKY, EV_TOUR, EV_SUPERSTAR, EV_GOLD_LAST, EV_PRIS_LAST, N_EVENTS };
 
-// Condition that puts a champion into a player's shop pool.
-// kind 0: unique fielded units of traits a/b, 1: their summed star levels, 2: combats fielding unit a (counter b),
-// 3: gold held after combat, 4: unit a at two stars holding an item, 5: nothing but the level, 6: unit a or b at two stars.
-struct Lock { int unit, level, kind, need, a, b; };
+struct Rules { float odds[11][5]; int copies[5], xpNeed[11], baseDmg[9], streak[8], maxLevel = 10; };
+
+// How a locked champion enters a player's shops.
+// 0 unique fielded units of traits a/b/c, 1 their star levels, 2 combats fielding unit a, 3 gold after combat, 4 unit a at two stars with an item,
+// 5 level only, 6 unit a or b at two stars, 7 items on one holder of trait a/b/c, 8 rerolls before the first carousel, 9 Hyperpop hype, 10 combats with trait a active (counter b),
+// 12 interest earned / 13 team damage / 14 player damage while fielding unit a (counter b), 15 Bling, 16 a 4-win and a 3-loss streak, 17 active traits, 18 costs fielded with trait a active, 19 damage by unit a (counter b) with c instruments collected,
+// 20 item built from component a on a Caster or Marksman, 21 casts / 22 kills by trait a while active (counter b), 23 seconds enemies spent Captivated, 24 fan gifts, 25 fight with one champion in the front two rows, 26 Collab inspirations
+struct Lock { int unit, level, kind, need, a, b, c; };
 
 struct FullSet : SetData {
-  Rules R;
-  std::vector<Lock> locks;
-  std::vector<int> byCost[5];
-  std::vector<std::array<float, 4>> unitR;            // strength rating by star
-  std::vector<std::vector<float>> traitR;             // strength rating by trait tier
-  std::vector<std::vector<float>> itemR;              // [unit][item]
-  int nComp = 0;
-  std::vector<int> lockOf;
-  std::vector<std::vector<int>> craft;                // [comp][comp] -> item
-
+  Rules R; std::vector<Lock> locks; std::vector<AugDef> augs; std::vector<int> byCost[5], lockOf, byTier[3], goals, goalNeed; std::vector<Table> tables; std::vector<std::vector<int>> collab; int tab[16] = {0};
+  std::vector<std::array<float, 4>> unitR; std::vector<std::vector<float>> traitR, itemR; int nComp = 0; std::vector<std::vector<int>> craft; int idx[128] = {0};
 #ifndef __wasm__
-  void load(const std::string &path) {
-    std::ifstream f(path);
-    if (!f) fail("cannot open " + path);
-    parse(f);
-  }
+  void load(const std::string &path) { std::ifstream f(path); if (!f) fail("cannot open " + path); parse(f); }
 #endif
   void parse(std::istream &f) {
     std::string k;
@@ -53,346 +48,438 @@ struct FullSet : SetData {
       else if (k == "STREAK") { for (int &s : R.streak) f >> s; }
       else if (k == "TRAIT") {
         TraitDef t; int nt; f >> t.id >> t.byStars >> nt;
-        for (int i = 0; i < nt; i++) {
-          TraitTier tt{}; int a, b, c, s; float v; std::string nm;
-          f >> tt.need >> a; while (a--) { f >> s >> v; tt.self[s] += v; }
-          f >> b; while (b--) { f >> s >> v; tt.team[s] += v; }
-          f >> c; while (c--) { f >> nm >> v; tt.par[nm] = v; }
-          t.tiers.push_back(tt);
-        }
+        for (int i = 0; i < nt; i++) { TraitTier tt{}; int a, b, c, s; float v; std::string nm; f >> tt.need >> a; while (a--) { f >> s >> v; tt.self[s] += v; } f >> b; while (b--) { f >> s >> v; tt.team[s] += v; } f >> c; while (c--) { f >> nm >> v; tt.par[nm] = v; } t.tiers.push_back(tt); }
         traits.push_back(t);
       } else if (k == "UNIT") {
-        UnitDef u; int nt, nf, np;
-        f >> u.id >> u.cost >> u.role >> u.range >> u.hp >> u.ad >> u.as >> u.armor >> u.mr >> u.mana0 >> u.mana >> u.crit >> u.critdmg >> u.cast >> u.jump;
-        for (float &v : u.aa) f >> v;
+        UnitDef u; int nt, nf, np; f >> u.id >> u.cost >> u.role >> u.range >> u.hp >> u.ad >> u.as >> u.armor >> u.mr >> u.mana0 >> u.mana >> u.crit >> u.critdmg >> u.cast >> u.jump >> u.anim >> u.lock >> u.lockShield; for (float &v : u.aa) f >> v;
         f >> nt; while (nt--) { int t; f >> t; u.traits.push_back(t); }
         f >> nf; while (nf--) { Fx x; f >> x.type >> x.target >> x.shape >> x.radius >> x.count; for (float &v : x.v) f >> v; f >> x.scale >> x.dmg >> x.dur >> x.stat >> x.falloff; u.fx.push_back(x); }
         f >> np; while (np--) { std::string nm; std::array<float, 4> v; f >> nm; for (float &q : v) f >> q; u.par[nm] = v; }
-        if (u.cost >= 1 && u.cost <= 5) byCost[u.cost - 1].push_back((int)units.size());
-        units.push_back(u);
+        byCost[std::min(u.cost, 5) - 1].push_back((int)units.size()); units.push_back(u);
       } else if (k == "ITEM") {
-        ItemDef t; int ns; f >> t.id >> t.comp[0] >> t.comp[1] >> t.proc; for (float &v : t.pv) f >> v; f >> t.fit >> ns;
-        while (ns--) { int s; float v; f >> s >> v; t.st[s] += v; }
-        if (t.comp[0] < 0) nComp = (int)items.size() + 1;
-        items.push_back(t);
-      } else if (k == "LOCK") {
-        Lock l; f >> l.unit >> l.level >> l.kind >> l.need >> l.a >> l.b; locks.push_back(l);
-      } else fail("bad token " + k);
+        ItemDef t; int ns; f >> t.id >> t.comp[0] >> t.comp[1] >> t.kind >> t.trait >> t.proc; for (float &v : t.pv) f >> v; f >> t.fit >> ns; while (ns--) { int s; float v; f >> s >> v; t.st[s] += v; }
+        if (t.kind == IK_COMP) nComp = (int)items.size() + 1; items.push_back(t);
+      } else if (k == "LOCK") { Lock l; f >> l.unit >> l.level >> l.kind >> l.need >> l.a >> l.b >> l.c; locks.push_back(l); }
+      else if (k == "AUG") { AugDef a; int no; f >> a.id >> a.tier >> a.rounds >> a.needTrait >> a.needCount >> no; while (no--) { AugOp o; f >> o.when >> o.arg >> o.kind; for (float &v : o.v) f >> v; a.ops.push_back(o); } byTier[a.tier].push_back((int)augs.size()); augs.push_back(a); }
+      else if (k == "TABLE") { Table t; int nr; f >> t.id >> nr; while (nr--) { TabRow r; int no; f >> r.at >> r.w >> no; while (no--) { AugOp o; f >> o.when >> o.arg >> o.kind; for (float &v : o.v) f >> v; r.ops.push_back(o); } t.rows.push_back(r); } tables.push_back(t); }
+      else if (k == "COLLAB") { int m; f >> m; std::vector<int> g(m); for (int &x : g) f >> x; collab.push_back(g); }
+      else fail("bad token " + k);
       if (!f) fail("bad data near " + k);
     }
     if (traits.size() > MAX_TRAITS) fail("too many traits");
     craft.assign(nComp, std::vector<int>(nComp, -1));
-    for (size_t i = nComp; i < items.size(); i++) { int a = items[i].comp[0], b = items[i].comp[1]; craft[a][b] = craft[b][a] = (int)i; }
+    for (size_t i = nComp; i < items.size(); i++) if (items[i].comp[0] >= 0) { int a = items[i].comp[0], b = items[i].comp[1]; craft[a][b] = craft[b][a] = (int)i; }
     lockOf.assign(units.size(), -1); for (size_t i = 0; i < locks.size(); i++) lockOf[locks[i].unit] = (int)i;
-    bind(); defaults();
+    for (size_t i = 0; i < units.size(); i++) if (units[i].cost > 5 && lockOf[i] < 0) { auto &v = byCost[4]; v.erase(std::remove(v.begin(), v.end(), (int)i), v.end()); }
+    bind(); for (size_t i = 0; i < units.size(); i++) idx[units[i].script] = (int)i + 1;
+    static const char *TN[] = {"TRUEDMG", "HYPE", "DICE", "DIE", "CHAOS", "EGG", "WARPATH", "EXPEDITION", "LADDER", "TREASURE", "EIGHTBIT"}; for (int i = 0; i < 11; i++) { tab[i] = -1; for (size_t t = 0; t < tables.size(); t++) if (tables[t].id == TN[i]) tab[i] = (int)t; if (tab[i] < 0) fail(std::string("missing table ") + TN[i]); }
+    defaults(); goalNeed.assign(traits.size(), 0);
+    for (size_t t = 0; t < traits.size(); t++) {
+      int have = 0; for (auto &u : units) if (u.cost <= 5) have += std::count(u.traits.begin(), u.traits.end(), (int)t);
+      const auto &q = traits[t].tiers; if (q.size() < 2) continue;
+      int need = traits[t].byStars ? q[std::min<size_t>(2, q.size() - 1)].need : q[q[0].need == 1 ? 1 : std::min<size_t>(q[1].need <= 3 ? 2 : 1, q.size() - 1)].need;
+      if (have >= need || traits[t].byStars) { goals.push_back((int)t); goalNeed[t] = need; }
+    }
   }
-
-  // Starting guesses; replaced by ratings fitted from simulated fights.
+  int unitOf(int script) const { return idx[script] - 1; }
   void defaults() {
     unitR.clear(); traitR.clear(); itemR.clear();
     for (auto &u : units) { float b = 0.7f + 0.3f * u.cost; unitR.push_back({b, b * 2.2f, b * 5.f, b * 11.f}); }
     for (auto &t : traits) { std::vector<float> v; for (size_t i = 0; i < t.tiers.size(); i++) v.push_back(0.35f * t.tiers[i].need); traitR.push_back(v); }
-    for (auto &u : units) {
-      std::vector<float> v;
-      for (auto &it : items) {
-        bool tank = u.role == TANK, ap = u.role == CASTER, mel = u.role == FIGHTER || u.role == REAPER;
-        float s = it.comp[0] < 0 ? 0.1f : it.fit == 2 ? (tank ? 1 : 0.2f) : it.fit == 3 ? (mel ? 1 : tank ? 0.5f : 0.3f) : it.fit == 1 ? (ap ? 1 : 0.3f) : (ap || tank ? 0.2f : 1);
-        v.push_back(s * 0.8f);
-      }
-      itemR.push_back(v);
-    }
+    for (auto &u : units) { std::vector<float> v; for (auto &it : items) { bool tank = u.role == TANK, ap = u.role == CASTER, mel = u.role == FIGHTER || u.role == REAPER; float s = it.kind == IK_COMP ? 0.1f : it.fit == 2 ? (tank ? 1 : 0.2f) : it.fit == 3 ? (mel ? 1 : tank ? 0.5f : 0.3f) : it.fit == 1 ? (ap ? 1 : 0.3f) : (ap || tank ? 0.2f : 1); v.push_back(s * (it.kind == IK_RADIANT ? 1.2f : 0.8f)); } itemR.push_back(v); }
+    rateIdeal();
   }
+  void rateIdeal() { for (size_t u = 0; u < units.size(); u++) { std::vector<int> o = fullItems; std::partial_sort(o.begin(), o.begin() + std::min<size_t>(3, o.size()), o.end(), [&](int a, int b) { return itemR[u][a] > itemR[u][b]; }); for (int k = 0; k < 3; k++) ideal[u][k] = o[std::min<size_t>(k, o.size() - 1)]; } }
 };
 
-struct Own { int16_t def; int8_t star, board; int8_t it[3]; };
+struct Own { int16_t def; int8_t star, board; int16_t it[3]; };
 struct Player {
-  int hp, gold, level, xp, streak, place, no, ni, acts, lastOpp, lastOpp2, rolls, lastDmg, lastWin;
-  bool alive, ended; int8_t corner;
-  float strength, rew; uint64_t open; int fieldCount[4];
-  Own own[MAX_OWN]; int8_t inv[MAX_INV]; int16_t shop[SHOP];
+  int hp, gold, level, xp, streak, place, no, ni, acts, lastOpp, lastOpp2, rolls, lastDmg, lastWin, form, phase, hold, na, nextTier, offerRolled;
+  int freeRolls, cap, noInterest, xpBonus, xpCost, teamPlus, doubleLoss, fastStreak, totalRolls, combats, rounds, bought, memo;
+  float blingAll, blingLast, permHP, hpPerInterest, permADAP, freeChance, hype, bling, fame, pop, cook, cons, viego, neeko, akali; int blingRounds, ionicRounds, treasure;
+  int pilfer, warDmg, egg, solo, skip, skipXp, weight, expedGold, quest, cheatKind, cheatNeed, cheatCount, cheatPay, ladder, aim, three1, no3, noSell, warDone, pyramid, dummyHp; uint32_t prism;
+  bool alive, ended, sawWin4, sawLoss3, bot, beat; int start, subs, score, instruments, insp, star5; int16_t queue[24]; int nq; int8_t corner; int16_t goal; int cnt[12];
+  float strength, rew; uint64_t open; int16_t augs[MAX_AUG], offer[NAUG]; int8_t left[MAX_AUG][MAX_OPS];
+  Own own[MAX_OWN]; int16_t inv[MAX_INV], shop[SHOP];
   int bench() const { int b = 0; for (int i = 0; i < no; i++) b += !own[i].board; return b; }
 };
-
 inline int gold3(int star) { return star == 1 ? 1 : star == 2 ? 3 : star == 3 ? 9 : 27; }
-
 struct FightLog { Team a, b; uint64_t seed; int i, j, ghost, stage, round; };
+struct Cand { int item; int16_t a, b; };
 
 class Game {
  public:
-  std::vector<FightLog> *trace = nullptr;
-  const FullSet *S; Rng rng; Player P[SEATS]; int pool[128]; int stage, round, alive; bool over;
-  long fights = 0;
+  std::vector<FightLog> *trace = nullptr; const FullSet *S; Rng rng; Player P[SEATS]; int pool[128], stage, round, alive, augTier[3]; bool over; long fights = 0; int16_t carUnit[NCAR], carItem[NCAR]; int8_t carPick[SEATS]; int event; uint64_t collabBits[2];
   Game(const FullSet *s, uint64_t seed) : S(s), rng(seed) { reset(); }
 
   void reset() {
     stage = 1; round = 2; alive = SEATS; over = false;
-    for (size_t i = 0; i < S->units.size(); i++) { int c = S->units[i].cost; pool[i] = c >= 1 && c <= 5 ? S->R.copies[c - 1] : 0; }
+    static const float odds[3][3] = {{25.7f, 65.1f, 9.2f}, {32.1f, 49.5f, 18.4f}, {5.5f, 67.9f, 26.6f}};
+    for (int k = 0; k < 3; k++) { float r = rng.uni() * 100; augTier[k] = r < odds[k][0] ? 0 : r < odds[k][0] + odds[k][1] ? 1 : 2; }
+    for (size_t i = 0; i < S->units.size(); i++) pool[i] = S->R.copies[std::min(S->units[i].cost, 5) - 1];
+    { float tot = 0, r; static const float w[N_EVENTS] = {6, 6, 6, 6, 4.5f, 4.5f, 4.5f, 4.5f, 4.5f, 4.5f, 4.5f, 4.5f, 3.8f, 3.8f, 3.8f, 3, 3, 3, 3, 3, 2.3f, 2.3f, 1.5f, 4.5f, 3}; for (float x : w) tot += x; r = rng.uni() * tot; event = 0; while (event < N_EVENTS - 1 && (r -= w[event]) >= 0) event++; }
+    if (event == EV_CRESCENDO) { augTier[0] = 0; augTier[1] = 1; augTier[2] = 2; } if (event == EV_GOLDEN) augTier[0] = augTier[1] = augTier[2] = 1; if (event == EV_PRIS_ALL || event == EV_TOUR) augTier[0] = augTier[1] = augTier[2] = 2; if (event == EV_GOLD_FIRST) augTier[0] = 1; if (event == EV_PRIS_FIRST) augTier[0] = 2; if (event == EV_GOLD_LAST) augTier[2] = 1; if (event == EV_PRIS_LAST) augTier[2] = 2;
+    collabBits[0] = collabBits[1] = 0; if (!S->collab.empty()) for (int u : S->collab[rng.below((int)S->collab.size())]) collabBits[u >> 6] |= 1ull << (u & 63);
+    std::vector<int> gs = S->goals;
     for (Player &p : P) {
-      std::memset((void *)&p, 0, sizeof p);
-      p.hp = 100; p.level = 1; p.alive = true; p.lastOpp = p.lastOpp2 = -1; p.corner = (int8_t)rng.below(2);
-      for (auto &s : p.shop) s = -1;
-      int d = drawUnit(0, p); if (d >= 0) gain(p, d);
-      giveComp(p);
+      std::memset((void *)&p, 0, sizeof p); p.hp = 100; p.level = 1; p.alive = true; p.lastOpp = p.lastOpp2 = -1; p.corner = (int8_t)rng.below(2); p.goal = -1; p.cap = 5; p.hold = -1; p.memo = -1; p.xpCost = 4; p.weight = -1; p.form = rng.below(2);
+      for (auto &s : p.shop) s = -1; for (auto &a : p.augs) a = -1; for (auto &a : p.offer) a = -1;
+      int c0 = event == EV_TWO ? 2 : event == EV_THREE ? 3 : 1, d = randomUnit(p, c0); p.start = d; grant(p, d, event == EV_UPGRADED ? 2 : 1);
+      if (event == EV_START_ITEM) addInv(p, fitting(p, S->fullItems, 4)); if (event == EV_START_COMPS) { giveComp(p, -2); giveComp(p, -2); } if (event == EV_EMBLEMS) for (int k = 0; k < 3; k++) addInv(p, S->emblems[rng.below((int)S->emblems.size())]); if (event == EV_TOUR) for (int k = 0; k < 3; k++) grant(p, randomUnit(p, 1));
+      p.star5 = -1; if (event == EV_STAR) { int f = randomUnit(p, 5); p.star5 = f; grant(p, f); for (int i = 0; i < p.no; i++) if (p.own[i].def == f) p.own[i].it[0] = (int16_t)S->ideal[f][0]; }
+      if (!gs.empty() && rng.uni() < 0.9f) { int k = rng.below((int)gs.size()); p.goal = (int16_t)gs[k]; gs[k] = gs.back(); gs.pop_back(); }
     }
     beginRound();
   }
 
-  // ------------------------------------------------------------- pool & shop
+  // ------------------------------------------------------------- pool, shop, units
   bool locked(const Player &p, int unit) const { int l = S->lockOf[unit]; return l >= 0 && !(p.open >> l & 1); }
   int drawUnit(int tier, const Player &p) {
-    int tot = 0; for (int i : S->byCost[tier]) if (!locked(p, i)) tot += pool[i];
-    if (!tot) return -1;
-    int k = rng.below(tot);
-    for (int i : S->byCost[tier]) { if (locked(p, i)) continue; k -= pool[i]; if (k < 0) { pool[i]--; return i; } }
+    int tot = 0; for (int i : S->byCost[tier]) if (!locked(p, i)) tot += std::max(0, pool[i]);
+    if (!tot) return -1; int k = rng.below(tot);
+    for (int i : S->byCost[tier]) { if (locked(p, i)) continue; k -= std::max(0, pool[i]); if (k < 0) { pool[i]--; return i; } }
     return -1;
-  }
-  void unlocks(Player &p) {        // checked after every combat
-    for (size_t l = 0; l < S->locks.size(); l++) {
-      if (p.open >> l & 1) continue;
-      const Lock &k = S->locks[l]; if (p.level < k.level) { continue; }
-      int have = 0;
-      if (k.kind <= 1) for (int i = 0; i < p.no; i++) {
-        if (!p.own[i].board) continue;
-        const auto &tr = S->units[p.own[i].def].traits; bool in = false; for (int t : tr) in |= t == k.a || t == k.b;
-        bool dup = false; for (int j = 0; j < i; j++) dup |= p.own[j].board && p.own[j].def == p.own[i].def;
-        if (in && !dup) have += k.kind ? p.own[i].star : 1;
-      }
-      if (k.kind == 2) { bool on = false; for (int i = 0; i < p.no; i++) on |= p.own[i].board && p.own[i].def == k.a; have = p.fieldCount[k.b] += on; }
-      if (k.kind == 3) have = p.gold;
-      if (k.kind == 4) for (int i = 0; i < p.no; i++) have |= p.own[i].def == k.a && p.own[i].star >= 2 && p.own[i].it[0] >= 0;
-      if (k.kind == 6) for (int i = 0; i < p.no; i++) have |= (p.own[i].def == k.a || p.own[i].def == k.b) && p.own[i].star >= 2;
-      if (k.kind == 5 || have >= k.need) p.open |= 1ull << l;
-    }
   }
   void clearShop(Player &p) { for (auto &s : p.shop) { if (s >= 0) pool[s]++; s = -1; } }
   void rollShop(Player &p) {
-    clearShop(p);
-    for (auto &s : p.shop) {
-      float r = rng.uni() * 100; int t = 0;
-      for (; t < 4; t++) { r -= S->R.odds[p.level][t]; if (r < 0) break; }
-      while (t > 0 && S->R.odds[p.level][t] <= 0) t--;
-      s = (int16_t)drawUnit(t, p); for (int z = t - 1; s < 0 && z >= 0; z--) s = (int16_t)drawUnit(z, p);
-    }
+    clearShop(p); if (p.skip > 0) return;
+    for (auto &s : p.shop) { float r = rng.uni() * 100; int t = 0; for (; t < 4; t++) { r -= S->R.odds[p.level][t]; if (r < 0) break; } while (t > 0 && S->R.odds[p.level][t] <= 0) t--; s = (int16_t)drawUnit(t, p); for (int z = t - 1; s < 0 && z >= 0; z--) s = (int16_t)drawUnit(z, p); }
   }
   int copies(const Player &p, int def, int star) const { int c = 0; for (int i = 0; i < p.no; i++) c += p.own[i].def == def && p.own[i].star == star; return c; }
-  void gain(Player &p, int def) {
-    Own o; o.def = (int16_t)def; o.star = 1; o.board = 0; o.it[0] = o.it[1] = o.it[2] = -1;
-    for (int st = 1; st < 3 && copies(p, def, st) >= 2; st++) {       // merge three into one
+  void addInv(Player &p, int it) { if (it < 0) return; if (S->items[it].kind == IK_CROWN) { p.teamPlus++; return; } if (p.ni < MAX_INV) p.inv[p.ni++] = (int16_t)it; else p.gold += 3; }
+  bool isCollab(int def) const { return collabBits[def >> 6] >> (def & 63) & 1; }
+  int bestComp(const Player &p) const {     // from a choice of four: the one that completes the most useful item
+    int b = 0; float bs = -9; Rng q(rng.s ^ 77); for (int z = 0; z < 4; z++) { int c = q.below(8); float v = 0; for (int i = 0; i < p.ni; i++) if (p.inv[i] < 8) { int it = S->craft[c][p.inv[i]]; if (it >= 0) for (int u = 0; u < p.no; u++) if (p.own[u].board) v = std::max(v, S->itemR[p.own[u].def][it]); } v += 0.01f * z; if (v > bs) { bs = v; b = c; } } return b;
+  }
+  const TabRow *drawRow(int t, int at) { const auto &R = S->tables[t].rows; int key = -1; for (auto &r : R) if (r.at <= at) key = std::max(key, r.at); if (key < 0) return nullptr; float tot = 0; for (auto &r : R) if (r.at == key) tot += r.w; float z = rng.uni() * tot; const TabRow *last = nullptr; for (auto &r : R) if (r.at == key) { last = &r; if ((z -= r.w) < 0) break; } return last; }
+  void giveRow(Player &p, int t, int at) { if (const TabRow *r = drawRow(t, at)) for (const AugOp &o : r->ops) reward(p, o); }
+  void giveComp(Player &p, int k = -1) { if (k == -2) { k = bestComp(p); rng.next(); } addInv(p, k >= 0 ? k : rng.uni() < 0.03f ? 8 + rng.below(2) : rng.below(8)); }
+  void gain(Player &p, int def, int star = 1) {          // copies must already be out of the pool
+    Own o; o.def = (int16_t)def; o.star = (int8_t)star; o.board = 0; o.it[0] = o.it[1] = o.it[2] = -1; int top = p.no3 ? 2 : 3;
+    for (int st = star; st < top && copies(p, def, st) >= 2; st++) {
       int k = 0;
-      for (int i = 0; i < p.no && k < 2;) {
-        if (p.own[i].def == def && p.own[i].star == st) {
-          for (int8_t q : p.own[i].it) if (q >= 0) addItemTo(p, o, q);
-          o.board |= p.own[i].board;
-          p.own[i] = p.own[--p.no]; k++;
-        } else i++;
-      }
+      for (int i = 0; i < p.no && k < 2;) if (p.own[i].def == def && p.own[i].star == st) { for (int16_t q : p.own[i].it) if (q >= 0) { bool put = false; for (auto &z : o.it) if (z < 0) { z = q; put = true; break; } if (!put) addInv(p, q); } o.board |= p.own[i].board; p.own[i] = p.own[--p.no]; k++; } else i++;
       o.star = (int8_t)(st + 1);
+      if (st + 1 == 2 && rule(p, R_STARPOWER) && hasTrait(def, TS_KDA)) traitUnit(p, S->traitOf[TS_KDA], 1, def);
+      if (st + 1 == 3 && owns(p, SERAPHINE)) { p.subs++; if (p.subs == 1) { AugOp a{0, 0, K_DUP, {3, 1, 0, 0}}; reward(p, a); } else if (p.subs == 2) { giveComp(p, -2); p.gold += 5; } }
+      if (st + 1 == 3 && rule(p, R_WEIGHT) && p.weight < 0) p.weight = def;
     }
-    if (p.no < MAX_OWN) p.own[p.no++] = o;
+    if (p.no < MAX_OWN - 1) p.own[p.no++] = o; else { p.gold += sellValue(o); pool[def] += gold3(o.star); for (int16_t q : o.it) addInv(p, q); }
   }
-  void addItemTo(Player &p, Own &o, int8_t q) { for (auto &s : o.it) if (s < 0) { s = q; return; } if (p.ni < MAX_INV) p.inv[p.ni++] = q; }
-  void giveComp(Player &p) { if (p.ni < MAX_INV) p.inv[p.ni++] = (int8_t)rng.below(S->nComp); }
-  int sellValue(const Own &o) const { int c = S->units[o.def].cost; int v = c * gold3(o.star); return o.star > 1 && c > 1 ? v - 1 : v; }
+  void grant(Player &p, int def, int star = 1, int n = 1) { while (n-- > 0 && def >= 0) { pool[def] -= gold3(star); gain(p, def, star); } }
+  int randomUnit(const Player &p, int cost, int cls = -1, int trait = -1, int avoid = -1) {
+    int c[128], m = 0; cost = std::min(5, std::max(1, cost));
+    for (size_t i = 0; i < S->units.size(); i++) { const UnitDef &u = S->units[i]; if (u.cost > 5 || (trait < 0 && u.cost != cost) || (int)i == avoid) continue; if (cls == 0 && u.role != TANK) continue; if (cls == 1 && u.role == TANK) continue; if (trait >= 0 && (std::find(u.traits.begin(), u.traits.end(), trait) == u.traits.end() || u.cost > cost)) continue; c[m++] = (int)i; }
+    (void)p; return m ? c[rng.below(m)] : -1;
+  }
+  void traitUnit(Player &p, int trait, int n, int avoid = -1) { for (int k = 0; k < n; k++) grant(p, randomUnit(p, std::min(4, std::max(2, p.level - 2)), -1, trait, avoid)); }
+  bool hasTrait(int def, int ts) const { int t = S->traitOf[ts]; const auto &q = S->units[def].traits; return t >= 0 && std::find(q.begin(), q.end(), t) != q.end(); }
+  int sellValue(const Own &o) const { int c = S->units[o.def].cost, v = c * gold3(o.star); return o.star > 1 && c > 1 ? v - 1 : v; }
+  void drop(Player &p, int i, bool paid) {               // sell or lose a unit; its items come back
+    Own o = p.own[i]; if (paid) p.gold += sellValue(o); pool[o.def] += gold3(o.star); bool split = rule(p, R_SALVAGE);
+    for (int16_t q : o.it) if (q >= 0) { const ItemDef &d = S->items[q]; if (split && d.kind == IK_FULL) { addInv(p, d.comp[0]); addInv(p, d.comp[1]); } else addInv(p, q); }
+    for (int k = i; k + 1 < p.no; k++) p.own[k] = p.own[k + 1]; p.no--;
+  }
+  void levelUp(Player &p) {
+    fire(p, W_LEVELUP); fire(p, W_LEVEL, p.level); if (rule(p, R_SPREE)) p.freeRolls += p.level + 1;
+  }
+  void addXp(Player &p, int x) { p.xp += x; while (p.level < S->R.maxLevel && p.xp >= need(p)) { p.xp -= need(p); p.level++; levelUp(p); } }
+  int need(const Player &p) const { return std::max(1, S->R.xpNeed[p.level] - (event == EV_CHEAP && p.level < S->R.maxLevel ? 2 : 0)); }
+  int slots(const Player &p) const { return p.solo > 0 ? 1 : std::max(1, p.level + p.teamPlus); }
 
-  // ------------------------------------------------------------- legality
-  bool legal(int s, int a) const {
-    const Player &p = P[s];
-    if (!p.alive || p.ended) return false;
-    if (a == A_END) return true;
-    if (p.acts >= MAX_ACTS) return false;
-    if (a == A_ROLL) return p.gold >= 2;
-    if (a == A_XP) return p.gold >= 4 && p.level < S->R.maxLevel;
-    if (a < A_SELL0) {
-      int d = p.shop[a - A_BUY0];
-      if (d < 0 || p.gold < S->units[d].cost) return false;
-      return p.no < std::min(MAX_OWN - 1, 9 + p.level) || copies(p, d, 1) >= 2;
+  // ------------------------------------------------------------- augments
+  const AugOp *rule(const Player &p, int code) const { for (int i = 0; i < p.na; i++) for (const AugOp &o : S->augs[p.augs[i]].ops) if (o.kind == K_RULE && (int)o.v[0] == code) return &o; return nullptr; }
+  void offerAugs(Player &p, int k) {
+    offerRound = k; countTraits(p, nullptr, offerCnt);
+    int t = std::min(2, std::max(0, augTier[k] + p.nextTier)); p.nextTier = 0; p.offerRolled = 0; p.phase = PH_AUG; for (auto &o : p.offer) o = -1; for (auto &o : p.offer) o = (int16_t)pickAug(p, t);
+  }
+  int offerRound = 0, offerCnt[MAX_TRAITS] = {0};
+  int pickAug(const Player &p, int tier, bool nested = false) {
+    const auto &L = S->byTier[tier];
+    for (int z = 0; z < 160; z++) {
+      int a = L[rng.below((int)L.size())]; const AugDef &A = S->augs[a]; bool bad = z < 120 && (!(A.rounds >> offerRound & 1) || (A.needTrait >= 0 && offerCnt[A.needTrait] < A.needCount)); for (int i = 0; i < p.na; i++) bad |= p.augs[i] == a; for (int o : p.offer) bad |= o == a;
+      for (const AugOp &o : S->augs[a].ops) { bad |= o.when == W_LEVEL && o.arg <= p.level && S->augs[a].ops.size() < 3; bad |= nested && o.kind == K_AUGMENT; bad |= o.kind == K_NEXTTIER && stage >= 4; bad |= o.kind == K_RULE && (int)o.v[0] == R_LADDER && stage > 3; }
+      if (!bad) return a;
     }
-    return a - A_SELL0 < p.no && p.no > 1;
+    return L[0];
   }
-  void addXp(Player &p, int x) {
-    p.xp += x;
-    while (p.level < S->R.maxLevel && p.xp >= S->R.xpNeed[p.level]) { p.xp -= S->R.xpNeed[p.level]; p.level++; }
+  void takeAug(Player &p, int a) {
+    if (p.na >= MAX_AUG) return; int s = p.na++; p.augs[s] = (int16_t)a; const auto &ops = S->augs[a].ops;
+    for (size_t k = 0; k < ops.size() && k < MAX_OPS; k++) p.left[s][k] = (int8_t)std::min(120, ops[k].arg);
+    for (const AugOp &o : ops) if (o.when == W_NOW) reward(p, o);
+  }
+  void fire(Player &p, int when, int arg = 0) {
+    for (int i = 0; i < p.na; i++) { const auto &ops = S->augs[p.augs[i]].ops; for (size_t k = 0; k < ops.size() && k < MAX_OPS; k++) { const AugOp &o = ops[k]; int8_t &l = p.left[i][k];
+      if (o.when == when) { if (when == W_LEVEL) { if (o.arg == arg) reward(p, o); } else if (when == W_ROUND && o.arg == 1) { if (pvp()) reward(p, o); } else reward(p, o); }
+      if (when == W_ROUND) { if (o.when == W_AFTER_ROUNDS && l > 0 && --l == 0) reward(p, o); if (o.when == W_NEXT_ROUNDS && l > 0) { l--; reward(p, o); } }
+      if (when == W_STAGE && o.when == W_NEXT_STAGES && l > 0) { l--; reward(p, o); }
+      if (when == W_COMBAT) { if (o.when == W_AFTER_COMBATS && l > 0 && --l == 0) reward(p, o); if (o.when == W_EVERY_COMBATS && --l <= 0) { l = (int8_t)o.arg; reward(p, o); } }
+      if (when == W_WIN && o.when == W_NEXT_WINS && l > 0) { l--; reward(p, o); } if (when == W_LOSS && o.when == W_NEXT_LOSSES && l > 0) { l--; reward(p, o); }
+    } }
+  }
+  int randomItem(const std::vector<int> &L, int fromComp = -1, int fit = -1) { for (int z = 0; z < 80; z++) { int i = L[rng.below((int)L.size())]; const ItemDef &d = S->items[i]; if (fromComp >= 0 && d.comp[0] != fromComp && d.comp[1] != fromComp) continue; if (fit >= 0 && d.fit != fit) continue; return i; } return L[0]; }
+  int fitting(const Player &p, const std::vector<int> &L, int tries) { int b = -1; float bs = -1e9f; for (int z = 0; z < tries; z++) { int i = L[rng.below((int)L.size())]; float v = -9; for (int u = 0; u < p.no; u++) v = std::max(v, S->itemR[p.own[u].def][i] * (1 + 0.2f * p.own[u].star)); if (v > bs) { bs = v; b = i; } } return b; }
+  void reward(Player &p, const AugOp &o) {
+    const float *v = o.v; int n = (int)v[1];
+    switch (o.kind) {
+      case K_GOLD: p.gold = std::max(0, p.gold + (int)v[0]); break; case K_XP: addXp(p, (int)v[0]); break; case K_ROLL: p.freeRolls += (int)v[0]; break; case K_HP: p.hp = std::max(1, std::min(150, p.hp + (int)v[0])); break;
+      case K_COMP: for (int k = 0; k < n; k++) giveComp(p, (int)v[0]); break;
+      case K_ITEM: for (int k = 0; k < n; k++) addInv(p, v[0] >= 0 ? (int)v[0] : v[0] < -1.5f ? fitting(p, S->artifacts, 4) : v[2] < 0 && v[3] < 0 ? fitting(p, S->fullItems, 3) : randomItem(S->fullItems, (int)v[2], (int)v[3])); break;
+      case K_EMBLEM: for (int k = 0; k < n; k++) { int it = -1; for (int e : S->emblems) if (S->items[e].trait == (int)v[0]) it = e; addInv(p, it >= 0 ? it : S->emblems[rng.below((int)S->emblems.size())]); } break;
+      case K_RADIANT: for (int k = 0; k < n; k++) addInv(p, fitting(p, S->radiants, 5)); break;
+      case K_RUNIT: {      // v0 cost (0: remembered unit, -1: by stage, -4: level minus four), v1 star, v2 count, v3 class (-2: remember it, -3: the remembered one, -4: one of each)
+        if (v[3] < -3.5f) { for (size_t i = 0; i < S->units.size(); i++) if (S->units[i].cost == (int)v[0]) grant(p, (int)i); break; }
+        float cnt = v[2]; if (cnt < 1 && rng.uni() > cnt) break; int m = std::max(1, (int)cnt), d = -1;
+        if (v[3] < -2.5f) { grant(p, p.memo, (int)v[1], m); break; }
+        for (int k = 0; k < m; k++) { int cost = v[0] > 0.5f ? (int)v[0] : v[0] < -3 ? p.level - 4 : stage; if (v[3] > -1.5f || d < 0) d = randomUnit(p, cost, v[3] >= 0 ? (int)v[3] : -1); grant(p, d, (int)v[1]); }
+        if (v[3] < -1.5f) p.memo = d; break; }
+      case K_UNIT: grant(p, (int)v[0], std::max(1, (int)v[1]), std::max(1, (int)v[2])); break; case K_TUNIT: traitUnit(p, (int)v[0], n); break;
+      case K_DUP: for (int k = 0; k < n; k++) { int b = -1; float bs = -1; for (int i = 0; i < p.no; i++) { const Own &w = p.own[i]; if (S->units[w.def].cost > (int)v[0] || w.star > 1) continue; float q = S->units[w.def].cost + (copies(p, w.def, 1) == 2 ? 10.f : copies(p, w.def, 1) == 1 && copies(p, w.def, 2) ? 3.f : 0.f); if (q > bs) { bs = q; b = w.def; } } if (b >= 0) grant(p, b); else p.gold += (int)v[0]; } break;
+      case K_PACK: { int g = (int)v[0]; while (g > 0) { int c = std::min(g, 1 + rng.below(std::min(5, stage + 1))); grant(p, randomUnit(p, c)); g -= c; } break; }
+      case K_AUGMENT: takeAug(p, pickAug(p, (int)v[0], true)); break; case K_TEAMSIZE: p.teamPlus += (int)v[0]; break; case K_CAP: p.cap += (int)v[0]; break; case K_NOINTEREST: p.noInterest = 1; break; case K_XPBONUS: p.xpBonus += (int)v[0]; break; case K_XPCOST: p.xpCost -= (int)v[0]; break;
+      case K_FREEROLL: p.freeChance = v[0]; break; case K_STREAK: p.streak = (int)v[0]; break; case K_HPINT: p.hpPerInterest = v[0]; break; case K_DLOSS: p.doubleLoss = 1; break; case K_FSTREAK: p.fastStreak = 1; break; case K_NEXTTIER: p.nextTier = (int)v[0]; break;
+      case K_RULE: startRule(p, o); break; case K_TABLE: for (int k = 0; k < std::max(1, n); k++) giveRow(p, (int)v[0], 0); break; default: break;       // combat effects are read when a team is built
+    }
+  }
+  void loot(Player &p, float worth) {                    // a mixed bag of roughly this much gold value
+    while (worth >= 1) { int k = rng.below(6); if (k == 0 && worth >= 6) { giveComp(p); worth -= 6; } else if (k == 1 && worth >= 13) { addInv(p, fitting(p, S->fullItems, 2)); worth -= 13; } else if (k == 2 && worth >= 4) { p.freeRolls += 2; worth -= 4; } else if (k == 3 && worth >= 4) { addXp(p, 4); worth -= 4; } else if (k == 4 && worth >= 3) { int c = std::min(5, std::min((int)worth, 1 + stage)); grant(p, randomUnit(p, c)); worth -= c; } else { int g = std::min((int)worth, 4); p.gold += g; worth -= g; } }
+  }
+  void dice(Player &p, int n) { giveRow(p, S->tab[n == 1 ? 3 : 2], 0); if (rng.below(6) == 0) p.permHP += n == 1 ? 20 : 40; }
+  void newCheat(Player &p) { static const int kind[3] = {A_ROLL, A_BUY0, A_XP}; int k = rng.below(3); p.cheatKind = kind[k]; p.cheatNeed = k == 0 ? 3 + rng.below(3) : k == 1 ? 4 + rng.below(3) : 2 + rng.below(3); p.cheatCount = 0; }
+  void startRule(Player &p, const AugOp &o) {
+    switch ((int)o.v[0]) {
+      case R_THREESTAR1: p.three1 = 1; break; case R_EGG: p.egg = (int)o.v[1]; break; case R_NO3STAR: p.no3 = 1; break; case R_AIMHIGH: p.aim = (int)o.v[1]; break; case R_LADDER: p.ladder = (int)o.v[1]; break; case R_SOLO: p.solo = (int)o.v[1]; break;
+      case R_TIMESKIP: p.skip = (int)o.v[1]; p.skipXp = (int)o.v[2]; clearShop(p); break; case R_STATCONS: p.cons += o.v[1]; break; case R_CHEAT: p.cheatPay = (int)o.v[1]; newCheat(p); break; case R_PYRAMID: p.pyramid = 1; break;
+      case R_DICE: dice(p, (int)o.v[1]); break; case R_CHAOS: giveRow(p, S->tab[4], 0); break;
+      case R_REFORGE: for (int i = 0; i < p.no; i++) for (auto &q : p.own[i].it) if (q >= 0 && S->items[q].kind == IK_FULL) q = (int16_t)randomItem(S->fullItems); break;
+      case R_RECOMB: for (int i = 0; i < p.no; i++) if (p.own[i].board) { int c = std::min(5, S->units[p.own[i].def].cost + 1), d = randomUnit(p, c); if (d >= 0) { pool[p.own[i].def] += gold3(p.own[i].star); pool[d] -= gold3(p.own[i].star); p.own[i].def = (int16_t)d; } } break;
+      case R_DUMMYSELF: { float h = 0; while (p.no > 0) { const Own &w = p.own[0]; static const float m[4] = {1, 1.8f, 3.24f, 4.68f}; h += S->units[w.def].hp * m[w.star - 1]; drop(p, 0, false); } p.dummyHp = (int)(1500 + o.v[1] * h); break; }
+      default: break;
+    }
   }
 
-  // Applies one action. Returns true when the whole table finished planning and combat ran.
+  // ------------------------------------------------------------- unlock quests
+  bool inTraits(const Own &o, int a, int b, int c) const { int t[10]; Placed q{o.def, o.star, 0, {o.it[0], o.it[1], o.it[2]}, isCollab(o.def)}; int k = Combat::traitsOf(*S, q, t); for (int i = 0; i < k; i++) if (t[i] == a || t[i] == b || (c > 0 && t[i] == c)) return true; return false; }
+  bool fields(const Player &p, int def) const { for (int i = 0; i < p.no; i++) if (p.own[i].board && p.own[i].def == def) return true; return false; }
+  int traitNow(const Player &p, int t) const { int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); return Combat::tierOf(S->traits[t], cnt[t]); }
+  float progress(const Player &p, const Lock &k) const {
+    int have = 0;
+    switch (k.kind) {
+      case 0: case 1: for (int i = 0; i < p.no; i++) { if (!p.own[i].board || !inTraits(p.own[i], k.a, k.b, k.c)) continue; bool dup = false; for (int j = 0; j < i; j++) dup |= p.own[j].board && p.own[j].def == p.own[i].def; if (!dup) have += k.kind ? p.own[i].star : 1; } break;
+      case 3: have = p.gold; break; case 4: for (int i = 0; i < p.no; i++) have |= p.own[i].def == k.a && p.own[i].star >= 2 && p.own[i].it[0] >= 0; break; case 5: return p.level >= k.level; case 6: for (int i = 0; i < p.no; i++) have |= (p.own[i].def == k.a || p.own[i].def == k.b) && p.own[i].star >= 2; break;
+      case 7: for (int i = 0; i < p.no; i++) if (p.own[i].board && inTraits(p.own[i], k.a, k.b, k.c)) have = std::max(have, (p.own[i].it[0] >= 0) + (p.own[i].it[1] >= 0) + (p.own[i].it[2] >= 0)); break;
+      case 8: have = stage < 2 || (stage == 2 && round <= 4) ? p.totalRolls : 0; break; case 9: have = (int)p.hype; break; case 10: case 2: case 12: case 13: case 14: have = p.cnt[k.b]; break; case 15: have = (int)p.blingAll; break; case 16: return p.level >= k.level ? 0.5f * p.sawWin4 + 0.5f * p.sawLoss3 : 0;
+      case 17: { int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); for (size_t t = 0; t < S->traits.size(); t++) have += (S->traits[t].tiers[0].need > 1 || S->traits[t].tiers.size() > 1) && Combat::tierOf(S->traits[t], cnt[t]) >= 0; break; }
+      case 18: { if (traitNow(p, k.a) < 0) return 0; int m = 0; for (int i = 0; i < p.no; i++) if (p.own[i].board) m |= 1 << std::min(5, S->units[p.own[i].def].cost); have = __builtin_popcount(m); break; }
+      case 19: return 0.5f * std::min(1.f, p.cnt[k.b] / (float)k.need) + 0.5f * std::min(1.f, p.instruments / (float)std::max(1, k.c));
+      case 20: for (int i = 0; i < p.no; i++) if (p.own[i].board && (S->units[p.own[i].def].role == CASTER || S->units[p.own[i].def].role == MARKSMAN)) for (int16_t q : p.own[i].it) if (q >= 0) have |= S->items[q].comp[0] == k.a || S->items[q].comp[1] == k.a || q == k.a; break;
+      case 21: case 22: case 23: case 24: case 26: have = p.cnt[k.b]; break; case 25: { int f = 0; for (int i = 0; i < p.no; i++) f += p.own[i].board && (S->units[p.own[i].def].role == TANK || S->units[p.own[i].def].range < 3); have = f <= 3 || p.cnt[10]; break; }
+    }
+    return std::min(1.f, have / (float)std::max(1, k.need));
+  }
+  void unlocks(Player &p) { for (size_t l = 0; l < S->locks.size(); l++) if (!(p.open >> l & 1) && p.level >= S->locks[l].level && progress(p, S->locks[l]) >= 1) p.open |= 1ull << l; }
+
+  // ------------------------------------------------------------- legality and actions
+  int cands(const Player &p, Cand *o) const {            // items that can be put on a unit now, best first
+    int c = 0, first[16]; for (int &q : first) q = -1; int second[16]; for (int &q : second) q = -1; float key[80]; Cand tmp[80];
+    for (int i = 0; i < p.ni; i++) { int k = p.inv[i]; if (k < S->nComp) { if (first[k] < 0) first[k] = i; else if (second[k] < 0) second[k] = i; } else { bool dup = false; for (int z = 0; z < c; z++) dup |= tmp[z].item == k; if (!dup && c < 78) tmp[c++] = {k, (int16_t)i, -1}; } }
+    for (int a = 0; a < S->nComp; a++) if (first[a] >= 0) for (int b = a; b < S->nComp; b++) { int j = a == b ? second[a] : first[b]; if (j < 0) continue; int it = S->craft[a][b]; if (it >= 0 && c < 80) tmp[c++] = {it, (int16_t)first[a], (int16_t)j}; }
+    for (int z = 0; z < c; z++) { float v = -9; int kd = S->items[tmp[z].item].kind; for (int i = 0; i < p.no; i++) if (p.own[i].board && p.own[i].it[2] < 0) v = std::max(v, S->itemR[p.own[i].def][tmp[z].item] * (1 + 0.15f * p.own[i].star)); key[z] = kd == IK_CROWN ? 9 : kd == IK_EMBLEM ? 1.2f : v; }
+    for (int a = 0; a < c && a < NCAND; a++) { int m = a; for (int b = a + 1; b < c; b++) if (key[b] > key[m] + 1e-6f || (key[b] > key[m] - 1e-6f && tmp[b].item < tmp[m].item)) m = b; std::swap(key[a], key[m]); std::swap(tmp[a], tmp[m]); o[a] = tmp[a]; }
+    return std::min(c, NCAND);
+  }
+  bool canHold(const Own &o, int it) const { if (o.it[2] >= 0) return false; if (o.it[0] >= 0 && (S->items[it].proc == P_THIEF || S->items[o.it[0]].proc == P_THIEF)) return false; for (int16_t q : o.it) if (q == it && S->items[it].kind >= IK_EMBLEM) return false; if (S->items[it].trait >= 0) { const auto &t = S->units[o.def].traits; if (std::find(t.begin(), t.end(), S->items[it].trait) != t.end()) return false; } return true; }
+  void maskOf(int s, uint8_t *m) const {
+    std::memset(m, 0, N_ACT); const Player &p = P[s]; if (!p.alive || p.ended) return;
+    if (p.phase == PH_AUG) { for (int i = 0; i < NAUG; i++) { m[A_AUG0 + i] = 1; m[A_AUGR0 + i] = (p.offerRolled >> (2 * i) & 3) < (event == EV_SCOUT ? 2 : 1); } return; }
+    if (p.phase == PH_CAR) { for (int i = 0; i < NCAR; i++) m[A_CAR0 + i] = 1; return; }
+    if (p.phase == PH_GIVE) { bool any = false; for (int i = 0; i < p.no; i++) any |= (m[A_UNIT0 + i] = canHold(p.own[i], p.hold)); if (!any) m[A_END] = 1; return; }
+    m[A_END] = 1; if (p.acts >= MAX_ACTS) return;
+    m[A_ROLL] = (p.gold >= 2 || p.freeRolls > 0) && !p.skip; m[A_XP] = p.gold >= p.xpCost && p.level < S->R.maxLevel;
+    for (int i = 0; i < SHOP; i++) { int d = p.shop[i]; m[A_BUY0 + i] = d >= 0 && p.gold >= S->units[d].cost && (p.no < std::min(MAX_OWN - 1, 9 + slots(p)) || copies(p, d, 1) >= 2); }
+    if (p.no > 1) for (int i = 0; i < p.no; i++) m[A_UNIT0 + i] = !(p.noSell && p.own[i].board);
+    if (p.ni > 0) { Cand c[NCAND]; int k = cands(p, c); for (int i = 0; i < k; i++) { bool any = S->items[c[i].item].kind == IK_CROWN; for (int j = 0; j < p.no && !any; j++) any = canHold(p.own[j], c[i].item); m[A_ITEM0 + i] = any; } }
+    for (int i = 0; i < NFORM; i++) m[A_FORM0 + i] = i != p.form;
+  }
+  bool legal(int s, int a) const { uint8_t m[N_ACT]; maskOf(s, m); return m[a]; }
+  void takeFrom(Player &p, int a, int b) { if (b > a) std::swap(a, b); p.inv[a] = p.inv[--p.ni]; if (b >= 0) p.inv[b] = p.inv[--p.ni]; }
+  void putItem(Player &p, int unit, const Cand &c) { takeFrom(p, c.a, c.b); if (unit < 0) { addInv(p, c.item); return; } for (auto &q : p.own[unit].it) if (q < 0) { q = (int16_t)c.item; break; } if (c.b >= 0) if (const AugOp *r = rule(p, R_CRAFTROLL)) p.freeRolls += (int)r->v[1]; }
+
+  // Applies one action. Returns true when the whole table has finished.
   bool act(int s, int a) {
-    Player &p = P[s];
-    if (!legal(s, a)) a = A_END;
-    p.acts++;
-    if (a != A_END) p.rew -= 0.0003f;      // discourages buying and selling the same unit back and forth
-    if (a == A_END) p.ended = true;
-    else if (a == A_ROLL) { p.gold -= 2; p.rolls++; rollShop(p); }
-    else if (a == A_XP) { p.gold -= 4; addXp(p, 4); }
-    else if (a < A_SELL0) { int16_t &d = p.shop[a - A_BUY0]; p.gold -= S->units[d].cost; gain(p, d); d = -1; }
-    else {
-      Own o = p.own[a - A_SELL0];
-      p.gold += sellValue(o); pool[o.def] += gold3(o.star);
-      for (int8_t q : o.it) if (q >= 0 && p.ni < MAX_INV) p.inv[p.ni++] = q;
-      for (int i = a - A_SELL0; i + 1 < p.no; i++) p.own[i] = p.own[i + 1];
-      p.no--;
-    }
-    if (a >= A_XP) arrange(p);
+    Player &p = P[s]; if (!legal(s, a)) { uint8_t m[N_ACT]; maskOf(s, m); a = A_END; if (!m[A_END]) for (int i = 0; i < N_ACT; i++) if (m[i]) { a = i; break; } }
+    p.acts++; if (a != A_END) p.rew -= 0.0003f;
+    if (p.cheatNeed > 0 && (a == p.cheatKind || (p.cheatKind == A_BUY0 && a >= A_BUY0 && a < A_UNIT0)) && ++p.cheatCount >= p.cheatNeed) { loot(p, (float)p.cheatPay); p.cheatNeed = 0; }
+    if (p.phase == PH_AUG) { if (a >= A_AUGR0) { int i = a - A_AUGR0, t = S->augs[p.offer[i]].tier; p.offerRolled += 1 << (2 * i); p.offer[i] = (int16_t)pickAug(p, t); } else { int k = p.offer[a - A_AUG0]; p.phase = PH_PLAN; for (auto &o : p.offer) o = -1; takeAug(p, k); arrange(p); } return false; }
+    if (p.phase == PH_CAR) { carPick[s] = (int8_t)(a - A_CAR0); p.ended = true; }
+    else if (p.phase == PH_GIVE) { Cand c[NCAND]; int k = cands(p, c), z = -1; for (int i = 0; i < k; i++) if (c[i].item == p.hold) z = i; if (a >= A_UNIT0 && a < A_ITEM0 && z >= 0) putItem(p, a - A_UNIT0, c[z]); p.phase = PH_PLAN; p.hold = -1; arrange(p); }
+    else if (a == A_END) p.ended = true;
+    else if (a == A_ROLL) { bool free = p.freeRolls > 0; if (free) p.freeRolls--; else { p.gold -= 2; p.pop += 2; } p.pop += free; p.rolls++; p.totalRolls++; if (p.freeChance > 0 && rng.uni() < p.freeChance) p.freeRolls++; rollShop(p); if (stage == 2 && round <= 4) unlocks(p); if (p.pop >= 20 && owns(p, SERAPHINE)) { p.pop -= 20; grant(p, randomUnit(p, std::min(4, std::max(1, p.level - 4)))); } }
+    else if (a == A_XP) { p.gold -= p.xpCost; addXp(p, 4 + p.xpBonus); }
+    else if (a < A_UNIT0) {
+      int16_t &d = p.shop[a - A_BUY0]; int def = d; p.gold -= S->units[def].cost; d = -1; p.bought++;
+      if (p.three1 && S->units[def].cost == 1) { p.three1 = 0; pool[def] -= 8; gain(p, def, 3); } else gain(p, def);
+      if (p.aim > 0 && S->units[def].cost >= 5 && S->lockOf[def] >= 0) { p.aim--; p.gold += 7; addInv(p, S->ideal[def][0]); }
+    } else if (a < A_ITEM0) drop(p, a - A_UNIT0, true);
+    else if (a < A_AUG0) { Cand c[NCAND]; cands(p, c); const Cand &k = c[a - A_ITEM0]; if (S->items[k.item].kind == IK_CROWN) putItem(p, -1, k); else { p.hold = k.item; p.phase = PH_GIVE; } }
+    else p.form = a - A_FORM0;
+    if (a >= A_XP && a < A_ITEM0 && p.phase == PH_PLAN) arrange(p);
     for (const Player &q : P) if (q.alive && !q.ended) return false;
     return true;
   }
+  bool owns(const Player &p, int script) const { int d = S->unitOf(script); for (int i = 0; i < p.no; i++) if (p.own[i].def == d) return true; return false; }
 
   // ------------------------------------------------------------- board
-  float boardStrength(const Player &p, const bool *on) const {
-    int cnt[MAX_TRAITS] = {0}; float v = 0;
+  void countTraits(const Player &p, const bool *on, int *cnt) const {
+    for (size_t t = 0; t < S->traits.size(); t++) cnt[t] = 0;
     for (int i = 0; i < p.no; i++) {
-      if (!on[i]) continue;
-      const Own &o = p.own[i];
-      v += S->unitR[o.def][o.star - 1];
-      for (int8_t q : o.it) if (q >= 0) v += S->itemR[o.def][q] * (1 + 0.5f * (o.star - 1));
-      bool dup = false; for (int j = 0; j < i; j++) dup |= on[j] && p.own[j].def == o.def;
+      if (on ? !on[i] : !p.own[i].board) continue; const Own &o = p.own[i]; bool dup = false; for (int j = 0; j < i; j++) dup |= (on ? on[j] : (bool)p.own[j].board) && p.own[j].def == o.def;
       if (!dup) for (int t : S->units[o.def].traits) cnt[t] += S->traits[t].byStars ? o.star : 1;
-      else v -= 0.3f;
+      if (!dup && isCollab(o.def)) { int t = S->traitOf[TS_COLLAB]; const auto &v = S->units[o.def].traits; if (t >= 0 && std::find(v.begin(), v.end(), t) == v.end()) cnt[t]++; }
+      for (int16_t q : o.it) if (q >= 0 && S->items[q].trait >= 0) { int t = S->items[q].trait; const auto &v = S->units[o.def].traits; if (std::find(v.begin(), v.end(), t) == v.end()) cnt[t] += S->traits[t].byStars ? o.star : 1; }
     }
-    for (size_t t = 0; t < S->traits.size(); t++) { int k = Combat::tierOf(S->traits[t], cnt[t]); if (k >= 0) v += S->traitR[t][k]; }
+  }
+  float boardStrength(const Player &p, const bool *on, int *cnt) const {
+    float v = 0; countTraits(p, on, cnt);
+    for (int i = 0; i < p.no; i++) { if (!on[i]) continue; const Own &o = p.own[i]; v += S->unitR[o.def][o.star - 1]; for (int16_t q : o.it) if (q >= 0) v += S->itemR[o.def][q] * (1 + 0.5f * (o.star - 1)); for (int j = 0; j < i; j++) if (on[j] && p.own[j].def == o.def) { v -= 0.3f; break; } }
+    for (size_t t = 0; t < S->traits.size(); t++) if (cnt[t]) { int k = Combat::tierOf(S->traits[t], cnt[t]); if (k >= 0) v += S->traitR[t][k]; }
     return v;
   }
-  void arrange(Player &p) {        // strongest legal lineup, by greedy start plus swaps
-    bool on[MAX_OWN] = {false}; int idx[MAX_OWN];
-    for (int i = 0; i < p.no; i++) idx[i] = i;
-    auto rate = [&](int i) { const Own &o = p.own[i]; float v = S->unitR[o.def][o.star - 1]; for (int8_t q : o.it) if (q >= 0) v += 0.8f; return v; };
+  void arrange(Player &p) {        // strongest legal lineup, leaning toward the trait this player aims for
+    bool on[MAX_OWN] = {false}; int idx[MAX_OWN], cnt[MAX_TRAITS]; for (int i = 0; i < p.no; i++) idx[i] = i;
+    auto rate = [&](int i) { const Own &o = p.own[i]; float v = S->unitR[o.def][o.star - 1]; for (int16_t q : o.it) if (q >= 0) v += 0.8f; if (p.goal >= 0) for (int t : S->units[o.def].traits) if (t == p.goal) v += 0.3f; return v; };
+    auto value = [&]() { float v = boardStrength(p, on, cnt); return p.goal < 0 ? v : v + 0.12f * std::min(cnt[p.goal], S->goalNeed[p.goal]); };
     std::sort(idx, idx + p.no, [&](int a, int b) { float x = rate(a), y = rate(b); return x != y ? x > y : a < b; });
-    int m = std::min(p.no, p.level);
-    for (int i = 0; i < m; i++) on[idx[i]] = true;
-    float best = boardStrength(p, on);
-    if (p.no > m) for (int pass = 0; pass < 3; pass++) {
+    bool early = stage < 4 || (stage == 4 && round < 6); auto barred = [&](int i) { return early && p.star5 >= 0 && p.own[i].def == p.star5; };      // the gifted five-cost waits for 4-6
+    int m = std::min(p.no, std::min(slots(p), MAX_SIDE - 3)), used = 0; for (int i = 0; i < p.no && used < m; i++) { int w = S->units[p.own[idx[i]].def].script == BARON ? 2 : 1; if (used + w > m || barred(idx[i])) continue; on[idx[i]] = true; used += w; }
+    float best = value();
+    if (p.no > m) for (int pass = 0; pass < 2; pass++) {
       bool any = false;
-      for (int i = 0; i < p.no; i++) if (on[i]) for (int j = 0; j < p.no; j++) if (!on[j]) {
-        on[i] = false; on[j] = true; float v = boardStrength(p, on);
-        if (v > best + 1e-4f) { best = v; any = true; break; }
-        on[i] = true; on[j] = false;
-      }
+      for (int i = 0; i < p.no; i++) if (on[i] && S->units[p.own[i].def].script != BARON) for (int j = 0; j < p.no; j++) if (!on[j] && !barred(j) && S->units[p.own[j].def].script != BARON) { on[i] = false; on[j] = true; float v = value(); if (v > best + 1e-4f) { best = v; any = true; break; } on[i] = true; on[j] = false; }
       if (!any) break;
     }
-    for (int i = 0; i < p.no; i++) p.own[i].board = on[i];
-    p.strength = best;
+    for (int i = 0; i < p.no; i++) p.own[i].board = on[i]; p.strength = boardStrength(p, on, cnt);
   }
-  void equip(Player &p) {          // craft and place items by fitted value
-    bool force = stage >= 4 || p.hp < 50;
-    while (p.ni > 0) {
-      float best = force ? -1e9f : 0.25f; int bu = -1, bi = -1, a = -1, b = -1;
-      for (int u = 0; u < p.no; u++) {
-        const Own &o = p.own[u];
-        if (!o.board || o.it[2] >= 0) continue;
-        int have = (o.it[0] >= 0) + (o.it[1] >= 0);
-        if (have && S->items[o.it[0]].proc == P_THIEF) continue;       // fills all three slots
-        float w = S->unitR[o.def][o.star - 1] * 0.3f + 0.4f * have;     // stack items on the carry
-        auto consider = [&](int it, int x, int y) {
-          for (int8_t q : o.it) if (q == it) return;
-          if (have && S->items[it].proc == P_THIEF) return;
-          float v = S->itemR[o.def][it] * (1 + w);
-          if (v > best) { best = v; bu = u; bi = it; a = x; b = y; }
-        };
-        for (int x = 0; x < p.ni; x++) {
-          if (p.inv[x] >= S->nComp) { consider(p.inv[x], x, -1); continue; }
-          for (int y = x + 1; y < p.ni; y++) if (p.inv[y] < S->nComp) { int it = S->craft[p.inv[x]][p.inv[y]]; if (it >= 0) consider(it, x, y); }
-        }
-      }
-      if (bu < 0) break;
-      for (auto &q : p.own[bu].it) if (q < 0) { q = (int8_t)bi; break; }
-      if (b >= 0) p.inv[b] = p.inv[--p.ni];
-      p.inv[a] = p.inv[--p.ni];
+  void autoItems(Player &p, int keep) {                  // used for scripted players, and as a backstop when items pile up
+    while (p.ni > keep) {
+      Cand c[NCAND]; int k = cands(p, c), bu = -1, bi = -1; float best = -1e9f;
+      for (int z = 0; z < k; z++) { if (S->items[c[z].item].kind == IK_CROWN) { bi = z; bu = -1; best = 1e9f; break; } for (int u = 0; u < p.no; u++) { const Own &o = p.own[u]; if (!o.board || !canHold(o, c[z].item)) continue; int have = (o.it[0] >= 0) + (o.it[1] >= 0); float v = (S->items[c[z].item].kind == IK_EMBLEM ? 0.8f : S->itemR[o.def][c[z].item]) * (1 + S->unitR[o.def][o.star - 1] * 0.3f + 0.4f * have); if (v > best) { best = v; bu = u; bi = z; } } }
+      if (bi < 0) break; putItem(p, bu, c[bi]);
     }
   }
-  static void place(const SetData &S, Team &t, int corner) {
-    // Tanks and brawlers in front, ranged in back with the strongest carry in a corner.
-    static const int F[7] = {3, 2, 4, 1, 5, 0, 6}, B[7] = {0, 1, 2, 3, 4, 5, 6};
-    int nf = 0, nb = 0, nm = 0; bool used[28] = {false};
-    int ord[MAX_SIDE]; for (int i = 0; i < t.n; i++) ord[i] = i;
-    auto items = [&](int i) { int c = 0; for (int q : t.u[i].items) c += q >= 0; return c * 10 + t.u[i].star * 3 + S.units[t.u[i].def].cost; };
-    std::sort(ord, ord + t.n, [&](int a, int b) { int x = items(a), y = items(b); return x != y ? x > y : a < b; });
+  // Six ways to set up a board. 0/1 carry in the left/right corner, 2 carry in the centre, 3 spread out, 4 everyone forward, 5 tight box around the carry.
+  static void place(const SetData &S, Team &t, int form) {
+    static const int F[7] = {3, 2, 4, 1, 5, 0, 6}, SP[7] = {0, 3, 6, 2, 4, 1, 5}, L[7] = {0, 1, 2, 3, 4, 5, 6}; int nf = 0, nb = 0, nm = 0; bool used[28] = {false}; int ord[MAX_SIDE]; for (int i = 0; i < t.n; i++) ord[i] = i;
+    auto worth = [&](int i) { int c = 0; for (int q : t.u[i].items) c += q >= 0; return c * 10 + t.u[i].star * 3 + S.units[t.u[i].def].cost; };
+    std::sort(ord, ord + t.n, [&](int a, int b) { int x = worth(a), y = worth(b); return x != y ? x > y : a < b; });
     for (int q = 0; q < t.n; q++) {
-      Placed &u = t.u[ord[q]]; const UnitDef &d = S.units[u.def]; int c;
-      if (d.range >= 3 && nb < 7) c = B[nb++];
-      else if (d.role == TANK && nf < 7) c = 21 + F[nf++];
-      else if (d.range <= 2 && d.role != TANK && nm < 7) c = 14 + F[nm++];
-      else { c = 0; while (used[corner ? c / 7 * 7 + 6 - c % 7 : c]) c++; }
-      u.cell = corner ? c / 7 * 7 + 6 - c % 7 : c;
-      while (used[u.cell]) u.cell = (u.cell + 1) % 28;
-      used[u.cell] = true;
+      Placed &u = t.u[ord[q]]; const UnitDef &d = S.units[u.def]; int c; bool back = d.range >= 3, tank = d.role == TANK;
+      if (back && nb < 7) { int k = nb++; c = form == 2 ? F[k] : form == 3 ? SP[k] : form == 4 ? 7 + F[k] : L[k]; }
+      else if (tank && nf < 7) { int k = nf++; static const int C[7] = {1, 0, 2, 3, 4, 5, 6}; c = form == 5 ? (k < 4 ? 14 + C[k] : 21 + C[k - 4]) : form == 3 ? 21 + SP[k] : form <= 1 ? 21 + (k < 5 ? F[k] : F[k]) : 21 + F[k]; }
+      else if (nm < 7) { int k = nm++; c = form == 5 ? 7 + L[k] : form == 3 ? 14 + SP[k] : 14 + F[k]; } else c = 27;
+      if (form == 1) c = c / 7 * 7 + 6 - c % 7; for (int z = 0; used[c] && z < 28; z++) c = (c + 1) % 28; used[c] = true; u.cell = c;
     }
   }
   Team teamOf(const Player &p) const {
-    Team t; t.n = 0; t.stage = stage; t.level = p.level;
-    for (int i = 0; i < p.no && t.n < MAX_SIDE; i++) if (p.own[i].board) {
-      Placed &u = t.u[t.n++]; u.def = p.own[i].def; u.star = p.own[i].star; for (int k = 0; k < 3; k++) u.items[k] = p.own[i].it[k];
-    }
-    place(*S, t, p.corner);
+    Team t; t.stage = stage; t.level = p.level; t.hp = p.hp; t.gold = p.gold; t.prism = p.prism; t.neeko = p.neeko; t.viego = p.viego; t.hype = p.hype; t.cook = p.cook; t.cons = p.cons; t.dummy = p.dummyHp > 0 ? p.dummyHp + 1150.f * std::max(0, stage - 2) : 0;
+    for (int i = 0; i < p.no && t.n < MAX_SIDE - 2; i++) if (p.own[i].board) { Placed &u = t.u[t.n++]; u.def = p.own[i].def; u.star = p.own[i].star; u.collab = isCollab(u.def); for (int k = 0; k < 3; k++) u.items[k] = p.own[i].it[k]; }
+    place(*S, t, p.form);
+    if (p.permHP > 0) t.mod(CM_STAT, CO_ALL, S_HP, p.permHP); if (p.permADAP > 0) { t.mod(CM_STAT, CO_ALL, S_AD, p.permADAP); t.mod(CM_STAT, CO_ALL, S_AP, p.permADAP); }
+    if (p.solo > 0) { t.mod(CM_STAT, CO_ALL, S_HP, 525.f * stage); t.mod(CM_STAT, CO_ALL, S_DR, 0.55f); t.mod(CM_STAT, CO_ALL, S_AD, 0.5f); t.mod(CM_STAT, CO_ALL, S_AP, 0.5f); t.mod(CM_STAT, CO_ALL, S_AS, 1.5f); t.mod(CM_STAT, CO_ALL, S_AMP, 0.3f); t.mod(CM_STAT, CO_ALL, S_VAMP, 0.2f); }
+    for (int i = 0; i < p.na; i++) for (const AugOp &o : S->augs[p.augs[i]].ops) { if (o.kind == K_STAT) t.mod(CM_STAT, (int)o.v[0], o.v[1], o.v[2], o.v[3]); else if (o.kind == K_GROW) t.mod(CM_GROW, (int)o.v[0], o.v[1], o.v[2], o.v[3]); else if (o.kind == K_FX) t.mod(CM_FX, (int)o.v[0], o.v[1], o.v[2], o.v[3]); else if (o.kind == K_RULE && (int)o.v[0] == R_LUCKY) t.lucky = true; }
     return t;
   }
 
   // ------------------------------------------------------------- rounds
   bool pvp() const { return stage >= 2 && round != 4 && round != 7; }
   void income(Player &p) {
-    int base = stage == 1 ? (round <= 3 ? 2 : 3) : (stage == 2 && round == 1 ? 4 : 5);
-    int interest = std::min(5, p.gold / 10);
-    p.gold += base + interest;
-    if (stage > 1) p.gold += S->R.streak[std::min(7, std::abs(p.streak))];
+    int base = stage == 1 ? (round <= 3 ? 2 : 3) : (stage == 2 && round == 1 ? 4 : 5), interest = p.noInterest ? 0 : std::min(p.cap, p.gold / 10);
+    if (rule(p, R_INVESTED)) p.freeRolls += std::max(0, std::min(80, p.gold) / 10 - 5);
+    p.gold += base + interest; if (stage > 1) p.gold += S->R.streak[std::min(7, std::abs(p.streak))]; p.permHP += p.hpPerInterest * interest;
+    for (const Lock &k : S->locks) if (k.kind == 12 && fields(p, k.a)) p.cnt[k.b] += interest;
   }
+  void roundRules(Player &p) {
+    fire(p, W_ROUND); if (round == 1 && stage >= 2) fire(p, W_STAGE); p.rounds++;
+    for (int i = 0; i < p.na; i++) for (const AugOp &o : S->augs[p.augs[i]].ops) if (o.kind == K_RULE) switch ((int)o.v[0]) {
+      case R_VIRTUE: if (!p.bought) p.freeRolls++; break; case R_CHEAT: if (round == 1) newCheat(p); break; case R_DICE: if (round == 1 && o.v[2] > 1 && p.left[i][0] < (int)o.v[2] - 1) { p.left[i][0]++; dice(p, (int)o.v[1]); } break;
+      case R_COOKPOT: for (int u = 0; u < p.no; u++) if (p.own[u].board) for (int16_t q : p.own[u].it) if (q >= 0 && S->items[q].comp[1] >= 8) p.cook += o.v[1]; break; case R_STATCONS: if (p.rounds % 5 == 0) p.cons += o.v[1]; break;
+      case R_MIXITEMS: for (int k = 0; k < p.ni; k++) { const ItemDef &d = S->items[p.inv[k]]; if (d.kind == IK_COMP) p.inv[k] = (int16_t)rng.below(8); else if (d.kind == IK_FULL) p.inv[k] = (int16_t)randomItem(S->fullItems); else if (d.kind == IK_RADIANT) p.inv[k] = (int16_t)randomItem(S->radiants); } break;
+      case R_MIXBENCH: { int k = 0; for (int u = p.no - 1; u >= 0 && k < 3; u--) if (!p.own[u].board) { k++; int d = randomUnit(p, S->units[p.own[u].def].cost); if (d >= 0) { pool[p.own[u].def] += gold3(p.own[u].star); pool[d] -= gold3(p.own[u].star); p.own[u].def = (int16_t)d; } } break; }
+      case R_EXPEDITION: if (p.expedGold >= 0) for (int u = p.no - 1; u >= 0; u--) if (!p.own[u].board) { p.expedGold += S->units[p.own[u].def].cost * gold3(p.own[u].star); drop(p, u, false); if (p.expedGold >= (int)o.v[1]) { p.expedGold = -1; giveRow(p, S->tab[7], 0); } break; } break;
+      case R_PYRAMID: { int m = 0; for (const Player &q : P) m += q.alive && q.pyramid; p.gold += m >= alive ? 10 : m; break; } case R_WEIGHT: if (p.weight >= 0) grant(p, p.weight); break; default: break; }
+    if (round == 1 && stage >= 2) { if (event == EV_GOLDSUB) p.gold += evGold; if (event == EV_ROLLSUB) p.freeRolls += 3; if (event == EV_FORGE && stage == 4) { addInv(p, fitting(p, S->fullItems, 2)); addInv(p, fitting(p, S->fullItems, 2)); } if (event == EV_LUCKY && stage == 4) addInv(p, fitting(p, S->radiants, 5)); } if (event == EV_GIFTS && round == 5 && (stage == 2 || stage == 3)) giveComp(p);
+    if (p.egg > 0 && --p.egg <= 0) hatch(p);
+    if (p.skip > 0 && --p.skip == 0) addXp(p, p.skipXp);
+    p.bought = 0;
+  }
+  void hatch(Player &p) { p.egg = 0; giveRow(p, S->tab[5], 0); }
+  int evGold = 0; const TabRow *lootRow[SEATS] = {nullptr};
   void beginRound() {
-    for (Player &p : P) {
-      if (!p.alive) continue;
-      income(p); if (!(stage == 1 && round == 2)) addXp(p, 2);
-    }
-    if (stage >= 2 && round == 4) {       // carousel: income plus one component, no planning
-      for (Player &p : P) if (p.alive) giveComp(p);
-      round = 5; beginRound(); return;
-    }
-    for (Player &p : P) if (p.alive) { p.ended = false; p.acts = 0; p.rolls = 0; rollShop(p); arrange(p); }
+    if (round == 1) evGold = 3 + rng.below(8);
+    for (Player &p : P) if (p.alive) { income(p); if (!(stage == 1 && round == 2)) addXp(p, 2); roundRules(p); }
+    bool car = stage >= 2 && round == 4; int ak = stage == 2 && round == 1 ? 0 : stage == 3 && round == 2 ? 1 : stage == 4 && round == 2 ? 2 : -1;
+    if (car) for (int i = 0; i < NCAR; i++) { int lv = std::min(9, 3 + stage), t = 0; float r = rng.uni() * 100; for (; t < 4; t++) { r -= S->R.odds[lv][t]; if (r < 0) break; } carUnit[i] = (int16_t)randomUnit(P[0], t + 1); carItem[i] = (int16_t)(rng.uni() < 0.06f ? 8 + rng.below(2) : rng.below(8)); }
+    for (int s = 0; s < SEATS; s++) { Player &p = P[s]; if (!p.alive) continue; p.ended = false; p.acts = 0; p.rolls = 0; p.phase = PH_PLAN; p.hold = -1; carPick[s] = -1; if (car) { p.phase = PH_CAR; continue; } if (!(stage == 1 && round == 2)) rollShop(p); if (ak >= 0) offerAugs(p, ak); arrange(p); }
+  }
+  void carousel() {
+    int o[SEATS], m = 0; for (int s = 0; s < SEATS; s++) if (P[s].alive) o[m++] = s; std::sort(o, o + m, [&](int a, int b) { return P[a].hp != P[b].hp ? P[a].hp < P[b].hp : a < b; }); bool taken[NCAR] = {false};
+    for (int k = 0; k < m; k++) { int c = std::max(0, (int)carPick[o[k]]); if (taken[c]) { int free[NCAR], z = 0; for (int i = 0; i < NCAR; i++) if (!taken[i]) free[z++] = i; c = free[rng.below(z)]; } taken[c] = true; Player &p = P[o[k]]; grant(p, carUnit[c]); addInv(p, carItem[c]); fire(p, W_CAROUSEL); }
   }
   void fight(int i, int j, bool ghost) {   // ghost: j is a copy and takes no result
-    uint64_t seed = rng.next(); Combat c(*S, seed); Team ta = teamOf(P[i]), tb = teamOf(P[j]);
-    if (trace) trace->push_back({ta, tb, seed, i, j, ghost, stage, round});
-    c.addTeam(ta, 0); c.addTeam(tb, 1);
-    Result r = c.run(); fights++;
-    int base = S->R.baseDmg[std::min(stage, 8)];
-    auto settle = [&](Player &p, bool win, int enemy) {
-      int dmg = win ? 0 : base + enemy;
-      p.hp -= dmg; p.lastDmg = dmg; p.lastWin = win;
-      p.streak = win ? (p.streak > 0 ? p.streak + 1 : 1) : (p.streak < 0 ? p.streak - 1 : -1);
-      if (win) p.gold++;
-      p.rew += (win ? 0.01f : -0.01f) - 0.002f * dmg;
-    };
-    settle(P[i], r.winner == 0, r.alive[1]);
-    P[i].lastOpp2 = P[i].lastOpp; P[i].lastOpp = j;
-    if (!ghost) { settle(P[j], r.winner == 1, r.alive[0]); P[j].lastOpp2 = P[j].lastOpp; P[j].lastOpp = i; }
+    uint64_t seed = rng.next(); Combat c(*S, seed); Team ta = teamOf(P[i]), tb = teamOf(P[j]); if (trace) trace->push_back({ta, tb, seed, i, j, ghost, stage, round});
+    c.addTeam(ta, 0); int n0 = c.n; c.addTeam(tb, 1); Result r = c.run(); fights++;
+    int hpi = P[i].hp, hpj = P[j].hp; settle(P[i], ta, r, 0, 0, hpj > hpi, tb); P[i].lastOpp2 = P[i].lastOpp; P[i].lastOpp = j;
+    if (!ghost) { settle(P[j], tb, r, 1, n0, hpi > hpj, ta); P[j].lastOpp2 = P[j].lastOpp; P[j].lastOpp = i; if (P[i].pyramid && !P[j].pyramid) { P[j].pyramid = 1; P[j].gold = std::max(0, P[j].gold - 1); P[i].gold++; } else if (P[j].pyramid && !P[i].pyramid) { P[i].pyramid = 1; P[i].gold = std::max(0, P[i].gold - 1); P[j].gold++; } }
+  }
+  void settle(Player &p, const Team &t, const Result &r, int side, int off, bool richer, const Team &foe) {
+    bool win = r.winner == side; int dmg = win ? 0 : S->R.baseDmg[std::min(stage, 8)] + r.alive[1 - side]; if (p.doubleLoss) dmg *= 2; int step = p.fastStreak ? 2 : 1;
+    p.hp -= dmg; p.lastDmg = dmg; p.lastWin = win; p.streak = win ? (p.streak > 0 ? p.streak + step : step) : (p.streak < 0 ? p.streak - step : -step); p.combats++; if (p.level >= 8) { p.sawWin4 |= p.streak >= 4; p.sawLoss3 |= p.streak <= -3; }
+    if (win) p.gold++; p.rew += (win ? 0.01f : -0.01f) - 0.002f * dmg; p.gold += (int)r.gold[side];
+    // What fielded champions and traits bring in.
+    int dealt = win ? S->R.baseDmg[std::min(stage, 8)] + r.alive[side] : 0; float team = 0, kills = 0; int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); auto tier = [&](int ts) { int q = S->traitOf[ts]; return q < 0 ? -1 : Combat::tierOf(S->traits[q], cnt[q]); }; auto cnt1 = [&](int ts) { int q = S->traitOf[ts]; return q < 0 ? 0 : cnt[q]; };
+    for (int q = 0; q < t.n; q++) {
+      int u = off + q, sc = S->units[t.u[q].def].script; team += r.dealt[u]; kills += r.kills[u];
+      if (sc == ILLAOI) { if (p.fame >= 175) p.gold += r.casts[u]; else p.fame += r.casts[u] * (3 + std::min(70, p.gold) / 10); } else if (sc == QIYANA) { for (int z = 0; z < r.casts[u]; z++) p.gold += rng.uni() < (t.u[q].star >= 3 ? 0.2f : 0.1f); } else if (sc == VIEGO) p.viego += r.kills[u] / 8.f; else if (sc == NEEKO) p.neeko += 0.01f * r.kills[u];
+      else if (sc == AKALI_TD) { p.akali += r.kills[u] * 1.5f; while (p.akali >= 4) { p.akali -= 4; if (p.streak < 0) p.hp = std::min(100, p.hp + 1); else p.gold += 2; } } else if (sc == TWISTEDFATE && p.rolls) p.gold += 1 + rng.below(2); else if (sc == MALZAHAR) { for (const Lock &k : S->locks) if (k.kind == 19) p.cnt[k.b] += (int)r.dealt[u]; if (p.instruments < 5 && rng.uni() < std::min(0.5f, 0.1f + 0.06f * p.rolls)) { p.instruments++; p.permADAP += 0.03f; } } else if (sc == MISSFORTUNE) p.score += (int)(2 * r.dealt[u] / 1000); else if (sc == MUNDO) p.permHP += 2;
+      if (const AugOp *o = rule(p, R_HIGHROLL)) if (hasTrait(t.u[q].def, TS_MANAGER) == false && S->units[t.u[q].def].traits.size()) { static const std::string rn = "DA_Renegade19"; for (int z : S->units[t.u[q].def].traits) if (S->traits[z].id == rn) for (int w = 0; w < r.kills[u]; w++) if (rng.uni() < o->v[1] * 3) p.gold += 1 + rng.below(3); }
+    }
+    if (tier(TS_HYPERPOP) >= 0) { const float *v = S->traits[S->traitOf[TS_HYPERPOP]].tiers[tier(TS_HYPERPOP)].p; (void)v; static const float mult[4] = {1, 1.5f, 2.5f, 3}; float g = 0; for (int q = 0; q < t.n; q++) if (hasTrait(t.u[q].def, TS_HYPERPOP)) g += (t.u[q].star == 1 ? 3 : t.u[q].star == 2 ? 6 : 12) + r.kills[off + q]; int before = (int)p.hype; p.hype += g * mult[std::min(3, tier(TS_HYPERPOP))]; const auto &R = S->tables[S->tab[1]].rows; int last = -1; for (const auto &q : R) if (q.at > before && q.at <= (int)p.hype && q.at != last) { last = q.at; giveRow(p, S->tab[1], q.at); } }
+    if (tier(TS_TRUEDMG) >= 0) { int q = tier(TS_TRUEDMG); if (p.streak > 0) p.bling += (q ? 20 : 15) + (q ? 4 : 2) * kills; else p.bling += 22 + 4 * (std::abs(p.streak) - 1); if (q >= 1 && p.streak < 0) { p.hp = std::min(100, p.hp + 2); addXp(p, 2); } p.blingAll += p.bling - p.blingLast; p.blingLast = p.bling; if (++p.blingRounds % 4 == 0 && (p.bling >= 300 || p.hp <= 40 || stage >= 5)) { giveRow(p, S->tab[0], (int)p.bling); p.bling = p.blingLast = 0; } }
+    if (cnt1(TS_IONIC) >= 7 && ++p.ionicRounds % 2 == 0) { p.gold += 4; p.permHP += 10; } if (cnt1(TS_MANAGER) >= 4) p.gold += std::min(4, 1 + (int)(r.time / 5)); if (cnt1(TS_CLASSICAL) >= 6) for (int z = 0; z < foe.n; z++) if (rng.uni() < 0.10f) grant(p, foe.u[z].def);
+    for (const Lock &k : S->locks) { if (k.kind == 10 && cnt[k.a] > 0 && Combat::tierOf(S->traits[k.a], cnt[k.a]) >= 0) p.cnt[k.b]++; if (k.kind == 2 && fields(p, k.a)) p.cnt[k.b]++; if (k.kind == 13 && fields(p, k.a)) p.cnt[k.b] += (int)team; if (k.kind == 14 && fields(p, k.a)) p.cnt[k.b] += dealt; }
+    if (owns(p, MISSFORTUNE) && fields(p, S->unitOf(MISSFORTUNE))) { int before = p.score; p.score += (int)(team / 1000); const auto &R = S->tables[S->tab[10]].rows; for (const auto &q : R) if (q.at > before && q.at <= p.score) giveRow(p, S->tab[10], q.at); }
+    { int casts = 0, kl = 0, on = 0, fans = tier(TS_IONIC) >= 0 ? cnt1(TS_IONIC) : 0; for (const Lock &k : S->locks) if (k.kind >= 21 && k.kind <= 26) { if (k.kind <= 22 && Combat::tierOf(S->traits[k.a], cnt[k.a]) >= 0) { casts = kl = 0; for (int q = 0; q < t.n; q++) { const auto &v = S->units[t.u[q].def].traits; if (std::find(v.begin(), v.end(), k.a) != v.end()) { casts += r.casts[off + q]; kl += r.kills[off + q]; } } p.cnt[k.b] += k.kind == 21 ? casts : kl; } else if (k.kind == 23) p.cnt[k.b] += (int)r.capSec[side]; else if (k.kind == 24) p.cnt[k.b] += (int)(fans * r.time / 4); else if (k.kind == 26) p.cnt[k.b] += r.insp[side]; } (void)on; }
+    if (tier(TS_COLLAB) >= 0) { int before = p.insp / 7; p.insp += r.insp[side]; for (int z = before; z < p.insp / 7; z++) { int c[32], m = 0; for (int i = 0; i < p.no; i++) if (isCollab(p.own[i].def)) c[m++] = p.own[i].def; if (m) grant(p, c[rng.below(m)]); } }
+    if (event == EV_SUPERSTAR && p.combats % 2 == 0) grant(p, p.start); if (event == EV_BEATDROP && !p.beat && p.hp <= 40) { p.beat = true; for (size_t z = 0; z < S->tables.size(); z++) if (S->tables[z].id == "ORB_G4+") giveRow(p, (int)z, 0); }
+    fire(p, win ? W_WIN : W_LOSS); fire(p, W_COMBAT); if (p.solo > 0) { addXp(p, (int)kills); p.solo--; }
+    for (int i = 0; i < p.na; i++) for (const AugOp &o : S->augs[p.augs[i]].ops) if (o.kind == K_RULE) switch ((int)o.v[0]) {
+      case R_KINGSLAYER: if (win) p.gold += richer ? 6 : 1; break; case R_CLEARMIND: if (p.bench() == 0) addXp(p, (int)o.v[1]); break; case R_CLUTTERED: if (p.bench() >= 9) addXp(p, (int)o.v[1]); break; case R_SLAMMIN: if (p.ni == 0) addXp(p, (int)o.v[1]); break; case R_NOSCOUT: p.noSell = 1; p.permHP += 10; break; case R_EARLY: p.permADAP += o.v[1]; break;
+      case R_CLONING: if (t.n) grant(p, t.u[rng.below(t.n)].def); break; case R_EGG: if (win && p.egg > 0 && --p.egg <= 0) hatch(p); break; case R_WARPATH: p.warDmg += dealt; if (!p.warDone && p.warDmg >= (int)o.v[1]) { p.warDone = 1; giveRow(p, S->tab[6], 0); } break;
+      case R_PILFER: if (p.pilfer < (int)o.v[1] && kills > 0 && foe.n) { int d = foe.u[rng.below(foe.n)].def; grant(p, d); p.pilfer += S->units[d].cost; if (p.pilfer >= (int)o.v[1]) for (size_t z = 0; z < S->items.size(); z++) if (S->items[z].proc == P_THIEF && S->items[z].kind == IK_FULL) { addInv(p, (int)z); break; } } break;
+      case R_LADDER: { int a = 0; for (size_t z = 0; z < S->traits.size(); z++) a += (S->traits[z].tiers[0].need > 1 || S->traits[z].tiers.size() > 1) && Combat::tierOf(S->traits[z], cnt[z]) >= 0; while (a >= p.ladder) { giveRow(p, S->tab[8], p.ladder); p.ladder++; } break; }
+      case R_QUEST: { int q = (int)o.v[1]; if (cnt[q] >= (int)o.v[2] && !(p.prism >> S->traits[q].script & 1) && ++p.quest >= (int)o.v[3]) { p.prism |= 1u << S->traits[q].script; loot(p, 20); } break; }
+      case R_BAREGOLD: for (int z = 0; z < r.bareDead[side]; z++) p.gold += rng.uni() < o.v[1]; break; case R_TREASURE: for (int z = 0; z < cnt1(TS_BEACH); z++) if (rng.uni() < o.v[1]) giveRow(p, S->tab[9], std::min(6, stage)); break; default: break; }
   }
   void resolve() {
-    for (Player &p : P) if (p.alive) { arrange(p); equip(p); arrange(p); }
+    if (stage >= 2 && round == 4) { carousel(); round = 5; for (Player &p : P) if (p.alive) arrange(p); beginRound(); return; }
+    for (Player &p : P) if (p.alive) { if (p.bot) autoItems(p, 0); else if (p.ni > 9) autoItems(p, 8); arrange(p); }
     if (pvp()) {
+      for (Player &p : P) if (p.alive && p.goal >= 0) { int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); p.rew += 0.01f * std::min(1.f, (float)cnt[p.goal] / S->goalNeed[p.goal]); }
       int q[SEATS], m = 0; for (int i = 0; i < SEATS; i++) if (P[i].alive) q[m++] = i;
-      for (int tries = 0; tries < 8; tries++) {
-        for (int i = m - 1; i > 0; i--) std::swap(q[i], q[rng.below(i + 1)]);
-        bool ok = true; for (int i = 0; i + 1 < m; i += 2) ok &= P[q[i]].lastOpp != q[i + 1] && P[q[i + 1]].lastOpp != q[i];
-        if (ok) break;
-      }
-      for (int i = 0; i + 1 < m; i += 2) fight(q[i], q[i + 1], false);
-      if (m & 1) fight(q[m - 1], q[rng.below(m - 1)], true);
-    } else {
-      for (Player &p : P) if (p.alive) {
-        int c = stage == 1 ? 1 : stage >= 4 ? 3 : 2; while (c--) giveComp(p);
-        p.gold += stage == 1 ? 1 + rng.below(2) : 2 + rng.below(3);
-      }
-    }
+      for (int tries = 0; tries < 8; tries++) { for (int i = m - 1; i > 0; i--) std::swap(q[i], q[rng.below(i + 1)]); bool ok = true; for (int i = 0; i + 1 < m; i += 2) ok &= P[q[i]].lastOpp != q[i + 1] && P[q[i + 1]].lastOpp != q[i]; if (ok) break; }
+      for (int i = 0; i + 1 < m; i += 2) fight(q[i], q[i + 1], false); if (m & 1) fight(q[m - 1], q[rng.below(m - 1)], true);
+    } else for (Player &p : P) if (p.alive) {        // monsters: the published loot table for this stage, stage 1 spread over its three rounds
+      int lt = -1; std::string nm = "LOOT" + std::to_string(std::min(6, stage)); for (size_t z = 0; z < S->tables.size(); z++) if (S->tables[z].id == nm) lt = (int)z;
+      if (stage > 1) giveRow(p, lt, 0); else { if (round == 2) { lootRow[&p - P] = drawRow(lt, 0); } if (const TabRow *r = lootRow[&p - P]) { int k = 0; for (const AugOp &o : r->ops) { AugOp one = o; int m = std::max(1, (int)o.v[1]); one.v[1] = 1; for (int z = 0; z < m; z++, k++) if (k % 3 == round - 2) reward(p, one); } } }
+      if (event == EV_CRABS) p.gold += 2 + rng.below(3); if (const AugOp *o = rule(p, R_BONUSORB)) for (int k = 0; k < (stage == 1 ? 2 : 4); k++) if (rng.uni() < o->v[1]) p.gold += 2; }
     for (Player &p : P) if (p.alive) unlocks(p);
-    // Eliminations: lower remaining health finishes lower.
-    int dead[SEATS], nd = 0;
-    for (int i = 0; i < SEATS; i++) if (P[i].alive && P[i].hp <= 0) dead[nd++] = i;
-    std::sort(dead, dead + nd, [&](int a, int b) { return P[a].hp != P[b].hp ? P[a].hp < P[b].hp : a < b; });
-    for (int k = 0; k < nd; k++) finish(P[dead[k]], alive--);
+    int dead[SEATS], nd = 0; for (int i = 0; i < SEATS; i++) if (P[i].alive && P[i].hp <= 0) dead[nd++] = i;      // lower remaining health finishes lower
+    std::sort(dead, dead + nd, [&](int a, int b) { return P[a].hp != P[b].hp ? P[a].hp < P[b].hp : a < b; }); for (int k = 0; k < nd; k++) finish(P[dead[k]], alive--);
     if (alive <= 1) { for (Player &p : P) if (p.alive) finish(p, 1); over = true; return; }
     if (stage == 1 ? round == 4 : round == 7) { stage++; round = 1; } else round++;
     beginRound();
   }
-  void finish(Player &p, int place) {
-    p.alive = false; p.ended = true; p.place = place; p.rew += (4.5f - place) / 3.5f;
-    clearShop(p);
-    for (int i = 0; i < p.no; i++) pool[p.own[i].def] += gold3(p.own[i].star);
-  }
+  void finish(Player &p, int place) { p.alive = false; p.ended = true; p.place = place; p.rew += (4.5f - place) / 3.5f; clearShop(p); for (int i = 0; i < p.no; i++) pool[p.own[i].def] += gold3(p.own[i].star); }
 };
 
 }  // namespace tft

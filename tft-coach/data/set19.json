@@ -1622,42 +1622,72 @@
 {
 "id": "BFSword",
 "name": "B.F. Sword",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "NeedlesslyLargeRod",
 "name": "Needlessly Large Rod",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "RecurveBow",
 "name": "Recurve Bow",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "TearOfTheGoddess",
 "name": "Tear Of The Goddess",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "ChainVest",
 "name": "Chain Vest",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "NegatronCloak",
 "name": "Negatron Cloak",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "GiantsBelt",
 "name": "Giant's Belt",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "SparringGloves",
 "name": "Sparring Gloves",
-"comp": null
+"comp": null,
+"kind": 0,
+"trait": -1
+},
+{
+"id": "Spatula",
+"name": "Spatula",
+"comp": null,
+"kind": 0,
+"trait": -1
+},
+{
+"id": "FryingPan",
+"name": "Frying Pan",
+"comp": null,
+"kind": 0,
+"trait": -1
 },
 {
 "id": "RabadonsDeathcap",
@@ -1665,7 +1695,9 @@
 "comp": [
 1,
 1
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "ArchangelsStaff",
@@ -1673,7 +1705,9 @@
 "comp": [
 1,
 3
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "WarmogsArmor",
@@ -1681,7 +1715,9 @@
 "comp": [
 6,
 6
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "TitansResolve",
@@ -1689,7 +1725,9 @@
 "comp": [
 2,
 4
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "Bloodthirster",
@@ -1697,7 +1735,9 @@
 "comp": [
 0,
 5
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "SpearOfShojin",
@@ -1705,7 +1745,9 @@
 "comp": [
 3,
 0
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "SteraksGage",
@@ -1713,7 +1755,9 @@
 "comp": [
 0,
 6
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "Morellonomicon",
@@ -1721,7 +1765,9 @@
 "comp": [
 6,
 1
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "SteadfastHeart",
@@ -1729,7 +1775,9 @@
 "comp": [
 4,
 7
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "SpiritVisage",
@@ -1737,7 +1785,9 @@
 "comp": [
 6,
 3
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "LastWhisper",
@@ -1745,7 +1795,9 @@
 "comp": [
 2,
 7
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "GuinsoosRageblade",
@@ -1753,7 +1805,9 @@
 "comp": [
 2,
 1
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "Crownguard",
@@ -1761,7 +1815,9 @@
 "comp": [
 1,
 4
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "HandOfJustice",
@@ -1769,7 +1825,9 @@
 "comp": [
 3,
 7
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "HextechGunblade",
@@ -1777,7 +1835,9 @@
 "comp": [
 0,
 1
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "InfinityEdge",
@@ -1785,7 +1845,9 @@
 "comp": [
 0,
 7
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "JeweledGauntlet",
@@ -1793,7 +1855,9 @@
 "comp": [
 7,
 1
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "Deathblade",
@@ -1801,7 +1865,9 @@
 "comp": [
 0,
 0
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "DragonsClaw",
@@ -1809,7 +1875,9 @@
 "comp": [
 5,
 5
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "VoidStaff",
@@ -1817,7 +1885,9 @@
 "comp": [
 2,
 3
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "BlueBuff",
@@ -1825,7 +1895,9 @@
 "comp": [
 3,
 3
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "ProtectorsVow",
@@ -1833,7 +1905,9 @@
 "comp": [
 4,
 3
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "BrambleVest",
@@ -1841,7 +1915,9 @@
 "comp": [
 4,
 4
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "KrakensFury",
@@ -1849,7 +1925,9 @@
 "comp": [
 2,
 5
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "SunfireCape",
@@ -1857,7 +1935,9 @@
 "comp": [
 4,
 6
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "Quicksilver",
@@ -1865,7 +1945,9 @@
 "comp": [
 5,
 7
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "IonicSpark",
@@ -1873,7 +1955,9 @@
 "comp": [
 1,
 5
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "Evenshroud",
@@ -1881,7 +1965,9 @@
 "comp": [
 5,
 6
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "GargoyleStoneplate",
@@ -1889,7 +1975,9 @@
 "comp": [
 4,
 5
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "ThiefsGloves",
@@ -1897,7 +1985,9 @@
 "comp": [
 7,
 7
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "AdaptiveHelm",
@@ -1905,7 +1995,9 @@
 "comp": [
 3,
 5
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "EdgeOfNight",
@@ -1913,7 +2005,9 @@
 "comp": [
 0,
 4
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "GiantSlayer",
@@ -1921,7 +2015,9 @@
 "comp": [
 2,
 0
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "StrikersFlail",
@@ -1929,7 +2025,9 @@
 "comp": [
 6,
 7
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "NashorsTooth",
@@ -1937,7 +2035,9 @@
 "comp": [
 2,
 6
-]
+],
+"kind": 1,
+"trait": -1
 },
 {
 "id": "RedBuff",
@@ -1945,28 +2045,2827 @@
 "comp": [
 2,
 2
-]
+],
+"kind": 1,
+"trait": -1
+},
+{
+"id": "TacticiansCrown",
+"name": "Tacticians Crown",
+"comp": [
+8,
+8
+],
+"kind": 5,
+"trait": -1
+},
+{
+"id": "TacticiansShield",
+"name": "Tacticians Shield",
+"comp": [
+9,
+9
+],
+"kind": 5,
+"trait": -1
+},
+{
+"id": "TacticiansCape",
+"name": "Tactician's Cape",
+"comp": [
+8,
+9
+],
+"kind": 5,
+"trait": -1
+},
+{
+"id": "Emblem_KDA",
+"name": "K/DA Emblem",
+"comp": [
+8,
+1
+],
+"kind": 2,
+"trait": 15
+},
+{
+"id": "Emblem_Heartsteel",
+"name": "Heartsteel Emblem",
+"comp": [
+8,
+4
+],
+"kind": 2,
+"trait": 11
+},
+{
+"id": "Emblem_Arcanist",
+"name": "Arcanist Emblem",
+"comp": [
+9,
+1
+],
+"kind": 2,
+"trait": 0
+},
+{
+"id": "Emblem_Bodyguard",
+"name": "Bodyguard Emblem",
+"comp": [
+9,
+4
+],
+"kind": 2,
+"trait": 3
+},
+{
+"id": "Emblem_Illbeats",
+"name": "IllBeats Emblem",
+"comp": [
+8,
+6
+],
+"kind": 2,
+"trait": 13
+},
+{
+"id": "Emblem_IonicSpark",
+"name": "Ionic Spark Emblem",
+"comp": [
+8,
+5
+],
+"kind": 2,
+"trait": 14
+},
+{
+"id": "Emblem_DemonVision",
+"name": "Rock Emblem",
+"comp": [
+8,
+7
+],
+"kind": 2,
+"trait": 6
+},
+{
+"id": "Emblem_OceanSong",
+"name": "Beach Pop Emblem",
+"comp": [
+8,
+3
+],
+"kind": 2,
+"trait": 18
+},
+{
+"id": "Emblem_Pentakill",
+"name": "Pentakill Emblem",
+"comp": [
+8,
+0
+],
+"kind": 2,
+"trait": 19
+},
+{
+"id": "Emblem_Jazz",
+"name": "Jazz Emblem",
+"comp": null,
+"kind": 2,
+"trait": 25
+},
+{
+"id": "Emblem_TrueDamage",
+"name": "True Damage Emblem",
+"comp": null,
+"kind": 2,
+"trait": 23
+},
+{
+"id": "Emblem_Swiftstriker",
+"name": "Swiftstriker Emblem",
+"comp": [
+9,
+2
+],
+"kind": 2,
+"trait": 21
+},
+{
+"id": "Emblem_Renegade",
+"name": "Renegade Emblem",
+"comp": [
+9,
+7
+],
+"kind": 2,
+"trait": 1
+},
+{
+"id": "Emblem_Virtuosos",
+"name": "Classical Emblem",
+"comp": [
+8,
+2
+],
+"kind": 2,
+"trait": 24
+},
+{
+"id": "Emblem_Choreographer",
+"name": "Choreographer Emblem",
+"comp": null,
+"kind": 2,
+"trait": 5
+},
+{
+"id": "Emblem_Juggernaut",
+"name": "Juggernaut Emblem",
+"comp": null,
+"kind": 2,
+"trait": 9
+},
+{
+"id": "Emblem_Manager",
+"name": "Manager Emblem",
+"comp": null,
+"kind": 2,
+"trait": 16
+},
+{
+"id": "Emblem_Mosher",
+"name": "Slayer Emblem",
+"comp": [
+9,
+5
+],
+"kind": 2,
+"trait": 17
+},
+{
+"id": "Emblem_Hitmaker",
+"name": "Hitmaker Emblem",
+"comp": [
+9,
+0
+],
+"kind": 2,
+"trait": 2
+},
+{
+"id": "Emblem_Frontman",
+"name": "Frontman Emblem",
+"comp": [
+9,
+6
+],
+"kind": 2,
+"trait": 4
+},
+{
+"id": "Emblem_GlitterBomb",
+"name": "Hyperpop Emblem",
+"comp": null,
+"kind": 2,
+"trait": 10
+},
+{
+"id": "Emblem_Prodigy",
+"name": "Prodigy Emblem",
+"comp": [
+9,
+3
+],
+"kind": 2,
+"trait": 20
+},
+{
+"id": "Radiant_RabadonsDeathcap",
+"name": "Radiant Rabadon's Deathcap",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_ArchangelsStaff",
+"name": "Radiant Archangel's Staff",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_WarmogsArmor",
+"name": "Radiant Warmog's Armor",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_TitansResolve",
+"name": "Radiant Titan's Resolve",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_Bloodthirster",
+"name": "Radiant Bloodthirster",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_SpearOfShojin",
+"name": "Radiant Spear of Shojin",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_SteraksGage",
+"name": "Radiant Sterak's Gage",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_Morellonomicon",
+"name": "Radiant Morellonomicon",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_SteadfastHeart",
+"name": "Radiant Steadfast Heart",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_SpiritVisage",
+"name": "Radiant Spirit Visage",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_LastWhisper",
+"name": "Radiant Last Whisper",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_GuinsoosRageblade",
+"name": "Radiant Guinsoo's Rageblade",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_Crownguard",
+"name": "Radiant Crownguard",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_HandOfJustice",
+"name": "Radiant Hand of Justice",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_HextechGunblade",
+"name": "Radiant Hextech Gunblade",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_InfinityEdge",
+"name": "Radiant Infinity Edge",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_JeweledGauntlet",
+"name": "Radiant Jeweled Gauntlet",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_Deathblade",
+"name": "Radiant Deathblade",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_DragonsClaw",
+"name": "Radiant Dragon's Claw",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_VoidStaff",
+"name": "Radiant Void Staff",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_BlueBuff",
+"name": "Radiant Blue Buff",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_ProtectorsVow",
+"name": "Radiant Protector's Vow",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_BrambleVest",
+"name": "Radiant Bramble Vest",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_KrakensFury",
+"name": "Radiant Kraken's Fury",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_SunfireCape",
+"name": "Radiant Sunfire Cape",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_Quicksilver",
+"name": "Radiant Quicksilver",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_IonicSpark",
+"name": "Radiant Ionic Spark",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_Evenshroud",
+"name": "Radiant Evenshroud",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_GargoyleStoneplate",
+"name": "Radiant Gargoyle Stoneplate",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_ThiefsGloves",
+"name": "Radiant Thief's Gloves",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_AdaptiveHelm",
+"name": "Radiant Adaptive Helm",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_EdgeOfNight",
+"name": "Radiant Edge of Night",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_GiantSlayer",
+"name": "Radiant Giant Slayer",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_StrikersFlail",
+"name": "Radiant Striker's Flail",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_NashorsTooth",
+"name": "Radiant Nashor's Tooth",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Radiant_RedBuff",
+"name": "Radiant Red Buff",
+"comp": null,
+"kind": 3,
+"trait": -1
+},
+{
+"id": "Artifact_DeathsDefiance",
+"name": "Death's Defiance",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_Mittens",
+"name": "Mittens",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_RapidFireCannon",
+"name": "Rapid Firecannon",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_InfinityForce",
+"name": "Infinity Force",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_MogulsMail",
+"name": "Mogul's Mail",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_GoldCollector",
+"name": "Gold Collector",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_GamblersBlade",
+"name": "Gambler's Blade",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_HorizonFocus",
+"name": "Horizon Focus",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_LichBane",
+"name": "Lich Bane",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_TheIndomitable",
+"name": "The Indomitable",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_Dawncore",
+"name": "Dawncore",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_NavoriFlickerblade",
+"name": "Flickerblades",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_LightshieldCrest",
+"name": "Lightshield Crest",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_LudensTempest",
+"name": "Luden's Tempest",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_Fishbones",
+"name": "Fishbones",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_SeekersArmguard",
+"name": "Seeker's Armguard",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_StatikkShiv",
+"name": "Statikk Shiv",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_WitsEnd",
+"name": "Wit's End",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_ZhonyasParadox",
+"name": "Zhonya's Paradox",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_SilvermereDawn",
+"name": "Silvermere Dawn",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_TitanicHydra",
+"name": "Titanic Hydra",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Item_Artifact_TalismanOfAscension",
+"name": "Talisman of Ascension",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_Hullcrusher",
+"name": "Hullcrusher",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_BlightingJewel",
+"name": "Blighting Jewel",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_CappaJuice",
+"name": "Cappa Juice",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_VoidGauntlet",
+"name": "Void Gauntlet",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_AegisOfDawn",
+"name": "Aegis of Dawn",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_AegisOfDusk",
+"name": "Aegis of Dusk",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_EternalPact",
+"name": "Eternal Pact",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_HellfireHatchet",
+"name": "Hellfire Hatchet",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_ForbiddenIdol",
+"name": "Forbidden Idol",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "Artifact_Manazane",
+"name": "Manazane",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "ZekesHerald",
+"name": "Zeke's Herald",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "RanduinsOmen",
+"name": "Randuin's Omen",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "ChaliceOfPower",
+"name": "Chalice of Power",
+"comp": null,
+"kind": 4,
+"trait": -1
+},
+{
+"id": "ZZRotPortal",
+"name": "Zz'Rot Portal",
+"comp": null,
+"kind": 4,
+"trait": -1
+}
+],
+"augments": [
+{
+"id": "DA_LevelUp",
+"name": "Level Up!",
+"tier": 2,
+"text": "When you buy XP, gain an additional 2. Gain 8 immediately."
+},
+{
+"id": "DA_HedgeFund",
+"name": "Hedge Fund",
+"tier": 2,
+"text": "Gain 22 gold. Your max interest is increased to 10."
+},
+{
+"id": "DA_WorththeWait",
+"name": "Worth the Wait",
+"tier": 1,
+"text": "Gain a random 1-cost champion. Gain another copy of them at the start of each round for the rest of the game."
+},
+{
+"id": "DA_WorththeWaitII",
+"name": "Worth the Wait II",
+"tier": 2,
+"text": "Gain 2 copies of a random 2-cost champion. Gain another copy of them at the start of each round for the rest of the game."
+},
+{
+"id": "DA_PatientStudy",
+"name": "Patient Study",
+"tier": 1,
+"text": "After player combat, gain 2 XP if you won or 3 XP if you lost."
+},
+{
+"id": "DA_BuriedTreasuresIII",
+"name": "Buried Treasures III",
+"tier": 2,
+"text": "Gain a random item component now and at the start of the next 6 rounds."
+},
+{
+"id": "DA_GlassCannon_Gold",
+"name": "Glass Cannon II",
+"tier": 1,
+"text": "Allies that start combat in the back row begin combat at 80% Health but gain 25% Damage Amp."
+},
+{
+"id": "DA_ItemGrabBag",
+"name": "Item Grab Bag",
+"tier": 0,
+"text": "Gain 1 random completed item."
+},
+{
+"id": "DA_CalledShot",
+"name": "Called Shot",
+"tier": 0,
+"text": "Set your win streak to +4. Gain 4 gold."
+},
+{
+"id": "DA_GlassCannon_Silver",
+"name": "Glass Cannon",
+"tier": 0,
+"text": "Allies that start combat in the back row begin combat at 80% Health but gain 16% Damage Amp."
+},
+{
+"id": "DA_HeroicGrabBag",
+"name": "Heroic Grab Bag",
+"tier": 1,
+"text": "Gain 2 Lesser Champion Duplicators. Gain 6 gold."
+},
+{
+"id": "DA_HeroicGrabBagPlus",
+"name": "Heroic Grab Bag+",
+"tier": 1,
+"text": "Gain 2 Lesser Champion Duplicators. Gain 8 gold."
+},
+{
+"id": "DA_HeroicGrabBagPlusPlus",
+"name": "Heroic Grab Bag++",
+"tier": 1,
+"text": "Gain 2 Lesser Champion Duplicators. Gain 14 gold."
+},
+{
+"id": "DA_InvestmentStrategy",
+"name": "Investment Strategy II",
+"tier": 2,
+"text": "Your champions gain 10 permanent max health per interest you earn. Your max interest is increased by 2. Gain 6 gold now."
+},
+{
+"id": "DA_OneBuffTwoBuff",
+"name": "One Buff Two Buff",
+"tier": 2,
+"text": "Gain a Red Buff, a Blue Buff, and a Champion Duplicator."
+},
+{
+"id": "DA_PortableForge",
+"name": "Portable Forge",
+"tier": 1,
+"text": "Choose 1 of 4 Artifacts. Artifacts are more powerful items with a unique effect."
+},
+{
+"id": "DA_SilverSpoon",
+"name": "Silver Spoon",
+"tier": 0,
+"text": "Gain 10 XP."
+},
+{
+"id": "DA_CalculatedLoss",
+"name": "Calculated Loss",
+"tier": 1,
+"text": "After losing your combat, gain 2 gold and a free Shop reroll."
+},
+{
+"id": "DA_RollingForDays",
+"name": "Rolling For Days",
+"tier": 0,
+"text": "Gain 10 free Shop rerolls."
+},
+{
+"id": "DA_LatentForge",
+"name": "Latent Forge",
+"tier": 0,
+"text": "After 8 player combats, gain an Artifact Anvil."
+},
+{
+"id": "DA_IronAssets",
+"name": "Iron Assets",
+"tier": 0,
+"text": "Gain a component anvil and 3 gold."
+},
+{
+"id": "DA_InvestedPlus",
+"name": "Invested+",
+"tier": 2,
+"text": "Gain 26 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold)."
+},
+{
+"id": "DA_InvestedPlusPlus",
+"name": "Invested++",
+"tier": 2,
+"text": "Gain 45 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold)."
+},
+{
+"id": "DA_HealingOrbsI",
+"name": "Healing Orbs",
+"tier": 0,
+"text": "When an enemy dies, a nearby ally is healed for 250 Health."
+},
+{
+"id": "DA_HealingOrbsII",
+"name": "Healing Orbs II",
+"tier": 1,
+"text": "When an enemy dies, a nearby ally is healed for 575 Health."
+},
+{
+"id": "DA_ShoppingSpree",
+"name": "Shopping Spree",
+"tier": 2,
+"text": "When you level up, gain a number of Shop refreshes equal to your level +1. Gain 7 gold."
+},
+{
+"id": "DA_SwordOverflow",
+"name": "Sword Overflow",
+"tier": 2,
+"text": "Gain 4 BF Swords. Your BF Swords grant +4% Attack Speed."
+},
+{
+"id": "DA_TradeSector",
+"name": "Trade Sector",
+"tier": 1,
+"text": "Gain a Shop reroll every round. Gain 2 gold."
+},
+{
+"id": "DA_UpwardMobility",
+"name": "Upward Mobility",
+"tier": 2,
+"text": "Buying XP costs 1 less. Gain 2 Health and 2 Shop rerolls whenever you level up."
+},
+{
+"id": "DA_InvestmentStrategyI",
+"name": "Investment Strategy",
+"tier": 1,
+"text": "Your champions gain 8 permanent max health per interest you earn. Gain 3 gold now."
+},
+{
+"id": "DA_CaretakersFavor",
+"name": "Caretaker's Favor",
+"tier": 1,
+"text": "Gain a component anvil when you reach level 5, 6, 7, and 8. Component anvils offer 4 choices."
+},
+{
+"id": "DA_YoungAndWildAndFree",
+"name": "Young and Wild and Free",
+"tier": 0,
+"text": "You can always move freely on Carousel rounds. Gain 5 gold."
+},
+{
+"id": "DA_BeltOverflow",
+"name": "Belt Overflow",
+"tier": 2,
+"text": "Gain 4 Giant's Belts. Your Giant's Belts grant +85 bonus Health."
+},
+{
+"id": "DA_PrismaticTicket",
+"name": "Prismatic Ticket",
+"tier": 2,
+"text": "Each time your shop is rerolled you have a 45% chance to gain a free reroll."
+},
+{
+"id": "DA_PatienceIsAVirtue",
+"name": "Patience Is A Virtue",
+"tier": 0,
+"text": "Gain 5 rerolls now. Each round, gain 1 free reroll if you did not buy a champion last round."
+},
+{
+"id": "DA_LivingForge",
+"name": "Living Forge",
+"tier": 2,
+"text": "Gain an Artifact Anvil now and after every 10 player combats."
+},
+{
+"id": "DA_Epoch",
+"name": "Epoch",
+"tier": 1,
+"text": "Now, and at the start of every stage, gain 4 XP and 3 free rerolls."
+},
+{
+"id": "DA_EpochPlus",
+"name": "Epoch+",
+"tier": 1,
+"text": "Now, and at the start of every stage, gain 8 XP and 3 free rerolls."
+},
+{
+"id": "DA_WandOverflow",
+"name": "Wand Overflow",
+"tier": 2,
+"text": "Gain 4 Needlessly Large Rods. Your Needlessly Large Rods grant +5% Attack Speed."
+},
+{
+"id": "DA_Kingslayer",
+"name": "Kingslayer",
+"tier": 0,
+"text": "After winning player combat, gain 1 gold. If they had more health than you, gain 6 Gold instead. Gain 1 gold."
+},
+{
+"id": "DA_CookingPot",
+"name": "Cooking Pot",
+"tier": 1,
+"text": "At the start of each round, all allies holding a Frying Pan or Spatula item grant the nearest champion 70 permanent Health. Gain a Frying Pan."
+},
+{
+"id": "DA_RadiantRelic",
+"name": "Radiant Relics",
+"tier": 2,
+"text": "Choose 1 of 5 Radiant Items. Gain a Magnetic Remover."
+},
+{
+"id": "DA_HardBargain",
+"name": "Hard Bargain",
+"tier": 1,
+"text": "You cannot choose your Carousel rewards. Gain an additional 6 player health and 8 gold each carousel round. When you do not pick a Carousel Reward, you are given an unpicked champion and the item it carries."
+},
+{
+"id": "DA_Min_Max",
+"name": "Min-Max",
+"tier": 2,
+"text": "Gain a Golden Item Remover, 4 random components, and 4 gold."
+},
+{
+"id": "DA_FocusedFire",
+"name": "Focused Fire",
+"tier": 0,
+"text": "Your team gains 10% Attack Damage. Every 5 seconds, they gain 4% more."
+},
+{
+"id": "DA_ExtraBuckles",
+"name": "Extra Buckles",
+"tier": 0,
+"text": "Gain a Giant's Belt. After your champions take 75000 damage, get 2 more."
+},
+{
+"id": "DA_MakeshiftArmorI",
+"name": "Makeshift Armor",
+"tier": 0,
+"text": "Champions without items equipped gain 30 Armor and Magic Resist."
+},
+{
+"id": "DA_MakeshiftArmorII",
+"name": "Makeshift Armor II",
+"tier": 1,
+"text": "Champions without items equipped gain 55 Armor and Magic Resist."
+},
+{
+"id": "DA_CryMeARiver",
+"name": "Cry Me A River",
+"tier": 1,
+"text": "Gain a Tear Of The Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3."
+},
+{
+"id": "DA_BandOfThieves",
+"name": "Band of Thieves",
+"tier": 0,
+"text": "Gain 1 Thief's Gloves."
+},
+{
+"id": "DA_BandOfThievesII",
+"name": "Band of Thieves II",
+"tier": 2,
+"text": "Gain 2 Thief's Gloves. After 5 player combats, gain another."
+},
+{
+"id": "DA_BandOfThievesIIPlus",
+"name": "Band of Thieves II+",
+"tier": 2,
+"text": "Gain 2 Thief's Gloves. After 5 player combats, gain another."
+},
+{
+"id": "DA_BandOfThievesIIPlusPlus",
+"name": "Band of Thieves II++",
+"tier": 2,
+"text": "Gain 2 Thief's Gloves. After 3 player combats, gain another."
+},
+{
+"id": "DA_GroupHugI",
+"name": "Group Hug",
+"tier": 0,
+"text": "Combat start: Allies grant other adjacent allies 7 Armor and Magic Resist. This effect stacks."
+},
+{
+"id": "DA_GroupHugII",
+"name": "Group Hug II",
+"tier": 1,
+"text": "Combat start: Allies grant other adjacent allies 10 Armor and Magic Resist. This effect stacks."
+},
+{
+"id": "DA_BacklineBlueprint",
+"name": "Backline Blueprint",
+"tier": 1,
+"text": "Gain a 3-cost non-Tank champion and an Emblem that matches their class."
+},
+{
+"id": "DA_GoldenEgg",
+"name": "The Golden Egg",
+"tier": 2,
+"text": "Gain a golden egg that hatches in 11 rounds for a huge amount of loot. Winning player combat speeds up the hatch timer by an extra round."
+},
+{
+"id": "DA_TradeSectorPlus",
+"name": "Trade Sector+",
+"tier": 1,
+"text": "Gain a Shop reroll every round. Gain 8 gold."
+},
+{
+"id": "DA_BackupBows",
+"name": "Backup Bows",
+"tier": 0,
+"text": "Gain a Recurve Bow. After your champions attack 1000 times, get 2 more."
+},
+{
+"id": "DA_CarveAPath",
+"name": "Carve a Path",
+"tier": 0,
+"text": "Gain a B.F. Sword. After your champions deal 65000 physical damage, gain 2 more."
+},
+{
+"id": "DA_LuckyGloves",
+"name": "Lucky Gloves",
+"tier": 2,
+"text": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves and 4 gold."
+},
+{
+"id": "DA_LuckyGlovesPlus",
+"name": "Lucky Gloves+",
+"tier": 2,
+"text": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves now, then another after 4 player combats."
+},
+{
+"id": "DA_MoneyHungry_NotBroken",
+"name": "Money Hungry",
+"tier": 1,
+"text": "Gain 7 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger."
+},
+{
+"id": "DA_MoneyHungryPlus",
+"name": "Money Hungry+",
+"tier": 1,
+"text": "Gain 13 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger."
+},
+{
+"id": "DA_MoneyMonsoon",
+"name": "Money Monsoon",
+"tier": 2,
+"text": "Gain 7 gold now and every round for the rest of the game."
+},
+{
+"id": "DA_Slammin",
+"name": "Slammin'",
+"tier": 1,
+"text": "Gain 3 gold. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP."
+},
+{
+"id": "DA_SlamminPlus",
+"name": "Slammin'+",
+"tier": 1,
+"text": "Gain 4 gold and 10 XP now. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP."
+},
+{
+"id": "DA_CraftedCrafting",
+"name": "Crafted Crafting",
+"tier": 0,
+"text": "Whenever you craft a completed item, gain 2 rerolls."
+},
+{
+"id": "DA_PandorasItemsI",
+"name": "Pandora's Items",
+"tier": 0,
+"text": "Round start: items on your bench are randomized. Gain 1 random component."
+},
+{
+"id": "DA_PandorasItemsIIPlus",
+"name": "Pandora's Items II+",
+"tier": 1,
+"text": "Round start: items on your bench are randomized. Gain 2 random components and 4 gold."
+},
+{
+"id": "DA_PandorasItemsIII",
+"name": "Pandora's Items III",
+"tier": 2,
+"text": "Round start: items on your bench are randomized. Gain 1 Radiant item."
+},
+{
+"id": "DA_SalvageBin",
+"name": "Salvage Bin",
+"tier": 1,
+"text": "Gain 1 random completed item now, and 1 component after 8 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems)."
+},
+{
+"id": "DA_SalvageBinPlus",
+"name": "Salvage Bin+",
+"tier": 1,
+"text": "Gain 1 random completed item now, and 1 component after 4 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems)."
+},
+{
+"id": "DA_ClearMind",
+"name": "Clear Mind",
+"tier": 1,
+"text": "If there are no champions on your bench at the end of player combat, gain 3 XP."
+},
+{
+"id": "DA_CelestialBlessingI",
+"name": "Celestial Blessing",
+"tier": 0,
+"text": "Your team gains 12% Omnivamp. Excess healing is converted to a shield up to 200 Health."
+},
+{
+"id": "DA_CelestialBlessingII",
+"name": "Celestial Blessing II",
+"tier": 1,
+"text": "Your team gains 18% Omnivamp. Excess healing is converted to a shield up to 400 Health."
+},
+{
+"id": "DA_CelestialBlessingIII",
+"name": "Celestial Blessing III",
+"tier": 2,
+"text": "Your team gains 25% Omnivamp. Excess healing is converted to a shield up to 1000 Health."
+},
+{
+"id": "DA_AdvancedLoan",
+"name": "Advanced Loan",
+"tier": 1,
+"text": "Gain 24 Gold. Your next augment is one tier lower."
+},
+{
+"id": "DA_AdvancedLoanPlus",
+"name": "Advanced Loan+",
+"tier": 1,
+"text": "Gain 33 Gold. Your next augment is one tier lower."
+},
+{
+"id": "DA_Pilfer",
+"name": "Pilfer",
+"tier": 1,
+"text": "Each round, gain a 1-star copy of the first champion you killed last combat. The first time you gain 21 gold worth of champions in this way, gain a Thief's Gloves."
+},
+{
+"id": "DA_TeamBuilding",
+"name": "Team Building",
+"tier": 0,
+"text": "Gain a Lesser Champion Duplicator. Gain another after 5 player combats. This item allows you to copy a 3-cost or less champion."
+},
+{
+"id": "DA_RadiantRascal",
+"name": "Radiant Rascal",
+"tier": 2,
+"text": "Gain a Radiant Thief's Gloves item. This equips 2 random Radiant items every round."
+},
+{
+"id": "DA_GainGold",
+"name": "Gain 21 Gold",
+"tier": 1,
+"text": "Gain 21 gold."
+},
+{
+"id": "DA_LateGameSpecialist",
+"name": "Late Game Specialist",
+"tier": 0,
+"text": "When you reach Level 9, gain 27 gold."
+},
+{
+"id": "DA_SmallGrabBag",
+"name": "Small Grab Bag",
+"tier": 0,
+"text": "Gain 2 random item components."
+},
+{
+"id": "DA_ForgeAFriend",
+"name": "Forge A Friend",
+"tier": 0,
+"text": "The next 1-cost champion you buy is 3-star. Gain 5 gold."
+},
+{
+"id": "DA_HoldTheLine",
+"name": "Hold the Line",
+"tier": 2,
+"text": "Allies in your back 2 rows gain 11% Ability Power and 11% Attack Damage for each ally that starts combat in your front row."
+},
+{
+"id": "DA_FindYourCenter",
+"name": "Find Your Center",
+"tier": 0,
+"text": "Your champion that starts combat in the center of the front row gains 15% Damage Amp and 25% max Health."
+},
+{
+"id": "DA_LegionOfThrees",
+"name": "Legion Of Threes",
+"tier": 1,
+"text": "Gain a random Emblem. Your 3-cost champions and all allies equipped with an Emblem gain 150 Health and 12% Attack Speed. Reckoning Championship, 2021"
+},
+{
+"id": "DA_BirthdayReunion",
+"name": "Birthday Reunion",
+"tier": 1,
+"text": "Gain a random 2-star 2-cost champion. At Level 6, gain a random item component. At Level 9, gain a random 2-star 5-cost champion. Inkborn Fables Tactician's Crown, 2024"
+},
+{
+"id": "DA_TacticiansKitchen",
+"name": "Tactician's Kitchen",
+"tier": 2,
+"text": "Gain a random Emblem. After 3 rounds, gain a Tactician's Cape."
+},
+{
+"id": "DA_Flexible",
+"name": "Flexible",
+"tier": 2,
+"text": "Gain 1 random Emblem. At the start of every Stage, gain a random Emblem. Your team gains 18 Health for each Emblem they are holding."
+},
+{
+"id": "DA_EpicRolldown",
+"name": "Epic Rolldown",
+"tier": 1,
+"text": "When you reach Level 8, gain 20 Shop rerolls. Runeterra Reforged Championship, 2023"
+},
+{
+"id": "DA_LateGameScaling",
+"name": "Late Game Scaling",
+"tier": 1,
+"text": "Gain 2 XP at the start of player combat rounds. Your 5-cost champions gain 12% Health and 12% Attack Speed. Cyber City Tactician's Crown, 2025"
+},
+{
+"id": "DA_SoloPlate",
+"name": "Solo Plate",
+"tier": 1,
+"text": "Gain a Gargoyle Stoneplate. Allies holding Gargoyle Stoneplate gain 17% max Health if they start combat alone in their row."
+},
+{
+"id": "DA_TwinGuardians",
+"name": "Twin Guardians",
+"tier": 0,
+"text": "If you have exactly 2 allies in your first row, grant them 100 Health, 35 Armor, and 35 Magic Resist."
+},
+{
+"id": "DA_PromisedProtection",
+"name": "Promised Protection",
+"tier": 1,
+"text": "Gain a Protector's Vow. Protector's Vow grants its holder 15% additional Mana from all sources and 175 max Health."
+},
+{
+"id": "DA_CommerceCore",
+"name": "Commerce Core",
+"tier": 2,
+"text": "Gain 16 free Shop rerolls now and 3 every round for the rest of the game."
+},
+{
+"id": "DA_BodyguardTraining",
+"name": "Bodyguard Training",
+"tier": 1,
+"text": "Allies gain 15 Armor and Magic Resist, increased by 2 per player level. Gizmos & Gadgets Championship, 2022"
+},
+{
+"id": "DA_SpeedyDoubleKill",
+"name": "Speedy Double Kill",
+"tier": 1,
+"text": "Gain a Guinsoo's Rageblade. When 2 players are eliminated, gain 40 gold. Fates Championship, 2021"
+},
+{
+"id": "DA_ForgedInStrength",
+"name": "Forged In Strength",
+"tier": 2,
+"text": "Gain 1 random Artifact. When you drop below 35 Health, gain 1 more random Artifact, 1 random completed item, and 3 random components. Remix Rumble Championship, 2023"
+},
+{
+"id": "DA_SoulAwakening",
+"name": "Soul Awakening",
+"tier": 2,
+"text": "Combat start: Your team gains 1.5% Attack Damage and Ability Power per second for 10 seconds. At max stacks, deal 10% bonus true damage."
+},
+{
+"id": "DA_FlowingTears",
+"name": "Flowing Tears",
+"tier": 0,
+"text": "Gain a Tear Of The Goddess. After your champions spend 7000 Mana, gain 2 more."
+},
+{
+"id": "DA_TheGoldenDragon",
+"name": "The Golden Dragon",
+"tier": 1,
+"text": "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +1 team slot but gain 600 Health and 15% Durability. Mogul's Mail gives gold as well as combat power. Dragonlands Championship, 2022"
+},
+{
+"id": "DA_ShimmerscaleEssence",
+"name": "Shimmerscale Essence",
+"tier": 2,
+"text": "Gain a Gambler's Blade. After 6 player combats, gain a Mogul's Mail."
+},
+{
+"id": "DA_SeraphimsStaff",
+"name": "Seraphim's Staff",
+"tier": 1,
+"text": "Gain an Archangel's Staff. Archangel's Staff grants 2 additional Mana Regen if its holder has 110% or more Ability Power."
+},
+{
+"id": "DA_ArcaneViktory",
+"name": "Arcane Viktor-y",
+"tier": 1,
+"text": "After 8 seconds of combat, stun the enemy team for 1.5 seconds. Repeat this after 18 seconds of combat. TFT Macao Open, 2024"
+},
+{
+"id": "DA_GiantAndMighty",
+"name": "Giant and Mighty",
+"tier": 2,
+"text": "Your team becomes large, gaining 225 Health and 10% max Health."
+},
+{
+"id": "DA_WovenMagic",
+"name": "Woven Magic",
+"tier": 1,
+"text": "Gain a random item component. Every 2200 Mana spent by your champions, grants an additional component (max: ?/3)."
+},
+{
+"id": "DA_MaxBuild",
+"name": "Max Build",
+"tier": 1,
+"text": "Gain 10 free Shop rerolls. When you reach level 9, gain 3 free Shop rerolls and a Champion Duplicator. Galaxies Championship, 2020"
+},
+{
+"id": "DA_Hustler",
+"name": "Hustler",
+"tier": 1,
+"text": "You no longer gain interest but gain 3 gold at the start of every player combat round. Gain 3 gold now. Interest is extra gold you gain per 10g saved."
+},
+{
+"id": "DA_SliceOfLife",
+"name": "Slice of Life",
+"tier": 0,
+"text": "Twice per stage, gain a random champion. Its cost increases by Stage. This effect ends after receiving 1 5-cost champion."
+},
+{
+"id": "DA_SoloLeveling",
+"name": "Solo Leveling",
+"tier": 1,
+"text": "For the next 5 combats, your team size is 1, but the champion you field has massively increased stats. Gain 1 XP for every kill they get. Afterwards, gain 2 item components."
+},
+{
+"id": "DA_AugmentedPower",
+"name": "Augmented Power",
+"tier": 0,
+"text": "Your next augment is one tier higher."
+},
+{
+"id": "DA_Staffsmith",
+"name": "Staffsmith II",
+"tier": 1,
+"text": "Gain 1 random completed item that builds from Needlessly Large Rod now and another in 1 round."
+},
+{
+"id": "DA_Swordsmith",
+"name": "Swordsmith II",
+"tier": 1,
+"text": "Gain 1 random completed item that builds from B.F. Sword now and another in 1 round."
+},
+{
+"id": "DA_InfinityProtection",
+"name": "Infinity Protection",
+"tier": 1,
+"text": "Gain 5 gold now. On Stage 3-7, gain an Infinity Force. Infinity Force gives allies in the same row a 15% Health shield. Monsters Attack Championship, 2023"
+},
+{
+"id": "DA_WeStickTogether",
+"name": "We Stick Together",
+"tier": 2,
+"text": "Gain an Emblem of a random trait and a completed item anvil. Allies with that trait gain 25% Attack Speed. Into The Arcane Tactician's Crown, 2025"
+},
+{
+"id": "DA_ElectrochargeI",
+"name": "Electrocharge",
+"tier": 0,
+"text": "Every 4 attacks an ally takes, they deal 25-80 (based on current Stage) magic damage to nearby enemies (1 second cooldown)."
+},
+{
+"id": "DA_ElectrochargeII",
+"name": "Electrocharge II",
+"tier": 1,
+"text": "Every 4 attacks an ally takes, they deal 55-110 (based on current Stage) magic damage to nearby enemies (1 second cooldown)."
+},
+{
+"id": "DA_DoubleTrouble",
+"name": "Double Trouble",
+"tier": 1,
+"text": "When you field exactly 2 copies of a champion, they both gain 30% Attack Damage and Ability Power and 30 Armor, and Magic Resist. When you 3-star, gain a 2-star copy."
+},
+{
+"id": "DA_CognitiveOverload",
+"name": "Cognitive Overload",
+"tier": 1,
+"text": "Gain 11 gold, 1 2-star 1-cost champion, 1 2-cost champion, 2 3-cost champions, 1 XP, and 1 Shop reroll."
+},
+{
+"id": "DA_Dummify",
+"name": "Dummify",
+"tier": 0,
+"text": "Lose all champions on your board and bench. Gain a Training Dummy with 75% of their combined health. The dummy gains 1150 Health per stage. Gain a random non-tank 2-star 2 cost champion."
+},
+{
+"id": "DA_EarlyLearnings",
+"name": "Early Learnings",
+"tier": 1,
+"text": "Your team gains 3% Attack Damage & Ability Power. This increases by 1% after each player combat. 1-cost champions gain double."
+},
+{
+"id": "DA_KickStart",
+"name": "Kick Start",
+"tier": 0,
+"text": "Gain a random 2-star 2-cost champion and 1 gold."
+},
+{
+"id": "DA_BaronsLair",
+"name": "Baron's Lair",
+"tier": 2,
+"text": "Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat. TFT Paris Open, 2025"
+},
+{
+"id": "DA_HeartOfSteel",
+"name": "Heart of Steel",
+"tier": 1,
+"text": "Gain a Steadfast Heart. Every 10 seconds of combat its holder survives, Steadfast Heart gains additional 18 permanent max Health."
+},
+{
+"id": "DA_CursedCrown",
+"name": "Cursed Crown",
+"tier": 2,
+"text": "Gain +2 max team size, but you take double player damage when you lose a player combat."
+},
+{
+"id": "DA_Corrosion",
+"name": "Corrosion",
+"tier": 0,
+"text": "Enemies in the first two rows lose 3 Armor and Magic Resist every 2 seconds."
+},
+{
+"id": "DA_BoxingLessons",
+"name": "Boxing Lessons",
+"tier": 0,
+"text": "Your team gains 30 Health for each ally that starts combat in the front row."
+},
+{
+"id": "DA_Ascension",
+"name": "Ascension",
+"tier": 1,
+"text": "After 12 seconds of combat, your team gains 35% Damage Amp."
+},
+{
+"id": "DA_NoScoutNoPivot",
+"name": "NO SCOUT NO PIVOT",
+"tier": 1,
+"text": "Champions that fight in player combat cannot be benched or sold. Your champions gain 1% Health, and 1% Attack Damage and Ability Power after player combat."
+},
+{
+"id": "DA_GildedSteel",
+"name": "Gilded Steel",
+"tier": 1,
+"text": "Gain two 5-cost champions. If you field at least one 5-cost champion, your 1 to 4-cost champions gain 8% Durability. K.O. Coliseum Tactician's Crown, 2025"
+},
+{
+"id": "DA_Replication",
+"name": "Replication",
+"tier": 1,
+"text": "Choose 1 of 3 components. For the next 2 rounds, gain a copy of that component."
+},
+{
+"id": "DA_SweetTreats",
+"name": "Sweet Treats",
+"tier": 2,
+"text": "Gain an Artifact anvil. Your team gains 16 Health for each item equipped on champions."
+},
+{
+"id": "DA_MagicRoll",
+"name": "Magic Roll",
+"tier": 1,
+"text": "Roll 3 dice. Gain rewards based on their total."
+},
+{
+"id": "DA_SlightlyMagicRoll",
+"name": "Slightly Magic Roll",
+"tier": 0,
+"text": "Roll a die. Gain rewards based on the number rolled."
+},
+{
+"id": "DA_ExpectedUnexpectedness",
+"name": "Expected Unexpectedness",
+"tier": 2,
+"text": "Now and at the start of the next 2 stages, roll 3 dice. Gain various rewards based on their total."
+},
+{
+"id": "DA_FrontlineFoundation",
+"name": "Frontline Foundation",
+"tier": 1,
+"text": "Gain a 2-star 1-cost Tank champion and an Emblem that matches their class."
+},
+{
+"id": "DA_SpiritOfRedemption",
+"name": "Spirit Of Redemption",
+"tier": 1,
+"text": "Gain a Spirit Visage. Every 5 seconds, Spirit Visage heals allies within 1 hex for 8% of their missing Health."
+},
+{
+"id": "DA_TheTower",
+"name": "The Tower",
+"tier": 0,
+"text": "Gain a giant Training Dummy. Every 4 seconds, it zaps the 3 nearest enemies dealing 5% max Health true damage."
+},
+{
+"id": "DA_ExclusiveCustomization",
+"name": "Exclusive Customization",
+"tier": 1,
+"text": "Gain a Lucky Item Chest, a Magnetic Remover and 7 gold."
+},
+{
+"id": "DA_Warpath",
+"name": "Warpath",
+"tier": 1,
+"text": "Gain a 2-star 2-cost champion. After dealing 80 player damage, gain a chest of high cost champions and items."
+},
+{
+"id": "DA_DeadlierBlades",
+"name": "Deadlier Blades",
+"tier": 2,
+"text": "Gain a Deathblade. Deathblades permanently gain 1% Attack Damage whenever their holders score a takedown."
+},
+{
+"id": "DA_FeelingLucky",
+"name": "Feeling Lucky",
+"tier": 0,
+"text": "Gain 12 gold, then flip a coin. If heads, gain 4 more gold."
+},
+{
+"id": "DA_ComebackStory",
+"name": "Comeback Story",
+"tier": 2,
+"text": "Your team gains 4 Health and 0.4% Attack Speed per missing player Health."
+},
+{
+"id": "DA_CallToChaos",
+"name": "Call To Chaos",
+"tier": 2,
+"text": "Gain a powerful and random reward."
+},
+{
+"id": "DA_LuxurySubscription",
+"name": "Luxury Subscription",
+"tier": 2,
+"text": "Gain a package containing a 5-cost champion, a 2-star 1-cost champion, and 5 gold. At the start of the next 2 stages, gain the package again."
+},
+{
+"id": "DA_ComponentQuest",
+"name": "Component Quest",
+"tier": 2,
+"text": "Gain a random component and 1 gold. The next 7 times you win a player combat, gain a different random component. Afterwards, gain 1 gold."
+},
+{
+"id": "DA_NestingAnvils",
+"name": "Nesting Anvils",
+"tier": 2,
+"text": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 6 gold."
+},
+{
+"id": "DA_NestingAnvilsPlus",
+"name": "Nesting Anvils+",
+"tier": 2,
+"text": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 8 gold."
+},
+{
+"id": "DA_ChampDelivery",
+"name": "Champ Delivery",
+"tier": 0,
+"text": "Gain 3 2-cost champions. After 6 rounds, gain 3 more."
+},
+{
+"id": "DA_ChampDeliveryPlus",
+"name": "Champ Delivery+",
+"tier": 0,
+"text": "Gain 3 3-cost champions. After 6 rounds, gain 3 more."
+},
+{
+"id": "DA_ChampDeliveryPlusPlus",
+"name": "Champ Delivery++",
+"tier": 0,
+"text": "Gain 3 4-cost champions. After 6 rounds, gain 3 more."
+},
+{
+"id": "DA_VerticalityI",
+"name": "Verticality",
+"tier": 0,
+"text": "Champions gain 1% Attack Damage, 1% Ability Power, 1.5 Armor, and 1.5 Magic Resist for each ally that shares a trait with them."
+},
+{
+"id": "DA_VerticalityII",
+"name": "Verticality II",
+"tier": 1,
+"text": "Champions gain 2% Attack Damage, 2% Ability Power, 2 Armor, and 2 Magic Resist for each ally that shares a trait with them."
+},
+{
+"id": "DA_VerticalityIII",
+"name": "Verticality III",
+"tier": 2,
+"text": "Champions gain 3.5% Attack Damage, 3.5% Ability Power, 3 Armor, and 3 Magic Resist for each ally that shares a trait with them."
+},
+{
+"id": "DA_CapitalGainsI",
+"name": "Capital Gains",
+"tier": 0,
+"text": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 100% of the stored gold. Gain 1 gold now."
+},
+{
+"id": "DA_CapitalGainsII",
+"name": "Capital Gains II",
+"tier": 1,
+"text": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now."
+},
+{
+"id": "DA_FutureFocused",
+"name": "Future Focused",
+"tier": 0,
+"text": "Your Tactician loses 20 Health, but after 5 player combats, gain 3 4-cost champions and 5 gold."
+},
+{
+"id": "DA_QuickStreaks",
+"name": "Quick Streaks",
+"tier": 0,
+"text": "You gain twice as much progress towards win and loss streaks. Gain 2 gold."
+},
+{
+"id": "DA_ClutteredMind",
+"name": "Cluttered Mind",
+"tier": 1,
+"text": "Gain 4 1-cost champions now. If your bench is full at the end of player combat, gain 3 XP."
+},
+{
+"id": "DA_BirthdayPresent",
+"name": "Birthday Present",
+"tier": 2,
+"text": "Gain a 2-star champion and 1 gold each time you level up. The champion's cost tier is your level minus 4 (max: 5-cost)."
+},
+{
+"id": "DA_GoldenGamble",
+"name": "Golden Gamble",
+"tier": 2,
+"text": "Gain 2 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils."
+},
+{
+"id": "DA_GoldenGamblePlus",
+"name": "Golden Gamble+",
+"tier": 2,
+"text": "Gain 3 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils."
+},
+{
+"id": "DA_GoldenGamblePlusPlus",
+"name": "Golden Gamble++",
+"tier": 2,
+"text": "Gain 6 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils."
+},
+{
+"id": "DA_UrfsGrabBag",
+"name": "Urf's Grab Bag",
+"tier": 2,
+"text": "Gain 1 Spatula, 3 random components, and 5 gold."
+},
+{
+"id": "DA_URF",
+"name": "U.R.F",
+"tier": 1,
+"text": "Gain a Spatula. Spatula and Frying Pan items gain 20% Attack Speed and 3 Mana Regen."
+},
+{
+"id": "DA_PartialAscension",
+"name": "Partial Ascension",
+"tier": 0,
+"text": "After 12 seconds of combat, your team gains 20% Damage Amp."
+},
+{
+"id": "DA_Expedition",
+"name": "Expedition",
+"tier": 0,
+"text": "At the start of every round, lose the champion in the rightmost bench slot. After losing 33 gold of champions in this way, gain a powerful reward. Gain a 3-cost champion now."
+},
+{
+"id": "DA_TonsOfStatsI",
+"name": "Tons of Stats!",
+"tier": 1,
+"text": "Your team gains 44 Health, 4% Attack Damage, 4% Ability Power, 4 Armor, 4 Magic Resist, 4% Attack Speed, and 4 Mana."
+},
+{
+"id": "DA_TonsOfStatsII",
+"name": "TONS of Stats!",
+"tier": 2,
+"text": "Your team gains 88 Health, 8% Attack Damage, 8% Ability Power, 8 Armor, 8 Magic Resist, 8% Attack Speed, and 8 Mana."
+},
+{
+"id": "DA_BoosterPack",
+"name": "Booster Pack",
+"tier": 1,
+"text": "Gain 12 gold of random champions. (At least one 3-cost guaranteed!)"
+},
+{
+"id": "DA_BoosterPackPlus",
+"name": "Booster Pack+",
+"tier": 1,
+"text": "Gain 18 gold of random champions. (At least one 4-cost guaranteed!)"
+},
+{
+"id": "DA_BoosterPackPlusPlus",
+"name": "Booster Pack++",
+"tier": 1,
+"text": "Gain 26 gold of random champions. (At least one 5-cost guaranteed!)"
+},
+{
+"id": "DA_CyberneticUplink_Gold",
+"name": "Cybernetic Uplink",
+"tier": 1,
+"text": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear Of The Goddess."
+},
+{
+"id": "DA_CyberneticImplants_Gold",
+"name": "Cybernetic Implants",
+"tier": 1,
+"text": "Your champions holding an item gain 100 Health and 15% Attack Damage. Gain a B.F. Sword."
+},
+{
+"id": "DA_PlotArmor",
+"name": "Plot Armor",
+"tier": 1,
+"text": "Your team gains 10 Armor and Magic Resist. After falling below 50% Health, increase this to 40 for the rest of combat."
+},
+{
+"id": "DA_ItsMeBaby",
+"name": "It's Me, Baby",
+"tier": 1,
+"text": "Gain a championship hex in the bottom right corner. The champion in it gains 15% Damage Amp and 15% Attack Speed, and drops 1 gold every 5 takedowns. Lore & Legends Tactician's Crown, 2026"
+},
+{
+"id": "DA_DeadlierCaps",
+"name": "Deadlier Caps",
+"tier": 2,
+"text": "Gain a Rabadon's Deathcap. Rabadon's Deathcaps grant 1 Mana Regen and permanently gain 1% Ability Power whenever their holders score a takedown."
+},
+{
+"id": "DA_GoldDestiny",
+"name": "Gold Destiny",
+"tier": 1,
+"text": "Gain a random Gold Augment and 3 gold."
+},
+{
+"id": "DA_GoldDestinyPlus",
+"name": "Gold Destiny+",
+"tier": 1,
+"text": "Gain a random Gold Augment and 5 gold."
+},
+{
+"id": "DA_SilverDestiny",
+"name": "Silver Destiny",
+"tier": 0,
+"text": "Gain a random Silver Augment and 2 gold."
+},
+{
+"id": "DA_SilverDestinyPlus",
+"name": "Silver Destiny+",
+"tier": 0,
+"text": "Gain a random Silver Augment and 4 gold."
+},
+{
+"id": "DA_SilverDestinyPlusPlus",
+"name": "Silver Destiny++",
+"tier": 0,
+"text": "Gain a random Silver Augment and 7 gold."
+},
+{
+"id": "DA_PrismaticDestiny",
+"name": "Prismatic Destiny",
+"tier": 2,
+"text": "Gain a random Prismatic Augment and 2 gold."
+},
+{
+"id": "DA_PrismaticDestinyPlus",
+"name": "Prismatic Destiny+",
+"tier": 2,
+"text": "Gain a random Prismatic Augment and 7 gold."
+},
+{
+"id": "DA_MissedConnections",
+"name": "Missed Connections",
+"tier": 0,
+"text": "Gain a copy of each 1-cost champion."
+},
+{
+"id": "DA_Swiftstriker19_DeathByAThousandCuts",
+"name": "Death by a Thousand Cuts",
+"tier": 1,
+"text": "After 250 and 1000 Swiftstriker attacks, gain a Completed Item Anvil and 7 Gold. Gain a Ziggs and a Yunara."
+},
+{
+"id": "DA_Choreographer19_DanceParty",
+"name": "Dance Party",
+"tier": 1,
+"text": "When you win combat, each surviving champion has a 5% chance to drop 1 gold. The chance increases by 15% for each Choreographer you're fielding. Gain 2 Choreographers."
+},
+{
+"id": "DA_DemonVision19_Deathbringer",
+"name": "Deathbringer",
+"tier": 1,
+"text": "Every 2 takedowns by Rock champions or the Infernal Idol permanently grants him 15 Health and 2% Attack Damage and Ability Power. Gain a Varus, an Olaf, and a Camille."
+},
+{
+"id": "DA_DemonVision19_RockAllNite",
+"name": "Rock All Nite",
+"tier": 1,
+"text": "Rock champions gain 10% Attack Damage and Ability Power. Every 2 seconds the Infernal Idol lives, they gain 1% more. Gain a Varus, an Olaf, and a Camille."
+},
+{
+"id": "DA_Heavenscale19_TheImmortalJourney",
+"name": "The Immortal Journey",
+"tier": 2,
+"text": "Gain a Xayah, a Spear of Shojin and 10 gold."
+},
+{
+"id": "DA_ConstructACompanion",
+"name": "Construct a Companion",
+"tier": 1,
+"text": "The next 1-cost champion you buy is 3-star. Gain 2 gold."
+},
+{
+"id": "DA_SpreadingRoots",
+"name": "Spreading Roots",
+"tier": 1,
+"text": "Gain a random Emblem. After 3 combats, gain another."
+},
+{
+"id": "DA_SpreadingRootsPlus",
+"name": "Spreading Roots+",
+"tier": 1,
+"text": "Gain 2 random Emblems and 2 gold."
+},
+{
+"id": "DA_TheTraitTree",
+"name": "The Trait Tree",
+"tier": 2,
+"text": "Gain 3 random Emblems and 2 gold."
+},
+{
+"id": "DA_TheTraitTreePlus",
+"name": "The Trait Tree+",
+"tier": 2,
+"text": "Gain 3 random Emblems, a Reforger, and 4 gold."
+},
+{
+"id": "DA_TimeSkip",
+"name": "Time Skip",
+"tier": 1,
+"text": "Disable your Shop for the next 3 rounds. Then gain 32 XP."
+},
+{
+"id": "DA_TraitLadder",
+"name": "Trait Ladder",
+"tier": 2,
+"text": "Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward."
+},
+{
+"id": "DA_PandorasBench",
+"name": "Pandora's Bench",
+"tier": 0,
+"text": "At the start of every round, champions on the 3 rightmost bench slots transform into random champions of the same cost. Gain 1 gold."
+},
+{
+"id": "DA_Recombobulator",
+"name": "Recombobulator",
+"tier": 0,
+"text": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Gain 2 Magnetic Removers and 3 free rerolls."
+},
+{
+"id": "DA_19_ArcanistCrown",
+"name": "Arcanist Crown",
+"tier": 2,
+"text": "Gain an Arcanist Emblem, a Jeweled Gauntlet, a Swain, and a Ziggs."
+},
+{
+"id": "DA_19_ChoreographerCrown",
+"name": "Choreographer Crown",
+"tier": 2,
+"text": "Gain a Choreographer Emblem, an Adaptive Helm, and a Syndra."
+},
+{
+"id": "DA_19_DemonVisionCrown",
+"name": "Rock Crown",
+"tier": 2,
+"text": "Gain a Rock Emblem, a Hand Of Justice, and a Camille."
+},
+{
+"id": "DA_19_HeartsteelCrown",
+"name": "Heartsteel Crown",
+"tier": 2,
+"text": "Gain a Heartsteel Emblem, a Steadfast Heart, a K'Sante, and a Kayn."
+},
+{
+"id": "DA_19_HitmakerCrown",
+"name": "Hitmaker Crown",
+"tier": 2,
+"text": "Gain a Hitmaker Emblem, an Infinity Edge, a Senna, and a Lucian."
+},
+{
+"id": "DA_19_IllBeatsCrown",
+"name": "Illbeats Crown",
+"tier": 2,
+"text": "Gain an Illbeats Emblem, a B.F. Sword, and a Draven."
+},
+{
+"id": "DA_19_IonicSparkCrown",
+"name": "Ionic Spark Crown",
+"tier": 2,
+"text": "Gain an Ionic Spark Emblem, a Negatron Cloak, an Elise, and an Annie."
+},
+{
+"id": "DA_19_JazzCrown",
+"name": "Jazz Crown",
+"tier": 2,
+"text": "Gain a Jazz Emblem, a Spirit Visage, a Galio, and a Lucian."
+},
+{
+"id": "DA_19_KDACrown",
+"name": "K/DA Crown",
+"tier": 2,
+"text": "Gain a K/DA Emblem, a Needlessly Large Rod, a Neeko, and a Gragas."
+},
+{
+"id": "DA_19_MosherCrown",
+"name": "Slayer Crown",
+"tier": 2,
+"text": "Gain a Slayer Emblem, a Titan's Resolve, and a Camille."
+},
+{
+"id": "DA_19_OceanSongCrown",
+"name": "Beach Pop Crown",
+"tier": 2,
+"text": "Gain a Beach Pop Emblem, a Tear Of The Goddess, and a Syndra."
+},
+{
+"id": "DA_19_PentakillCrown",
+"name": "Pentakill Crown",
+"tier": 2,
+"text": "Gain a Pentakill Emblem, a Recurve Bow, and a Gnar."
+},
+{
+"id": "DA_19_RenegadeCrown",
+"name": "Renegade Crown",
+"tier": 2,
+"text": "Gain a Renegade Emblem, a Hand of Justice, and 2 Qiyanas."
+},
+{
+"id": "DA_19_SwiftstrikerCrown",
+"name": "Swiftstriker Crown",
+"tier": 2,
+"text": "Gain a Swiftstriker Emblem, a Rabadon's Deathcap, a Bard, and a Jax."
+},
+{
+"id": "DA_19_TrueDamageCrown",
+"name": "True Damage Crown",
+"tier": 2,
+"text": "Gain a True Damage Emblem, an Infinity Edge, and a Senna."
+},
+{
+"id": "DA_19_VirtuososCrown",
+"name": "Classical Crown",
+"tier": 2,
+"text": "Gain a Classical Emblem, a Gargoyle Stoneplate, and a Nasus."
+},
+{
+"id": "DA_TrueDamage19_PainIntoPassion",
+"name": "Pain into Passion",
+"tier": 2,
+"text": "On the A-Side, True Damage champions gain 1% Attack Speed and 10 Health for every 30 Bling collected. On the B-Side, gain 3 Gold after losing combat. Gain a Kennen, a Qiyana, and a Senna."
+},
+{
+"id": "DA_19_ArcanistCirclet",
+"name": "Arcanist Circlet",
+"tier": 2,
+"text": "Gain an Arcanist Emblem, a Tear Of The Goddess, a Swain, and a Karthus."
+},
+{
+"id": "DA_19_ChoreographerCirclet",
+"name": "Choreographer Circlet",
+"tier": 2,
+"text": "Gain a Choreographer Emblem, a Giant's Belt, and a Garen."
+},
+{
+"id": "DA_19_DemonVisionCirclet",
+"name": "Rock Circlet",
+"tier": 2,
+"text": "Gain a Rock Emblem, a Needlessly Large Rod, and a Swain."
+},
+{
+"id": "DA_19_HeartsteelCirclet",
+"name": "Heartsteel Circlet",
+"tier": 2,
+"text": "Gain a Heartsteel Emblem, a Sparring Gloves, a K'Sante, and an Ezreal."
+},
+{
+"id": "DA_19_HitmakerCirclet",
+"name": "Hitmaker Circlet",
+"tier": 2,
+"text": "Gain a Hitmaker Emblem, a B.F. Sword, a Senna, and a Lucian."
+},
+{
+"id": "DA_19_IllBeatsCirclet",
+"name": "Illbeats Circlet",
+"tier": 2,
+"text": "Gain an Illbeats Emblem, a Tear Of The Goddess, and a Draven."
+},
+{
+"id": "DA_19_IonicSparkCirclet",
+"name": "Ionic Spark Circlet",
+"tier": 2,
+"text": "Gain an Ionic Spark Emblem, a Needlessly Large Rod, and a Briar."
+},
+{
+"id": "DA_19_JazzCirclet",
+"name": "Jazz Circlet",
+"tier": 2,
+"text": "Gain a Jazz Emblem, a Recurve Bow, a Bard, and a 2-star Lucian."
+},
+{
+"id": "DA_19_KDACirclet",
+"name": "K/DA Circlet",
+"tier": 2,
+"text": "Gain a K/DA Emblem, a Needlessly Large Rod, and a Kai'Sa."
+},
+{
+"id": "DA_19_MosherCirclet",
+"name": "Slayer Circlet",
+"tier": 2,
+"text": "Gain a Slayer Emblem, a Chain Vest, and a Briar."
+},
+{
+"id": "DA_19_OceanSongCirclet",
+"name": "Beach Pop Circlet",
+"tier": 2,
+"text": "Gain a Beach Pop Emblem, a Sparring Gloves, and a Renekton."
+},
+{
+"id": "DA_19_PentakillCirclet",
+"name": "Pentakill Circlet",
+"tier": 2,
+"text": "Gain a Pentakill Emblem, a Negatron Cloak, and a Karthus."
+},
+{
+"id": "DA_19_RenegadeCirclet",
+"name": "Renegade Circlet",
+"tier": 2,
+"text": "Gain a Renegade Emblem, a Sparring Gloves, and a 2-star Qiyana."
+},
+{
+"id": "DA_19_SwiftstrikerCirclet",
+"name": "Swiftstriker Circlet",
+"tier": 2,
+"text": "Gain a Swiftstriker Emblem, a Recurve Bow, a Bard, and a 2-star Yunara."
+},
+{
+"id": "DA_19_TrueDamageCirclet",
+"name": "True Damage Circlet",
+"tier": 2,
+"text": "Gain a True Damage Emblem, a Giant's Belt, an Ekko, and a Qiyana."
+},
+{
+"id": "DA_19_VirtuososCirclet",
+"name": "Classical Circlet",
+"tier": 2,
+"text": "Gain a Classical Emblem, a Tear Of The Goddess, and a 2-star Renata."
+},
+{
+"id": "DA_IonicSpark19_LightUpTheSky",
+"name": "Light up the Sky",
+"tier": 1,
+"text": "Every 3 seconds, the 3 highest Health enemies take 5% max Health magic damage + 1% for every Ionic Spark champion you have fielded. Gain an Elise, a Yunara, and an Annie."
+},
+{
+"id": "DA_IonicSpark19_ForeverBurningBrighter",
+"name": "Forever Burning Brighter",
+"tier": 1,
+"text": "Your Ionic Spark champions gain 5% Attack Damage and Ability Power, increased permanently by 1% for every 50 gifts given by fans. Gain an Elise, a Yunara, and an Annie."
+},
+{
+"id": "DA_IonicSpark19_OurHeartsAligned",
+"name": "Our Hearts Aligned",
+"tier": 1,
+"text": "Every time Ionic Spark champions collectively spend 650 Mana, they all gain a 10% max Health Shield for 6 seconds. Gain an Elise, a Yunara, and an Annie."
+},
+{
+"id": "DA_Glitterbomb19_RerollExe",
+"name": "reroll.exe",
+"tier": 1,
+"text": "At the start of every stage, including this one, gain 2 free rerolls, plus 1 for every 250 Hyperpop Hype you have. Gain a 2-star Ziggs."
+},
+{
+"id": "DA_MadScience",
+"name": "Mad Science",
+"tier": 2,
+"text": "Each ally randomly becomes huge or tiny. Huge allies gain 12% max Health and 16% Attack Damage and Ability Power. Tiny allies gain 11% Durability and 16% Attack Speed"
+},
+{
+"id": "DA_19_AimHigh",
+"name": "Aim High",
+"tier": 1,
+"text": "The first 2 times you purchase a unique unlockable 5-cost champion, gain a recommended item for them and 7 gold."
+},
+{
+"id": "DA_CritQuintessence",
+"name": "Crit Rune",
+"tier": 0,
+"text": "Gain 8 gold. Your team gains 1% Critical Strike Chance."
+},
+{
+"id": "DA_19_PyramidScheme",
+"name": "Pyramid Scheme",
+"tier": 2,
+"text": "After fighting a player who isn't in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment. Round Start: Gain 1 gold per player in the Scheme, or 10 gold if all players are in the Scheme"
+},
+{
+"id": "DA_DuplicatorDeal",
+"name": "Duplicator Deal",
+"tier": 2,
+"text": "Gain 3 Champion Duplicators. You can no longer 3-star champions."
+},
+{
+"id": "DA_BeltSmith1",
+"name": "Beltsmith",
+"tier": 0,
+"text": "Gain 1 random completed item that builds from Giant's Belt."
+},
+{
+"id": "DA_BeltSmith2",
+"name": "Beltsmith II",
+"tier": 1,
+"text": "Gain 1 random completed item that builds from Giant's Belt now and another in 1 round."
+},
+{
+"id": "DA_SwordSmith1",
+"name": "Swordsmith",
+"tier": 0,
+"text": "Gain 1 random completed item that builds from B.F. Sword."
+},
+{
+"id": "DA_StaffSmith1",
+"name": "Staffsmith",
+"tier": 0,
+"text": "Gain 1 random completed item that builds from Needlessly Large Rod."
+},
+{
+"id": "DA_19_HeartsteelPrismaticTour",
+"name": "Heartsteel Prismatic Tour",
+"tier": 2,
+"text": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!"
+},
+{
+"id": "DA_19_HeartsteelPrismaticTourPlus",
+"name": "Heartsteel Prismatic Tour+",
+"tier": 2,
+"text": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!"
+},
+{
+"id": "DA_19_IonicSparkPrismaticTour",
+"name": "Ionic Spark Prismatic Tour",
+"tier": 2,
+"text": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!"
+},
+{
+"id": "DA_19_IonicSparkPrismaticTourPlus",
+"name": "Ionic Spark Prismatic Tour+",
+"tier": 2,
+"text": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!"
+},
+{
+"id": "DA_19_KDAPrismaticTour",
+"name": "K/DA Prismatic Tour",
+"tier": 2,
+"text": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold. Reach 21 star levels of K/DA champions!"
+},
+{
+"id": "DA_19_KDAPrismaticTourPlus",
+"name": "K/DA Prismatic Tour+",
+"tier": 2,
+"text": "Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls. Reach 21 star levels of K/DA champions!"
+},
+{
+"id": "DA_19_PentakillPrismaticTour",
+"name": "Pentakill Prismatic Tour",
+"tier": 2,
+"text": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10!"
+},
+{
+"id": "DA_19_PentakillPrismaticTourPlus",
+"name": "Pentakill Prismatic Tour+",
+"tier": 2,
+"text": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10!"
+},
+{
+"id": "DA_19_TrueDamagePrismaticTour",
+"name": "True Damage Prismatic Tour",
+"tier": 2,
+"text": "Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold. Hit the right sequence of wins and losses with 5 True Damage active!"
+},
+{
+"id": "DA_Cloning",
+"name": "Cloning",
+"tier": 2,
+"text": "After each player combat, gain a copy of a random champion on your board. If you have fewer than 3 unique champions, you may instead gain gold."
+},
+{
+"id": "DA_VIPAccess",
+"name": "Blind Box",
+"tier": 0,
+"text": "Gain a random Gold Augment, but lose 5 gold."
+},
+{
+"id": "DA_VIPAccessPlus",
+"name": "Blind Box",
+"tier": 0,
+"text": "Gain a random Gold Augment, but lose 8 gold."
+},
+{
+"id": "DA_VIPAccessPlusPlus",
+"name": "Blind Box",
+"tier": 0,
+"text": "Gain a random Gold Augment, but lose 14 gold."
+},
+{
+"id": "DA_PandorasBox",
+"name": "Supercombobulator",
+"tier": 2,
+"text": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Then reforge all of your items, gain a random gold augment, and gain a random completed item."
+},
+{
+"id": "DA_VIPAccessII",
+"name": "Blind Box II",
+"tier": 1,
+"text": "Gain a random Prismatic Augment, but lose 8 gold."
+},
+{
+"id": "DA_VIPAccessIIPlus",
+"name": "Blind Box II",
+"tier": 1,
+"text": "Gain a random Prismatic Augment, but lose 12 gold."
+},
+{
+"id": "DA_StatsOnStats",
+"name": "Stats On Stats",
+"tier": 0,
+"text": "Now and after every 5 rounds, gain 2 stat boosting consumables."
+},
+{
+"id": "DA_StatsOnStatsII",
+"name": "Stats On Stats II",
+"tier": 1,
+"text": "Now and after every 5 rounds, gain 3 stat boosting consumables."
+},
+{
+"id": "DA_ArmorStand",
+"name": "Armor Stand",
+"tier": 1,
+"text": "Gain a Training Dummy with a Thief's Gloves. It always rolls Tank items."
+},
+{
+"id": "DA_Steamroll",
+"name": "Keeping Tempo",
+"tier": 0,
+"text": "After winning player combat, gain a free Shop reroll."
+},
+{
+"id": "DA_BoosterBox",
+"name": "Booster Box",
+"tier": 2,
+"text": "Now and at the start of the next 2 stages, gain a pack of champions. (At least one holographic guaranteed!)"
+},
+{
+"id": "DA_Augment19_Heartsteel_SmallSquad",
+"name": "Small Squad",
+"tier": 1,
+"text": "When you field 3 or fewer Heartsteel champions, increase their bonuses by 140%. Gain a Sett and an Ezreal."
+},
+{
+"id": "DA_Olaf19_HeroAugment",
+"name": "Axe Crescendo",
+"tier": 0,
+"text": "Gain an Olaf. Your strongest Olaf becomes a ranged Attack Marksman with a single target Ability that gets stronger with each cast."
+},
+{
+"id": "DA_Sett19_HeroAugment",
+"name": "Punch Line",
+"tier": 0,
+"text": "Gain a Sett. Your strongest Sett becomes an Attack Fighter with a punch that can execute enemies, making them fly away."
+},
+{
+"id": "DA_ChampionAirdrop",
+"name": "Champion Airdrop",
+"tier": 1,
+"text": "Gain 3 2-cost champions now and 3 more after 5 rounds. After each airdrop, increase the round delay and the number of champions by 1."
+},
+{
+"id": "DA_Pinata",
+"name": "Piñata",
+"tier": 1,
+"text": "Gain a Training Dummy with 3 Giant's Belts. Your training dummies drop 1 gold for every 700 damage they take."
+},
+{
+"id": "DA_Augment19_Manager_StakeholderMeeting",
+"name": "Stakeholder Management",
+"tier": 1,
+"text": "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. In 4 rounds gain a Leona and 2 Prodigy champions."
+},
+{
+"id": "DA_Augment19_Manager_StakeholderMeetingLate",
+"name": "Stakeholder Management+",
+"tier": 1,
+"text": "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. Gain a Leona and 2 Prodigy champions."
+},
+{
+"id": "DA_Augment19_Manager_ManagementTrack",
+"name": "Management Track",
+"tier": 2,
+"text": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold. After collecting 35 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor."
+},
+{
+"id": "DA_Augment19_Manager_ManagementTrackPlus",
+"name": "Management Track+",
+"tier": 2,
+"text": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold. After collecting 20 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor."
+},
+{
+"id": "DA_Lillia19_HeroAugment",
+"name": "Dancin' n' Prancin'",
+"tier": 0,
+"text": "Gain a Lillia. Your strongest Lillia becomes a Magic Fighter that prances around the board and deals stacking magic damage over time."
+},
+{
+"id": "DA_Oceansong19_EconAugment",
+"name": "Unearthed Treasure",
+"tier": 2,
+"text": "After player combat, each unique Beach Pop champion empowered by a Beach Pop instrument has a chance to uncover some loot! Gain a Taric, a Zoe, and a Renekton."
+},
+{
+"id": "DA_Classical19_CombatAugment",
+"name": "Immortalized in Theater",
+"tier": 1,
+"text": "The first 3 allies to die each combat become statues. When the statues die, they Captivate adjacent enemies for 4 seconds. Gain a Katarina and a Renata Glasc."
+},
+{
+"id": "DA_SubmitToThePit",
+"name": "Submit to the Pit",
+"tier": 1,
+"text": "Your and your opponent’s front 2 rows are The Pit. Allies gain 2.5% Attack Damage and Ability Power for every second they are in The Pit."
+},
+{
+"id": "DA_ThreeFourTime",
+"name": "3/4 Time",
+"tier": 0,
+"text": "Gain 3 gold, 3 player Health, and 3 rerolls now, and a random 3-cost champion in 4 rounds."
+},
+{
+"id": "DA_FourFourTime",
+"name": "4/4 Time",
+"tier": 0,
+"text": "Gain 4 gold, 4 player Health, and 4 rerolls now, and a random 4-cost champion in 4 rounds."
+},
+{
+"id": "DA_ArmedAndGenerous",
+"name": "Armed and Generous",
+"tier": 1,
+"text": "Gain a Hextech Gunblade. Your Gunblades' ally heal is now granted to a second target at 75% effectiveness."
+},
+{
+"id": "DA_BattleOfTheBands",
+"name": "Battle of the Bands",
+"tier": 1,
+"text": "If you have 2 or more active Bands, your team gains 18% Attack Damage and Ability Power."
+},
+{
+"id": "DA_WorldTour",
+"name": "World Tour",
+"tier": 0,
+"text": "After every 7 player combats, gain a completed item anvil."
+},
+{
+"id": "DA_Royalties",
+"name": "Royalties",
+"tier": 2,
+"text": "Gain a Tactician’s Crown and 2 gold. Every round for the rest of the game, gain 2 gold."
+},
+{
+"id": "DA_ThatsThatEspresso",
+"name": "Espresso",
+"tier": 1,
+"text": "Gain a Recurve Bow. Your team gains 10% Attack Speed. After 12 seconds of combat, increase this to 30%."
+},
+{
+"id": "DA_StarOfTheShow",
+"name": "Star of the Show",
+"tier": 2,
+"text": "Gain a 2-star 1-cost non-Tank champion and an Emblem for one of their traits. On Stage 3-1, gain 6 more copies of that champion."
+},
+{
+"id": "DA_DangerousDuet",
+"name": "Strange Duet",
+"tier": 0,
+"text": "Allies that start combat isolated in pairs gain 3% Durability and 5% Damage Amp."
+},
+{
+"id": "DA_DangerousDuetII",
+"name": "Strange Duet II",
+"tier": 1,
+"text": "Allies that start combat isolated in pairs gain 5% Durability and 8% Damage Amp."
+},
+{
+"id": "DA_DangerousDuetIII",
+"name": "Strange Duet III",
+"tier": 2,
+"text": "Allies that start combat isolated in pairs gain 8% Durability and 14% Damage Amp."
+},
+{
+"id": "DA_Renekton19_HeroAugment",
+"name": "Lifeguard on Duty",
+"tier": 1,
+"text": "Gain a Renekton. Your strongest Renekton becomes an Attack Fighter who starts combat sunbathing, diving into action when an ally is in danger."
+},
+{
+"id": "DA_Jazz19_DigOnThis",
+"name": "Dig on This",
+"tier": 1,
+"text": "Your Jazz champions gain 220% increased Health and Damage Amp from the Jazz trait. Gain a Lucian and a Galio."
+},
+{
+"id": "DA_KDA19_StarPower",
+"name": "Star Power",
+"tier": 1,
+"text": "When you 2-star a K/DA champion, gain a free K/DA champion. Gain a Lillia and a Neeko."
+},
+{
+"id": "DA_KDA19_RunningWild",
+"name": "Running Wild",
+"tier": 1,
+"text": "At Combat Start, your 2 strongest K/DA champions without 3 items get a temporary recommended item and 30 Health. Gain a Neeko and a Lillia."
+},
+{
+"id": "DA_18_WeightTheWorth",
+"name": "Weight The Worth",
+"tier": 1,
+"text": "The first time you 3-star a champion, gain a copy of them each round for the rest of the game. 3-starring the same champion again grants additional copies. Gain a Lesser Champion Duplicator."
+},
+{
+"id": "DA_BuildABud",
+"name": "Build A Bud",
+"tier": 2,
+"text": "Gain a random 3-star 1-cost champion. Gain 9 gold."
+},
+{
+"id": "DA_18_FOURcing",
+"name": "FOURcing",
+"tier": 1,
+"text": "Gain a random 4-cost champion. For each item equipped to that champion, your team gains 120 health."
+},
+{
+"id": "DA_BonusGiftPlus",
+"name": "Bonus Gifts+",
+"tier": 1,
+"text": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 2 gray loot orbs. Loot orbs not dropped by monsters have reduced odds."
+},
+{
+"id": "DA_BonusGift",
+"name": "Bonus Gifts",
+"tier": 1,
+"text": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs. Loot orbs not dropped by monsters have reduced odds."
+},
+{
+"id": "DA_OneTwosThree",
+"name": "One Twos Three",
+"tier": 0,
+"text": "Gain 2 1-cost champions, 2 2-cost champions, and 1 3-cost champion."
+},
+{
+"id": "DA_OneTwoFive",
+"name": "One, Two, Five!",
+"tier": 0,
+"text": "Gain 1 random component, 2 gold, and 1 random 5-cost champion."
+},
+{
+"id": "DA_GoodForSomethingI",
+"name": "Good For Something",
+"tier": 0,
+"text": "Champions that aren't holding items have a 45% chance to drop 1 gold on death."
+},
+{
+"id": "DA_DuoQueue",
+"name": "Duo Queue",
+"tier": 1,
+"text": "Gain 2 random 5-cost champions and 2 copies of a random component."
+},
+{
+"id": "DA_CaretakersAlly",
+"name": "Caretaker's Ally",
+"tier": 0,
+"text": "Gain a random 2-cost champion now. Gain the same one again every time you level up."
+},
+{
+"id": "DA_BranchingOutPlus",
+"name": "Branching Out+",
+"tier": 0,
+"text": "Gain a random Emblem and a Reforger."
+},
+{
+"id": "DA_BranchingOut",
+"name": "Branching Out",
+"tier": 0,
+"text": "Gain a random Emblem."
+},
+{
+"id": "DA_AllThatShimmers+",
+"name": "All That Shimmers+",
+"tier": 1,
+"text": "Choose a gold-generating Artifact. Gain a Magnetic Remover and 4 gold."
+},
+{
+"id": "DA_AllThatShimmers",
+"name": "All That Shimmers",
+"tier": 1,
+"text": "Choose a gold-generating Artifact. Gain a Magnetic Remover."
+},
+{
+"id": "DA_Annie19_HeroAugment",
+"name": "Tibbers! I Can't See the Stage",
+"tier": 1,
+"text": "Gain an Annie and unlock Tibbers. Your strongest Annie becomes a Magic Caster that leaps onto your strongest Tibbers at the start of combat."
+},
+{
+"id": "DA_FighterFlight",
+"name": "Fighter Flight",
+"tier": 0,
+"text": "Your Fighters and Assassins move faster and gain 10% Attack Speed. These bonuses are doubled while below 50% Health."
+},
+{
+"id": "DA_FighterFlightII",
+"name": "Fighter Flight II",
+"tier": 1,
+"text": "Your Fighters and Assassins move faster and gain 18% Attack Speed. These bonuses are doubled while below 50% Health."
+},
+{
+"id": "DA_Elise19_HeroAugment",
+"name": "Bite Marks",
+"tier": 0,
+"text": "Gain an Elise. Your strongest Elise becomes a Magic Assassin with a bite that she recasts on low Health enemies on kill."
+},
+{
+"id": "DA_Renegade19_HighRolling",
+"name": "High Rolling",
+"tier": 1,
+"text": "Renegade kills have a chance to drop loot, scaling with Critical Strike Chance. The value of the loot given can also critically strike, granting even more loot. Gain a Qiyana."
+},
+{
+"id": "DA_ReunionShowI",
+"name": "Reunion Show",
+"tier": 0,
+"text": "Gain 10 gold of champions that all share a trait."
+},
+{
+"id": "DA_ReunionShowII",
+"name": "Reunion Show II",
+"tier": 1,
+"text": "Gain 16 gold of champions that all share a trait."
+},
+{
+"id": "DA_TankApprentice",
+"name": "Tank Apprentice",
+"tier": 0,
+"text": "Gain a Giant's Belt. After 3 player combats, gain a Negatron Cloak."
+},
+{
+"id": "DA_FighterApprentice",
+"name": "Fighter Apprentice",
+"tier": 0,
+"text": "Gain Sparring Gloves. After 3 player combats, gain a Chain Vest."
+},
+{
+"id": "DA_MarksmanApprentice",
+"name": "Marksman Apprentice",
+"tier": 0,
+"text": "Gain a Recurve Bow. After 3 player combats, gain a B.F. Sword."
+},
+{
+"id": "DA_CasterApprentice",
+"name": "Caster Apprentice",
+"tier": 0,
+"text": "Gain a Tear Of The Goddess. After 3 player combats, gain a Needlessly Large Rod."
+},
+{
+"id": "DA_CheatCode",
+"name": "Cheat Code",
+"tier": 0,
+"text": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward."
+},
+{
+"id": "DA_Kennen19_HeroAugment",
+"name": "He's Electric",
+"tier": 0,
+"text": "Gain a Kennen. Your strongest Kennen becomes a Magic Assassin who permanently adds True Damage to his Ability on kills."
+},
+{
+"id": "DA_CheatCodeGold",
+"name": "Cheat Code II",
+"tier": 1,
+"text": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward."
+},
+{
+"id": "DA_CheatCodePrismatic",
+"name": "Cheat Code III",
+"tier": 2,
+"text": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward."
+},
+{
+"id": "DA_GoodFOURtune",
+"name": "Good FOURtune",
+"tier": 1,
+"text": "Open a shop of 2-star 4-cost champions. You can only buy 1. Gain 16 gold."
+},
+{
+"id": "DA_Omelas",
+"name": "Sacrificial Dummy",
+"tier": 1,
+"text": "Gain a Training Dummy with 60% Durability. While it lives, all damage your champions would take is redirected to the dummy."
+},
+{
+"id": "DA_KnowledgeDownload",
+"name": "Knowledge Download",
+"tier": 0,
+"text": "Gain 20 XP."
+},
+{
+"id": "DA_BundleOShrooms",
+"name": "Bundle o' Shrooms",
+"tier": 0,
+"text": "Gain 6 mushrooms, which each grant either 1 reroll, 2 XP, or 3 Tactician Health. Mushrooms have a small chance to be HUGE and grant double loot."
+},
+{
+"id": "DA_Pentakill19_GatheringStorm",
+"name": "Gathering Storm",
+"tier": 1,
+"text": "Your Pentakill champions gain 6 Health permanently every time the Pentakill trait executes an enemy. Gain an Olaf, a Gnar, and a Karthus."
+},
+{
+"id": "DA_Augment19_Heartsteel_BigSolo",
+"name": "Big Solo",
+"tier": 1,
+"text": "Your Heartsteel Biases gain 150% more of all active Heartsteel bonuses. Gain a Sett, a Kayn, and an Ezreal."
+},
+{
+"id": "DA_TheDrop",
+"name": "The Drop",
+"tier": 0,
+"text": "After 12 seconds of combat, your team heals 12% max Health and enemies take 8% max Health true damage."
+},
+{
+"id": "DA_TheDropGold",
+"name": "The Drop II",
+"tier": 1,
+"text": "After 12 seconds of combat, your team heals 16% max Health and enemies take 12% max Health true damage."
+},
+{
+"id": "DA_ThreeStepsAhead",
+"name": "Three Steps Ahead",
+"tier": 2,
+"text": "The next 3 times you lose a player combat, gain a 5-cost champion and 2 components. Space Gods Tactician's Crown, 2026"
+},
+{
+"id": "DA_PandorasItemsIIMinus",
+"name": "Pandora's Items II",
+"tier": 1,
+"text": "Round start: items on your bench are randomized. Gain 2 random components and 1 gold."
+},
+{
+"id": "DA_PandorasItemsIIPlusPlus",
+"name": "Pandora's Items II++",
+"tier": 1,
+"text": "Round start: items on your bench are randomized. Gain 2 random components and 7 gold."
+},
+{
+"id": "DA_BigGrabBag",
+"name": "Big Grab Bag",
+"tier": 1,
+"text": "Gain 3 random components, 2 gold, and 1 Reforger."
+},
+{
+"id": "DA_JeweledLotus_I",
+"name": "Jeweled Lotus",
+"tier": 1,
+"text": "Your team gains 15% Critical Strike Chance and Precision. Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage."
+},
+{
+"id": "DA_JeweledLotus_II",
+"name": "Jeweled Lotus II",
+"tier": 2,
+"text": "Your team gains 25% Critical Strike Chance, 10% Critical Strike Damage, and Precision. Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage."
+},
+{
+"id": "DA_19_HundredPercentChanceOfSlay",
+"name": "100% Chance of Slay",
+"tier": 1,
+"text": "Gain a Kai'Sa and an Evelynn. When your strongest Kai'Sa attacks, she and your strongest Evelynn gain 3% Critical Strike Chance. At 100%, Evelynn executes enemies below 12% Health."
 }
 ],
 "locked": [
-47,
+5,
+16,
+24,
+30,
+31,
+32,
 39,
-46,
+47,
+50,
 51,
+56,
 57,
+62,
 63,
+64,
 66,
 70,
-56,
-62,
-73,
-79,
 71,
 72,
-82,
-64,
+73,
+75,
 76,
 77,
-88
+79,
+82,
+84,
+85,
+88,
+91,
+92,
+93,
+90
 ]
 }

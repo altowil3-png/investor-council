@@ -6,74 +6,66 @@ namespace tft {
 
 inline int nU(const FullSet &S) { return (int)S.units.size(); }
 inline int nT(const FullSet &S) { return (int)S.traits.size(); }
-constexpr int G_GLOBAL = 48, SLOT_F = 4;
-inline int obsDim(const FullSet &S) { return G_GLOBAL + 4 * nU(S) + 2 * nT(S); }
+constexpr int G_GLOBAL = 84 + N_EVENTS + 1, NTOK = SHOP + MAX_OWN + NCAND + NAUG + NCAR, TOK_F = 10, N_IDS = NTOK * 3 + MAX_AUG;
+inline int obsDim(const FullSet &S) { return G_GLOBAL + 4 * nU(S) + 3 * nT(S) + 2 + S.nComp + 2 * (int)S.locks.size(); }
 
-inline void observe(const Game &g, int s, float *o, int32_t *ids, float *sf) {
-  const FullSet &S = *g.S; const Player &p = g.P[s];
-  int U = nU(S), T = nT(S);
-  std::memset(o, 0, sizeof(float) * obsDim(S));
+// Tokens in order: shop slots, owned units, items that could be placed, offered augments, carousel picks.
+// Each has three ids (champion, item, augment; 0 = none) and a few facts. The last ids are the augments already taken.
+inline void observe(const Game &g, int s, float *o, int32_t *ids, float *tf) {
+  const FullSet &S = *g.S; const Player &p = g.P[s]; int U = nU(S), T = nT(S), L = (int)S.locks.size();
+  std::memset(o, 0, sizeof(float) * obsDim(S)); std::memset(ids, 0, sizeof(int32_t) * N_IDS); std::memset(tf, 0, sizeof(float) * NTOK * TOK_F);
   int k = 0; auto put = [&](float v) { o[k++] = v; };
   for (int i = 1; i <= 7; i++) put(std::min(g.stage, 7) == i);
-  put(g.round / 7.f); put(g.pvp()); put(p.level / 10.f);
-  int need = p.level < S.R.maxLevel ? S.R.xpNeed[p.level] : 1;
-  put((float)p.xp / need); put((need - p.xp) / 80.f);
-  put(p.gold / 50.f); put(std::min(5, p.gold / 10) / 5.f); put((p.gold % 10) / 10.f);
-  put(p.hp / 100.f); put(std::max(0, p.streak) / 6.f); put(std::max(0, -p.streak) / 6.f);
-  put(g.alive / 8.f); put(p.acts / 30.f); put(p.rolls / 15.f); put(p.ni / 8.f); put(p.bench() / 9.f);
-  put(p.strength / 30.f); put(p.lastDmg / 20.f); put(p.lastWin);
-  float ms = 0; int rank = 0, c = 0; int ord[SEATS], m = 0;
-  for (int i = 0; i < SEATS; i++) if (i != s && g.P[i].alive) { ms += g.P[i].strength; rank += g.P[i].hp > p.hp; c++; ord[m++] = i; }
+  put(g.round / 7.f); put(g.pvp()); put(p.level / 10.f); int need = p.level < S.R.maxLevel ? g.need(p) : 1; put(std::min(1.f, (float)p.xp / need)); put(std::max(0, need - p.xp) / 80.f);
+  put(std::min(3.f, p.gold / 50.f)); put(std::min(p.cap, p.gold / 10) / 5.f); put((p.gold % 10) / 10.f); put(p.hp / 100.f); put(std::min(1.5f, std::max(0, p.streak) / 6.f)); put(std::min(1.5f, std::max(0, -p.streak) / 6.f));
+  put(g.alive / 8.f); put(std::min(2.f, p.acts / 40.f)); put(std::min(2.f, p.rolls / 15.f)); put(p.ni / 8.f); put(p.bench() / 9.f); put(p.strength / 30.f); put(p.lastDmg / 20.f); put(p.lastWin);
+  float ms = 0; int rank = 0, c = 0, ord[SEATS], m = 0; for (int i = 0; i < SEATS; i++) if (i != s && g.P[i].alive) { ms += g.P[i].strength; rank += g.P[i].hp > p.hp; c++; ord[m++] = i; }
   put(c ? ms / c / 30.f : 0); put(c ? (p.strength - ms / c) / 10.f : 0); put(rank / 7.f);
   std::sort(ord, ord + m, [&](int a, int b) { return g.P[a].hp != g.P[b].hp ? g.P[a].hp > g.P[b].hp : a < b; });
   for (int i = 0; i < 6; i++) { if (i < m) { put(g.P[ord[i]].hp / 100.f); put(g.P[ord[i]].level / 10.f); put(g.P[ord[i]].strength / 30.f); } else k += 3; }
-  k = G_GLOBAL;
-  float *own = o + k, *brd = own + U, *star = brd + U, *left = star + U, *tc = left + U, *tt = tc + T;
-  int cnt[MAX_TRAITS] = {0};
-  for (int i = 0; i < p.no; i++) {
-    const Own &w = p.own[i];
-    bool first = true; for (int j = 0; j < i; j++) first &= !(p.own[j].def == w.def && p.own[j].board);
-    own[w.def] += gold3(w.star) / 9.f; brd[w.def] = std::max(brd[w.def], (float)w.board); star[w.def] = std::max(star[w.def], w.star / 3.f);
-    if (w.board && first) for (int t : S.units[w.def].traits) cnt[t] += S.traits[t].byStars ? w.star : 1;
-  }
-  for (int i = 0; i < U; i++) { int cst = S.units[i].cost; left[i] = cst <= 5 ? (float)g.pool[i] / S.R.copies[cst - 1] : 0; }
-  for (int t = 0; t < T; t++) { int q = Combat::tierOf(S.traits[t], cnt[t]); tc[t] = cnt[t] / 8.f; tt[t] = (q + 1) / 4.f; }
-  for (int i = 0; i < SHOP; i++) {
-    int d = p.shop[i]; ids[i] = d + 1; float *f = sf + i * SLOT_F;
-    f[0] = d >= 0 ? S.units[d].cost / 5.f : 0; f[1] = d >= 0 ? g.copies(p, d, 1) / 2.f : 0; f[2] = d >= 0 ? g.copies(p, d, 2) / 2.f : 0; f[3] = d >= 0 && p.gold - S.units[d].cost >= 50;
-  }
-  for (int i = 0; i < MAX_OWN; i++) {
-    bool h = i < p.no; ids[SHOP + i] = h ? p.own[i].def + 1 : 0; float *f = sf + (SHOP + i) * SLOT_F;
-    f[0] = h ? p.own[i].star / 3.f : 0; f[1] = h ? p.own[i].board : 0; f[2] = h ? (p.own[i].it[0] >= 0) + (p.own[i].it[1] >= 0) + (p.own[i].it[2] >= 0) : 0; f[3] = h ? g.copies(p, p.own[i].def, p.own[i].star) / 2.f : 0;
-  }
+  for (int i = 0; i < 4; i++) put(p.phase == i); for (int i = 0; i < NFORM; i++) put(p.form == i);
+  put(std::min(2.f, p.freeRolls / 10.f)); put(p.teamPlus / 2.f); put(p.cap > 5); put(p.noInterest); put(p.freeChance > 0); put(p.doubleLoss); put(p.solo / 5.f); put(p.skip / 3.f); put(p.egg / 11.f); put(p.cheatNeed > 0 && p.cheatKind == A_ROLL ? 1.f - p.cheatCount / (float)p.cheatNeed : 0); put(p.cheatNeed > 0 && p.cheatKind == A_BUY0 ? 1.f - p.cheatCount / (float)p.cheatNeed : 0); put(p.cheatNeed > 0 && p.cheatKind == A_XP ? 1.f - p.cheatCount / (float)p.cheatNeed : 0);
+  put(p.permHP / 200.f); put(p.permADAP * 5); put(std::min(2.f, p.hype / 300.f)); put(std::min(2.f, p.bling / 200.f)); put(p.fame / 175.f); put(p.no3); put(p.three1); put(p.noSell); put(p.na / 4.f); put(p.nextTier);
+  for (int i = 0; i < N_EVENTS; i++) put(g.event == i); put(p.insp / 20.f);
+  k = G_GLOBAL; float *own = o + k, *brd = own + U, *star = brd + U, *left = star + U, *tc = left + U, *tt = tc + T, *gl = tt + T, *cp = gl + T + 2, *lk = cp + S.nComp; int cnt[MAX_TRAITS]; g.countTraits(p, nullptr, cnt);
+  for (int i = 0; i < p.no; i++) { const Own &w = p.own[i]; own[w.def] += gold3(w.star) / 9.f; brd[w.def] = std::max(brd[w.def], (float)w.board); star[w.def] = std::max(star[w.def], w.star / 3.f); }
+  for (int i = 0; i < U; i++) left[i] = std::max(0.f, (float)g.pool[i] / S.R.copies[std::min(S.units[i].cost, 5) - 1]);
+  for (int t = 0; t < T; t++) { int q = cnt[t] ? Combat::tierOf(S.traits[t], cnt[t]) : -1; tc[t] = cnt[t] / 8.f; tt[t] = (q + 1) / 4.f; }
+  if (p.goal >= 0) { gl[p.goal] = 1; gl[T] = (float)cnt[p.goal] / S.goalNeed[p.goal]; } else gl[T + 1] = 1;
+  for (int i = 0; i < p.ni; i++) if (p.inv[i] < S.nComp) cp[p.inv[i]] += 0.5f;
+  for (int i = 0; i < L; i++) { bool op = p.open >> i & 1; lk[i] = op ? 0 : g.progress(p, S.locks[i]); lk[L + i] = op; }
+  auto fits = [&](int d) { const auto &tr = S.units[d].traits; return p.goal >= 0 && std::find(tr.begin(), tr.end(), (int)p.goal) != tr.end(); }; auto has = [&](int d) { for (int i = 0; i < p.no; i++) if (p.own[i].def == d) return true; return false; };
+  int q = 0; auto tok = [&](int u, int it, int a) { ids[q * 3] = u + 1; ids[q * 3 + 1] = it + 1; ids[q * 3 + 2] = a + 1; return tf + q * TOK_F; };
+  auto unitFacts = [&](float *f, int d) { f[0] = S.units[d].cost / 5.f; f[1] = g.copies(p, d, 1) / 2.f; f[2] = g.copies(p, d, 2) / 2.f; f[4] = fits(d); f[5] = !has(d); f[6] = S.unitR[d][0]; f[7] = S.lockOf[d] >= 0; };
+  for (int i = 0; i < SHOP; i++, q++) { int d = p.phase == PH_PLAN ? p.shop[i] : -1; float *f = tok(d, -1, -1); if (d >= 0) { unitFacts(f, d); f[3] = p.gold - S.units[d].cost >= 50; } }
+  for (int i = 0; i < MAX_OWN; i++, q++) { bool h = i < p.no; const Own &w = p.own[i]; float *f = tok(h ? w.def : -1, p.hold, -1); if (!h) { ids[q * 3 + 1] = 0; continue; } int its = (w.it[0] >= 0) + (w.it[1] >= 0) + (w.it[2] >= 0); f[0] = w.star / 3.f; f[1] = w.board; f[2] = its / 3.f; f[3] = g.copies(p, w.def, w.star) / 2.f; f[4] = fits(w.def); f[5] = S.units[w.def].cost / 5.f; f[6] = S.unitR[w.def][w.star - 1]; if (p.hold >= 0) { f[7] = g.canHold(w, p.hold); f[8] = S.itemR[w.def][p.hold]; } f[9] = S.units[w.def].role == TANK; }
+  Cand cd[NCAND]; int nc = p.phase == PH_PLAN && p.ni ? g.cands(p, cd) : 0;
+  for (int i = 0; i < NCAND; i++, q++) { float *f = tok(-1, i < nc ? cd[i].item : -1, -1); if (i >= nc) continue; const ItemDef &d = S.items[cd[i].item]; f[0] = d.kind == IK_FULL; f[1] = d.kind == IK_EMBLEM; f[2] = d.kind == IK_RADIANT; f[3] = d.kind == IK_ARTIFACT; f[4] = d.trait >= 0 && d.trait == p.goal; f[5] = d.trait >= 0 ? cnt[d.trait] / 6.f : 0; float b = -1; for (int j = 0; j < p.no; j++) if (p.own[j].board && g.canHold(p.own[j], cd[i].item)) b = std::max(b, S.itemR[p.own[j].def][cd[i].item]); f[6] = b; f[7] = d.fit == 2; f[8] = cd[i].b < 0; f[9] = 1; }
+  for (int i = 0; i < NAUG; i++, q++) { int a = p.phase == PH_AUG ? p.offer[i] : -1; float *f = tok(-1, -1, a); if (a < 0) continue; f[0] = S.augs[a].tier / 2.f; f[1] = p.offerRolled >> i & 1; for (const AugOp &w : S.augs[a].ops) { if ((w.kind == K_EMBLEM || w.kind == K_TUNIT) && (int)w.v[0] == p.goal && p.goal >= 0) f[2] = 1; if (w.kind == K_UNIT && fits((int)w.v[0])) f[2] = 1; if (w.kind == K_GOLD && w.when == W_NOW) f[3] += w.v[0] / 20.f; if (w.kind == K_STAT || w.kind == K_GROW || w.kind == K_FX) f[4] = 1; if (w.kind == K_XP || w.kind == K_ROLL) f[5] = 1; if (w.kind == K_ITEM || w.kind == K_COMP || w.kind == K_RADIANT) f[6] = 1; } f[9] = 1; }
+  for (int i = 0; i < NCAR; i++, q++) { bool h = p.phase == PH_CAR; float *f = tok(h ? g.carUnit[i] : -1, h ? g.carItem[i] : -1, -1); if (h && g.carUnit[i] >= 0) unitFacts(f, g.carUnit[i]); f[9] = h; }
+  for (int i = 0; i < p.na; i++) ids[NTOK * 3 + i] = p.augs[i] + 1;
 }
 
 // Scripted opponents used as fixed yardsticks.
 // 1 random, 2 spends everything every round, 3 saves to 50 and levels on the standard curve, 4 slow-rolls for upgrades.
 inline int bot(Game &g, int s, int kind, Rng &r) {
-  const FullSet &S = *g.S; Player &p = g.P[s];
-  if (kind == 1) { int a; do a = r.below(A_SELL0); while (!g.legal(s, a)); return p.acts > 8 ? (int)A_END : a; }
+  const FullSet &S = *g.S; Player &p = g.P[s]; p.bot = true; if (p.goal >= 0) { p.goal = -1; g.arrange(p); } uint8_t lm[N_ACT]; g.maskOf(s, lm);
+  if (p.phase == PH_AUG) return A_AUG0 + r.below(NAUG); if (p.phase == PH_GIVE) { for (int i = 0; i < MAX_OWN; i++) if (lm[A_UNIT0 + i]) return A_UNIT0 + i; return A_END; }
+  if (p.phase == PH_CAR) { int b = 0; float bv = -1; for (int i = 0; i < NCAR; i++) { float v = S.units[g.carUnit[i]].cost * 0.3f + g.copies(p, g.carUnit[i], 1) + r.uni() * 0.3f; if (v > bv) { bv = v; b = i; } } return A_CAR0 + b; }
+  if (kind == 1) { int a; do a = r.below(A_UNIT0); while (!lm[a]); return p.acts > 8 ? (int)A_END : a; }
   int best = -1; float bv = 0;
   for (int i = 0; i < SHOP; i++) {
-    if (!g.legal(s, A_BUY0 + i)) continue;
-    int d = p.shop[i], c1 = g.copies(p, d, 1), c2 = g.copies(p, d, 2);
-    float v = c1 == 2 ? 10 : c1 == 1 ? 4 : c2 ? 3 : 0;
-    Player q = p; q.gold = 0; g.gain(q, d); g.arrange(q);
-    v += 2.5f * (q.strength - p.strength);
-    bool poor = kind != 2 && g.stage >= 3 && p.hp > 40 && p.gold - S.units[d].cost < 50 && p.gold >= 50;
-    if (v < (poor ? 3.f : 1.f)) continue;
-    if (v > bv) { bv = v; best = A_BUY0 + i; }
+    if (!lm[A_BUY0 + i]) continue; int d = p.shop[i], c1 = g.copies(p, d, 1), c2 = g.copies(p, d, 2); float v = c1 == 2 ? 10 : c1 == 1 ? 4 : c2 ? 3 : 0;
+    Player q = p; Own w; w.def = (int16_t)d; w.star = 1; w.board = 0; w.it[0] = w.it[1] = w.it[2] = -1; if (q.no < MAX_OWN - 1) q.own[q.no++] = w; g.arrange(q); v += 2.5f * (q.strength - p.strength);
+    bool poor = kind != 2 && g.stage >= 3 && p.hp > 40 && p.gold - S.units[d].cost < 50 && p.gold >= 50; if (v < (poor ? 3.f : 1.f)) continue; if (v > bv) { bv = v; best = A_BUY0 + i; }
   }
   if (best >= 0) return best;
-  if (p.bench() >= 7) { int k = -1; float lo = 1e9; for (int i = 0; i < p.no; i++) if (!p.own[i].board) { float v = S.unitR[p.own[i].def][p.own[i].star - 1] + g.copies(p, p.own[i].def, 1); if (v < lo) { lo = v; k = i; } } if (k >= 0) return A_SELL0 + k; }
-  if (kind == 2) { if (g.legal(s, A_XP) && p.acts % 2 == 0) return A_XP; return g.legal(s, A_ROLL) ? A_ROLL : A_END; }
+  if (p.bench() >= 7) { int k = -1; float lo = 1e9; for (int i = 0; i < p.no; i++) if (!p.own[i].board && lm[A_UNIT0 + i]) { float v = S.unitR[p.own[i].def][p.own[i].star - 1] + g.copies(p, p.own[i].def, 1); if (v < lo) { lo = v; k = i; } } if (k >= 0) return A_UNIT0 + k; }
+  if (p.freeRolls > 0 && lm[A_ROLL]) return A_ROLL;
+  if (kind == 2) { if (lm[A_XP] && p.acts % 2 == 0) return A_XP; return lm[A_ROLL] ? A_ROLL : A_END; }
   static const int want[8][8] = {{0}, {1, 1, 1, 1, 2, 2, 3, 3}, {4, 4, 4, 4, 5, 5, 5, 5}, {5, 5, 6, 6, 6, 6, 6, 6}, {7, 7, 8, 8, 8, 8, 8, 8}, {8, 8, 8, 8, 8, 9, 9, 9}, {9, 9, 9, 9, 9, 9, 9, 10}, {9, 9, 9, 9, 10, 10, 10, 10}};
-  int w = want[std::min(g.stage, 7)][g.round]; if (kind == 4) w = std::min(w, g.stage >= 5 ? 8 : 6);
-  bool weak = p.hp < 35;
-  int floor = g.stage <= 2 ? 10 : weak ? 0 : kind == 3 && g.stage == 4 && p.level >= 8 ? 10 : 50;
-  if (p.level < w && g.legal(s, A_XP) && p.gold - 4 >= (weak ? 0 : g.stage <= 3 ? 10 : 0)) return A_XP;
-  if (g.stage >= 3 && p.gold - 2 >= floor && g.legal(s, A_ROLL)) return A_ROLL;
-  return A_END;
+  int w = want[std::min(g.stage, 7)][g.round]; if (kind == 4) w = std::min(w, g.stage >= 5 ? 8 : 6); bool weak = p.hp < 35; int floor = g.stage <= 2 ? 10 : weak ? 0 : kind == 3 && g.stage == 4 && p.level >= 8 ? 10 : 50;
+  if (p.level < w && lm[A_XP] && p.gold - 4 >= (weak ? 0 : g.stage <= 3 ? 10 : 0)) return A_XP; if (g.stage >= 3 && p.gold - 2 >= floor && lm[A_ROLL]) return A_ROLL; return A_END;
 }
 
 }  // namespace tft

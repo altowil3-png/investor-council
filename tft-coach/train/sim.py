@@ -5,7 +5,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEATS, SIDE, SHOP, OWN = 8, 16, 5, 20
-A_END, A_ROLL, A_XP, A_BUY0, A_SELL0 = 0, 1, 2, 3, 8
+A_END, A_ROLL, A_XP, A_BUY0, A_UNIT0, A_ITEM0, A_AUG0, A_AUGR0, A_CAR0, A_FORM0, N_ACT = 0, 1, 2, 3, 8, 28, 40, 43, 46, 55, 61
 INFO = ["stage", "round", "level", "gold", "hp", "streak", "xp", "alive", "rolls", "strength", "over", "place"]
 L = C.CDLL(os.environ.get("TFT_LIB", os.path.join(ROOT, "build", "libtft.so")))
 P = C.c_void_p
@@ -23,6 +23,7 @@ L.env_copy.argtypes = [P, C.c_int, P, C.c_int, C.c_uint64]
 L.env_set_seat.argtypes = [P] + [C.c_int] * 7 + [P, C.c_int, P, C.c_int, P]
 
 
+L.env_set_goal.argtypes = [P, P]; L.env_get_goal.argtypes = [P, P]; L.tft_goals.argtypes = [P, P, P]; L.env_augs.argtypes = [P, C.c_int, C.c_int, P]; L.env_open.argtypes = [P, C.c_int, C.c_int]; L.env_open.restype = C.c_longlong
 L.env_trace.argtypes = [P, C.c_int]; L.env_trace_get.argtypes = [P, C.c_int, P, P, P, C.c_int]; L.env_inv.argtypes = [P, C.c_int, C.c_int, P]
 
 
@@ -35,8 +36,11 @@ class Set:
         self.h = L.tft_load(str(path).encode())
         if not self.h:
             raise RuntimeError(L.tft_error().decode())
-        d = np.zeros(8, np.int32); L.tft_dims(self.h, ptr(d))
-        self.U, self.T, self.I, self.ncomp, self.D, self.A, self.K, self.F = map(int, d)
+        d = np.zeros(10, np.int32); L.tft_dims(self.h, ptr(d))
+        self.U, self.T, self.I, self.ncomp, self.D, self.A, self.K, self.F, self.G, self.tok = map(int, d)
+
+    def goals(self):
+        o, n = np.zeros(64, np.int32), np.zeros(64, np.int32); k = L.tft_goals(self.h, ptr(o), ptr(n)); return o[:k], n[:k]
 
     def ratings(self, unit=None, trait=None, item=None):
         c = lambda a: None if a is None else np.ascontiguousarray(a, np.float32)
@@ -74,7 +78,7 @@ class Env:
         self.h = L.env_new(st.h, n, seed)
         N = self.N
         self.obs = np.zeros((N, st.D), np.float32); self.ids = np.zeros((N, st.K), np.int32)
-        self.sf = np.zeros((N, st.K, st.F), np.float32); self.mask = np.zeros((N, st.A), np.uint8)
+        self.sf = np.zeros((N, st.tok, st.F), np.float32); self.mask = np.zeros((N, st.A), np.uint8)
         self.active = np.zeros(N, np.uint8); self.rew = np.zeros(N, np.float32)
         self.done = np.zeros(N, np.uint8); self.place = np.zeros(N, np.int32)
 
@@ -99,6 +103,18 @@ class Env:
 
     def shop(self, g, s):
         o = np.zeros(SHOP, np.int32); L.env_shop(self.h, g, s, ptr(o)); return o
+
+    def set_goal(self, g):
+        g = np.ascontiguousarray(g, np.int32); L.env_set_goal(self.h, ptr(g))
+
+    def goal(self):
+        g = np.zeros(self.N, np.int32); L.env_get_goal(self.h, ptr(g)); return g
+
+    def augs(self, g, s):
+        o = np.zeros(8, np.int32); n = L.env_augs(self.h, g, s, ptr(o)); return o[:n]
+
+    def opened(self, g, s):
+        return int(L.env_open(self.h, g, s)) & (1 << 64) - 1
 
     def fights(self):
         return L.env_fights(self.h)

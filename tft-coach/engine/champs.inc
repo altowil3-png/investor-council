@@ -49,10 +49,10 @@ template <class F> void champTick(int i, F every, bool second) {
     case YUUMI: if (second) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side && u[j].discs > 0) u[j].mr = std::max(0.f, u[j].mr - V(5)); break;
     case MUNDO: if (!x.c[1] && x.maxhp >= V(6)) { gainHp(x, x.maxhp * (V(7) - 1)); x.c[1] = 1; } break;
     case JANNA: if (x.c[0] > 0 && every(0.5f)) for (int j = 0; j < n; j++) if (u[j].side != x.side) hit(i, j, M(x, V(3)) * 0.5f / V(4), MAGIC, F_AB | F_DOT); break;
-    case NUNU: if (every(2.f)) { int j = prim(i); if (j >= 0) aoe(i, u[j].cell, x.c[0] > 1.5f ? 2 : 1, M(x, V(1)) * x.c[0], MAGIC); } if (second) { for (int k = 0; k < n; k++) if (u[k].side == x.side) heal(k, 0.008f * u[k].maxhp); } break;
+    case NUNU: if (every(3.2f)) { int j = prim(i); if (j >= 0) aoe(i, u[j].cell, x.c[0] > 1.5f ? 2 : 1, M(x, V(1)) * x.c[0], MAGIC); } if (second) { for (int k = 0; k < n; k++) if (u[k].side == x.side) heal(k, 0.008f * u[k].maxhp); } break;
     case PYKE: if (every(0.3f)) { float th = V(1) + V(0) * AP(x); for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side && u[j].hp < th * u[j].maxhp) { hit(i, j, A(x, V(2)), PHYS, F_AB); if (u[j].alive) { x.dealt += u[j].hp; u[j].hp = 0; die(j, i); } break; } } break;
     case RELL: if (!x.c[0] && x.hp < V(5) * x.maxhp) { x.c[0] = 1; x.manamax = std::max(20.f, x.manamax - V(6)); x.mana = std::min(x.mana, x.manamax); x.stun = 0; over(O_HEAL, i, i, x.maxhp / 5, 0.3f, 5); } break;
-    case SMEECH: if (every(V(2))) { x.castT = 0.3f; } break;
+    case SMEECH: x.c[1] += DT; if (x.c[1] >= V(2) && x.castT <= 0) { x.c[1] = -std::max(1.2f, x.d->anim); x.castT = 0.3f; } break;
     case SONA: if (every(V(0)) && x.castT <= 0) { gainMana(x, V(1)); int o[MAX_UNITS], c = nearestN(i, x.cell, (int)V(3), o, 1 - x.side); for (int q = 0; q < c; q++) hit(i, o[q], M(x, V(2)), MAGIC, F_AB); c = nearestN(i, x.cell, (int)V(5), o, x.side, i); for (int q = 0; q < c; q++) shield(o[q], M(x, V(4)), 3); if (x.mana >= x.manamax) startCast(i); } break;
     case ZERI: break;
     case NIDALEE: if (x.c[0] > 0 && x.hp < 0.5f * x.maxhp) { x.c[0] = 0; x.manamax += V(7); x.range = 6; } break;
@@ -89,7 +89,7 @@ bool champAttack(int i, int b) {
       x.c[0]++; bool full = x.c[1] >= V(6); int viol = full ? 3 : (int)x.c[0]; if (full) x.range = 15;
       auto pierce = [&](float d) { if (!full) { hit(i, b, d, PHYS, F_ATK); return; } c = lineOf(i, b, 12, o); float w = 1; for (int q = 0; q < c; q++) { hit(i, o[q], d * w, PHYS, F_ATK); w = std::max(0.4f, w * (1 - V(3))); } };
       captivate(i, b, V(4));
-      if (x.c[0] >= 4) { pierce(A(x, V(1)) + M(x, V(2))); x.c[0] = 0; x.c[1]++; }
+      if (x.c[0] >= 4) { pierce(A(x, V(1)) + M(x, V(2))); x.c[0] = 0; x.c[1]++; if (full) for (int k = 0; k < 3; k++) pierce(A(x, V(0))); return true; }
       for (int k = 0; k < std::min(viol, 3); k++) pierce(A(x, V(0)));
       return false; }
     case LOCKE: hit(i, b, M(x, V(0)) * (1 + V(3) * nails(b)), MAGIC, F_ATK); return false;
@@ -103,13 +103,14 @@ bool champAttack(int i, int b) {
     case GWEN: hit(i, b, M(x, V(0)), MAGIC, F_ATK); c = coneOf(i, b, 2, o); for (int q = 1; q < c; q++) hit(i, o[q], M(x, V(1)), MAGIC, F_ATK); return false;
     case MORDEKAISER: if (x.c[0] > 0) { hit(i, b, M(x, V(5)), MAGIC, F_ATK); aoe(i, u[b].cell, (int)V(7), M(x, V(6)), MAGIC, b); return true; } return false;
     case SMEECH: x.c[0] += V(0) + rng.uni() * (V(1) - V(0)); return false;
-    case TEEMO: venomAdd(i, b, M(x, V(0)), 15); return false;
+    case TEEMO: viral(i, b, M(x, V(0))); return false;
     case TWISTEDFATE: if (x.c[0] > 0) {
         x.c[0]--; hit(i, b, M(x, V(1)), MAGIC, F_ATK); c = nearestN(i, u[b].cell, 2, o, 1 - x.side, b); for (int q = 0; q < c; q++) hit(i, o[q], M(x, V(2)), MAGIC, F_ATK);
-        burn(u[b], V(4)); if (x.c[0] <= 0) x.asb -= V(0); return true; } burn(u[b], V(4)); return false;
+        burn(u[b], V(4)); if (x.c[0] <= 0) { x.asb -= V(0); x.lockT = 0; } return true; } burn(u[b], V(4)); return false;
     default: return false;
   }
 }
+void viral(int i, int j, float v) { U &b = u[j]; if (!b.alive) return; b.venom = std::max(b.venom, v); b.venomR = 15; b.venomSrc = i; }       // refreshes, does not stack
 int nails(int b) const { return u[b].nail; }
 
 void champDamaged(int bi, int ai, float v, int fl) {
@@ -124,11 +125,12 @@ void onDeath(int i, int by) {
   if (x.discs > 0) for (int j = 0; j < n; j++) if (u[j].alive && u[j].d->script == YUUMI && u[j].side != x.side) { int o[MAX_UNITS]; if (nearestN(j, x.cell, 1, o, x.side)) u[o[0]].discs += x.discs; break; }
   if (x.venom > 0 && x.venomSrc >= 0 && u[x.venomSrc].d->script == TEEMO) {     // infected enemies burst onto a neighbour
     int s = x.venomSrc, o[MAX_UNITS]; float b = u[s].d->p[1][u[s].star] * AP(u[s]), q = u[s].d->p[0][u[s].star] * AP(u[s]);
-    if (nearestN(s, x.cell, 1, o, x.side)) { int c0 = u[o[0]].cell, w[MAX_UNITS], c = inRange(c0, 1, x.side, w); for (int k = 0; k < c; k++) { venomAdd(s, w[k], q, 15); hit(s, w[k], b, MAGIC, F_AB | F_DOT); } }
+    if (nearestN(s, x.cell, 1, o, x.side)) { int c0 = u[o[0]].cell, w[MAX_UNITS], c = inRange(c0, 1, x.side, w); for (int k = 0; k < c; k++) { viral(s, w[k], q); hit(s, w[k], b, MAGIC, F_AB | F_DOT); } }
   }
 }
 
 void champCast(int i) {
+  actor = i;
   U &x = u[i]; int tg = prim(i), o[MAX_UNITS], c; if (tg < 0) return;
   const bool first = x.casts == 1; const float en = enc(x); const int foe = 1 - x.side;
   auto mag = [&](int j, float v) { return hit(i, j, v, MAGIC, F_AB); };
@@ -183,19 +185,19 @@ void champCast(int i) {
     case SWAIN: if (first) { gainHp(x, M(x, V(0))); x.c[0] = 1; x.c[1] = V(2); } else { heal(i, M(x, V(1))); x.c[1] += V(3); } break;
     case SYNDRA: c = nearestN(i, u[tg].cell, 1, o, foe, tg); mag(tg, M(x, V(0))); if (c) mag(o[0], M(x, V(1))); break;
     case TIBBERS: shield(i, M(x, V(0)), V(1)); if (x.c[0] > 0) x.c[1] = V(6); break;
-    case VIEGO: volley(i, tg, (int)V(0), A(x, V(1)) + M(x, V(2)), PHYS, 0.6f, 1, 1); break;
+    case VIEGO: volley(i, tg, (int)(V(0) + x.c[3]), A(x, V(1)) + M(x, V(2)), PHYS, 0.6f, 1, 1); break;
     // ---- 4 cost
     case AHRI: { int k = (int)x.c[0]; if (first) volley(i, tg, k, M(x, V(0)), MAGIC, 0.6f, 1, 1); else { mag(tg, M(x, V(1))); int j = prim(i); if (j >= 0) volley(i, j, k, M(x, V(0)), MAGIC, 0.6f, 0.4f, (int)V(5)); } x.c[0] = std::min(V(4), x.c[0] + V(2)); break; }
     case ALISTAR: heal(i, M(x, V(0)) * (1 + V(1) * missing(x))); c = inRange(u[tg].cell, (int)V(3), foe, o); for (int q = 0; q < c; q++) { stun(o[q], V(4)); mag(o[q], M(x, V(2))); } break;
     case ALUNE: { int cell = u[tg].cell; mag(tg, M(x, V(0))); c = inRange(cell, (int)V(2), foe, o); float v = M(x, V(1)); for (int q = 0; q < c; q++) mag(o[q], v / c); if (x.bias) for (int q = 0; q < (int)V(3); q++) { int j = prim(i); if (j >= 0) mag(j, M(x, V(4))); } break; }
-    case AURORA: { int best = tg, bc = 0; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { int w[MAX_UNITS], k = lineOf(i, j, 12, w, 0.8f); if (k > bc) { bc = k; best = j; } } c = lineOf(i, best, 12, o, 0.8f); std::sort(o, o + c, [&](int a, int b) { return u[a].hp > u[b].hp; }); for (int q = 0; q < c; q++) mag(o[q], M(x, q < 2 ? V(0) : V(1))); break; }
+    case AURORA: { int best = tg, bc = 0; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { int w[MAX_UNITS], k = lineOf(i, j, 12, w, 1.1f); if (k > bc) { bc = k; best = j; } } c = lineOf(i, best, 12, o, 1.1f); std::sort(o, o + c, [&](int a, int b) { return u[a].hp > u[b].hp; }); for (int q = 0; q < c; q++) mag(o[q], M(x, q < 2 ? V(0) : V(1))); break; }
     case GAREN: heal(i, M(x, V(0)) + V(1) * x.maxhp); c = lineOf(i, tg, 10, o, 1.1f); for (int q = 0; q < c; q++) { weaken(u[o[q]], V(3) * 0.01f, V(4)); phy(o[q], A(x, V(2))); } break;
     case GRAVES: if (x.c[0] <= 0) { x.c[1] = V(1); x.asb += V(1); } x.c[0] += V(0); dashTo(i, tg); break;
     case JINX: volley(i, tg, (int)(V(0) + (x.asb + buff(x, S_AS)) / V(4)), A(x, V(1)) + M(x, V(2)), PHYS, 1.8f, V(3), 2); break;
     case KAYLE: x.c[0] = V(1); x.c[1] = 0; addBuff(x, S_AS, V(2), V(1)); x.range = 15; break;
     case LEONA: shield(i, M(x, V(0)), V(1)); c = inRange(x.cell, (int)V(4), foe, o); if (!c) c = nearestN(i, x.cell, 3, o, foe); for (int q = 0; q < (int)V(2); q++) { int j = o[q % c]; u[j].mr = std::max(0.f, u[j].mr - V(5)); mag(j, M(x, V(3))); } break;
-    case LOCKE: { int f = farthest(i, (int)V(4)); if (f < 0) f = tg; for (int k = 0; k < 3; k++) { c = lineOf(i, f, V(4), o); for (int q = 0; q < c; q++) { if (!u[o[q]].alive) continue; u[o[q]].nail++; mag(o[q], M(x, V(1)) * (1 + V(3) * nails(o[q]))); } } dashTo(i, f); if (!u[f].alive) f = prim(i); if (f >= 0) { mag(f, M(x, V(2)) * (1 + V(3) * nails(f))); x.tgt = -1; } break; }
-    case MEL: { c = nearestN(i, u[tg].cell, (int)V(0), o, foe); int st[MAX_UNITS] = {0}, m = (int)V(1); float v = M(x, V(2)); for (int k = 0; k < m; k++) { int q = rng.uni() < V(3) || c < 2 ? 0 : 1 + rng.below(c - 1); if (!u[o[q]].alive) { int j = prim(i); if (j < 0) break; o[q] = j; } int j = o[q]; mag(j, v * (1 + V(4) / V(5) * st[j])); st[j]++; } x.busy = 0.8f; break; }
+    case LOCKE: { int f = farthest(i, (int)V(4)); if (f < 0) f = tg; for (int k = 0; k < 3; k++) { c = lineOf(i, f, V(4), o, 1.1f); for (int q = 0; q < c; q++) { if (!u[o[q]].alive) continue; u[o[q]].nail++; mag(o[q], M(x, V(1)) * (1 + V(3) * nails(o[q]))); } } dashTo(i, f); if (!u[f].alive) f = prim(i); if (f >= 0) { mag(f, M(x, V(2)) * (1 + V(3) * nails(f))); x.tgt = -1; } break; }
+    case MEL: { c = nearestN(i, u[tg].cell, (int)V(0), o, foe); int m = (int)V(1); float v = M(x, V(2)); for (int k = 0; k < m; k++) { int q = rng.uni() < V(3) || c < 2 ? 0 : 1 + rng.below(c - 1); if (!u[o[q]].alive) { int j = prim(i); if (j < 0) break; o[q] = j; } int j = o[q]; mag(j, v * (1 + V(4) * (u[j].blues / (int)V(5)))); u[j].blues++; } break; }
     case SHYVANA: shield(i, M(x, V(0)) + V(1) * x.maxhp, V(2)); break;
     case THRESH: { heal(i, M(x, V(0))); addBuff(x, S_DR, V(4), V(2)); c = nearestN(i, x.cell, (int)V(3), o, foe); float v = M(x, V(1)); for (int q = 0; q < c; q++) { over(O_HIT, i, o[q], v / 6, V(2) / 6, 6); } x.maxhp += v * c * 0.5f; over(O_HEAL, i, i, v * c / 6, V(2) / 6, 6); break; }
     case VAYNE: x.c[0] = V(0); tumble(x); break;
@@ -214,7 +216,7 @@ void champCast(int i) {
     case MUNDO: { float h = V(0) + V(1) * x.maxhp; heal(i, h * 0.4f); int k = (int)V(2); over(O_HEAL, i, i, h * 0.6f / k, 1, k); Over &z = over(O_AURA, i, -1, M(x, V(3)) + V(4) * x.maxhp, 1, k); z.radius = (int8_t)V(5); break; }
     case GWEN: { int row = u[tg].cell / COLS; c = 0; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe && u[j].cell / COLS == row) o[c++] = j; for (int q = 0; q < c; q++) mag(o[q], M(x, V(2)) + M(x, V(3)) / c); if (c <= 1) x.mana += V(4); break; }
     case JANNA: c = nearestN(i, u[tg].cell, (int)V(0), o, foe); for (int q = 0; q < c; q++) mag(o[q], M(x, V(1))); if (x.casts == (int)V(2)) x.c[0] = 1; break;
-    case LEESIN: { int k = (int)(V(4) + V(5) * (x.casts - 1)); float v = A(x, V(0)) + M(x, V(1)); for (int m = 0; m < std::min(k, 9); m++) { int j = prim(i); if (j < 0) break; int cell = u[j].cell, kind = m % 3; if (kind == 0) { phy(j, v); aoe(i, cell, 2, v * V(6), PHYS, j); } else if (kind == 1) { stun(j, V(8)); phy(j, v * V(2)); aoe(i, cell, 1, v * V(2) * V(7), PHYS, j); } else { bool mark = (int)x.c[0] - 1 == j; phy(j, v * V(3)); if (mark) { hit(i, j, v * V(3) * V(9), TRUE_DMG, F_AB); x.c[0] = 0; } else x.c[0] = (float)j + 1; } } x.busy = 0.35f * std::min(k, 9); break; }
+    case LEESIN: { int k = (int)(V(4) + V(5) * (x.casts - 1)); float v = A(x, V(0)) + M(x, V(1)); for (int m = 0; m < std::min(k, 9); m++) { int j = prim(i); if (j < 0) break; int cell = u[j].cell, kind = m % 3; if (kind == 0) { phy(j, v); aoe(i, cell, 2, v * V(6), PHYS, j); } else if (kind == 1) { stun(j, V(8)); phy(j, v * V(2)); aoe(i, cell, 1, v * V(2) * V(7), PHYS, j); } else { bool mark = (int)x.c[0] - 1 == j; phy(j, v * V(3)); if (mark) { hit(i, j, v * V(3) * V(9), TRUE_DMG, F_AB); x.c[0] = 0; } else x.c[0] = (float)j + 1; } } break; }
     case MISSFORTUNE: { float v = A(x, V(0)) + M(x, V(1)), w = 1; int j = tg; for (int k = 0; k < (int)V(4); k++) { if (j < 0) break; phy(j, v * w); w = std::max(V(3), w * (1 - V(2))); c = inRange(u[j].cell, 15, foe, o, j); j = c ? o[rng.below(c)] : (u[j].alive ? j : -1); } break; }
     case MORDEKAISER: { addBuff(x, S_DR, V(9), 1); c = lineOf(i, tg, 12, o, 1.6f); std::sort(o, o + c, [&](int a, int b) { return dist(i, a) < dist(i, b); }); for (int q = 0; q < c; q++) { bool y = q < (int)V(2); mag(o[q], M(x, V(0)) * (y ? 1 + V(1) : 1)); if (y && u[o[q]].alive) { stun(o[q], V(3)); uint64_t m = hex().within[x.cell][2] & ~occ & ALL; if (m && dist(i, o[q]) > 2) moveTo(u[o[q]], nth(m)); } } if (!x.c[0]) { x.c[0] = 1; x.vamp += V(4); x.range += (int)V(8); x.manamax = 0; } break; }
     case NIDALEE: if (x.hp > V(8) * x.maxhp) { if (!x.c[0]) { x.c[0] = 1; x.manamax -= V(7); x.range = 1; } dashTo(i, tg); for (int k = 0; k < (int)V(2); k++) { c = inRange(x.cell, 2, foe, o); int j = c ? o[rng.below(c)] : prim(i); if (j < 0) break; mag(j, M(x, V(0)) * (1 + V(1) * k)); } } else { heal(i, M(x, V(3))); int cell = u[tg].cell; mag(tg, M(x, V(4))); for (int k = 0; k < (int)V(6); k++) aoe(i, cell, 1, M(x, V(5)), MAGIC); } break;
@@ -225,11 +227,11 @@ void champCast(int i) {
     case SMEECH: { shield(i, M(x, V(3)), V(4)); aoe(i, x.cell, 2, A(x, V(5)), PHYS); for (int k = 0; k < (int)V(6); k++) { int j = prim(i); if (j < 0) break; phy(j, A(x, V(7) + V(8) * x.c[0])); } x.c[0] = 0; break; }
     case SONA: { c = inRange(x.cell, 15, foe, o); for (int q = 0; q < c; q++) { stun(o[q], V(7)); mag(o[q], M(x, V(6)) / c); } c = inRange(x.cell, 15, x.side, o); for (int q = 0; q < c; q++) shield(o[q], M(x, V(8)) / c, V(9)); break; }
     case TALIYAH: if (x.casts % (int)V(2) == 0) { c = lineOf(i, tg, 12, o, 1.0f); for (int q = 0; q < c; q++) { stun(o[q], V(5)); mag(o[q], M(x, V(3)) + V(4) * AP(x) * u[o[q]].maxhp); } } else { for (int k = 0; k < (int)V(1); k++) { int j = prim(i); if (j >= 0) mag(j, M(x, V(0))); } if (en > 0) { int j = prim(i); if (j >= 0) mag(j, M(x, V(0)) * en); } } break;
-    case TEEMO: { int best = tg, bc = 0; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { int k = inRange(u[j].cell, 2, foe, o); if (k > bc) { bc = k; best = j; } } int cell = u[best].cell; c = inRange(cell, 3, foe, o); for (int q = 0; q < c; q++) { float d = hex().dist[cell][u[o[q]].cell]; venomAdd(i, o[q], M(x, V(0)), 15); mag(o[q], M(x, V(2)) * (1 - V(3) * d)); } break; }
-    case TWISTEDFATE: if (x.c[0] <= 0) x.asb += V(0); x.c[0] = 5; break;
-    case VI: { shield(i, M(x, V(0)), V(1)); c = nearestN(i, x.cell, (int)V(3), o, x.side, i); for (int q = 0; q < c; q++) shield(o[q], M(x, V(2)), V(1)); int k = (int)V(4) + (edm(x) ? (int)V(8) : 0); float d = 0; for (int m = 0; m < k; m++) { int j = prim(i); if (j < 0) break; int cell = u[j].cell; d += phy(j, A(x, V(5))); c = inRange(cell, 2, foe, o, j); for (int q = 0; q < c; q++) d += phy(o[q], A(x, V(6))); } if (edm(x)) heal(i, d * V(7)); x.busy = 1.2f; break; }
+    case TEEMO: { int best = tg, bc = 0; for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { int k = inRange(u[j].cell, 2, foe, o); if (k > bc) { bc = k; best = j; } } int cell = u[best].cell; c = inRange(cell, 3, foe, o); for (int q = 0; q < c; q++) { float d = hex().dist[cell][u[o[q]].cell]; viral(i, o[q], M(x, V(0))); mag(o[q], M(x, V(2)) * (1 - V(3) * d)); } break; }
+    case TWISTEDFATE: if (x.c[0] <= 0) x.asb += V(0); x.c[0] = 5; x.lockT = 20; break;
+    case VI: { shield(i, M(x, V(0)), V(1)); c = nearestN(i, x.cell, (int)V(3), o, x.side, i); for (int q = 0; q < c; q++) shield(o[q], M(x, V(2)), V(1)); int k = (int)V(4) + (edm(x) ? (int)V(8) : 0); float d = 0; for (int m = 0; m < k; m++) { int j = prim(i); if (j < 0) break; int cell = u[j].cell; d += phy(j, A(x, V(5))); c = inRange(cell, 2, foe, o, j); for (int q = 0; q < c; q++) d += phy(o[q], A(x, V(6))); } if (edm(x)) heal(i, d * V(7)); break; }
     case VLADIMIR: if (x.casts % (int)V(4) == 0) { int cell = u[tg].cell; c = inRange(cell, 15, foe, o); for (int q = 0; q < c; q++) mag(o[q], M(x, V(5)) * std::max(0.01f, 1 - V(6) * hex().dist[cell][u[o[q]].cell])); } c = nearestN(i, x.cell, (int)V(2), o, foe); for (int q = 0; q < c; q++) { captivate(i, o[q], V(3)); mag(o[q], M(x, V(1))); } break;
-    case ZERI: { if (first) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { u[j].ad -= V(4); x.ad += V(4); } float v = A(x, V(1)) + M(x, V(2)); for (int k = 0; k < (int)V(0); k++) { int j = prim(i); if (j < 0) break; c = lineOf(i, j, 12, o); for (int q = 0; q < c; q++) { x.shred0 = V(3); phy(o[q], v); } x.shred0 = 0; } x.busy = 1.2f; break; }
+    case ZERI: { if (first) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { u[j].ad -= V(4); x.ad += V(4); } float v = A(x, V(1)) + M(x, V(2)); for (int k = 0; k < (int)V(0); k++) { int j = prim(i); if (j < 0) break; c = lineOf(i, j, 12, o); for (int q = 0; q < c; q++) { x.shred0 = V(3); phy(o[q], v); } x.shred0 = 0; } break; }
     default: break;
   }
 }

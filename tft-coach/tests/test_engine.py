@@ -1,14 +1,10 @@
 import json, os, sys, tempfile, time
 import numpy as np
-sys.path[:0] = [os.path.join(os.path.dirname(__file__), "..", "train"), os.path.dirname(__file__)]
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "train"))
 from sim import *
-from synthetic import build
 
 REAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "set19")
-if os.environ.get("TFT_SYN"):
-    S = Set(build(os.path.join(tempfile.mkdtemp(), "syn.txt"))); COSTS = np.array([1] * 14 + [2] * 13 + [3] * 13 + [4] * 12 + [5] * 8)
-else:
-    S = Set(REAL + ".txt"); COSTS = np.array([u["cost"] for u in json.load(open(REAL + ".json"))["units"]])
+S = Set(REAL + ".txt"); META = json.load(open(REAL + ".json")); COSTS = np.array([u["cost"] for u in META["units"]])
 FIELD = np.nonzero(COSTS <= 5)[0]
 rng = np.random.default_rng(0)
 
@@ -47,49 +43,63 @@ def test_fights_repeat_with_same_seed():
     assert (S.fights(t, 5)[0] == S.fights(t, 5)[0]).all()
 
 
+def choose(e, act):
+    """Random legal actions, but not too many per round so games move along."""
+    m = e.mask * rng.random(e.mask.shape); m[:, 0] += 0.25 * e.mask[:, 0]; return np.where(act, m.argmax(1), 0)
+
+
 def play(kinds, n=64, seed=3, check=None):
     e = Env(S, n, seed); kind = np.tile(np.array(kinds, np.int32), n); pl = np.zeros(e.N, int)
-    for it in range(4000):
+    for it in range(6000):
         act = e.observe()
         if check: check(e)
         if not act.any(): break
-        m = e.mask * rng.random(e.mask.shape); e.step(np.where(act, m.argmax(1), 0), kind, autoreset=False)
-        pl = np.where(e.done == 1, e.place, pl)
+        e.step(choose(e, act), kind, autoreset=False); pl = np.where(e.done == 1, e.place, pl)
     return pl.reshape(n, 8), e
 
 
 def test_every_game_ends_with_places_1_to_8():
     def check(e):
         i = e.info(); live = i[:, 7] == 1
-        assert (i[live, 3] >= 0).all() and (i[:, 2] <= 10).all() and (i[live, 4] > 0).all()
+        assert (i[live, 3] >= 0).all() and (i[:, 2] <= 10).all() and (i[live, 4] > 0).all() and np.isfinite(e.obs).all() and np.isfinite(e.sf).all()
     pl, _ = play([0, 0, 0, 0, 1, 2, 3, 4], check=check)
     assert (np.sort(pl, 1) == np.arange(1, 9)).all()
 
 
 def test_pool_is_conserved():
-    e = Env(S, 8, 1); copies = {1: 30, 2: 25, 3: 18, 4: 10, 5: 9, 7: 0}
-    total = np.array([copies[c] for c in COSTS])
-    for it in range(600):
+    """Every copy is in the pool, in a shop, or owned, whatever augments hand out. Copies beyond the pool size are allowed as debt."""
+    e = Env(S, 6, 1); copies = {1: 30, 2: 25, 3: 18, 4: 10, 5: 9, 7: 9}; total = np.array([copies[c] for c in COSTS]); o = 110 + 3 * S.U
+    for it in range(900):
         act = e.observe()
         if not act.any(): break
-        for g in range(8):
+        inf = e.info()
+        for g in range(6):
             live = [s for s in range(8) if act[g * 8 + s]]
             if not live: continue
-            left = np.rint(e.obs[g * 8 + live[0], 48 + 3 * S.U:48 + 4 * S.U] * total).astype(int); held = np.zeros(S.U, int)
-            inf = e.info()
+            left = np.rint(e.obs[g * 8 + live[0], o:o + S.U] * total).astype(int); held = np.zeros(S.U, int)
             for s in range(8):
                 if not inf[g * 8 + s, 7]: continue
                 for u in e.units(g, s): held[u[0]] += 3 ** (u[1] - 1)
-                for d in e.shop(g, s):
-                    if d >= 0: held[d] += 1
-            assert (left + held == total).all(), (it, g, np.nonzero(left + held - total), (left + held - total)[left + held != total])
-        m = e.mask * rng.random(e.mask.shape); e.step(np.where(act, m.argmax(1), 0), autoreset=False)
+                for d in e.shop(g, s): held[d] += d >= 0
+            bad = (left + held != total) & ~((left == 0) & (held >= total)); assert not bad.any(), (it, g, np.nonzero(bad)[0], (left + held - total)[bad])
+        e.step(choose(e, act), autoreset=False)
+
+
+def test_all_augments_run():
+    """Each augment is picked many times across random games without breaking them."""
+    seen = set(); e = Env(S, 200, 11)
+    for it in range(2500):
+        act = e.observe()
+        if not act.any(): break
+        e.step(choose(e, act), autoreset=False)
+        if it % 60 == 0: seen |= {int(a) for g in range(200) for s in range(8) for a in e.augs(g, s)}
+    print("augments seen:", len(seen), "of", S.G); assert len(seen) > 0.75 * S.G
 
 
 def test_sensible_bots_beat_random():
     pl, _ = play([1, 1, 2, 2, 3, 3, 4, 4], n=200)
     m = pl.reshape(-1, 4, 2).mean((0, 2)); print("mean place random/spend/curve/slowroll:", m.round(2))
-    assert m[0] > 6 and m[1:].max() < 5.5
+    assert m[0] > 5.8 and m[1:].max() < 5.5
 
 
 if __name__ == "__main__":

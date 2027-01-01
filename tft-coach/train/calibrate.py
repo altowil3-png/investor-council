@@ -29,8 +29,8 @@ def sample_team(rng, units, by_trait, pool, n, star_p):
 def run(path, out, fights=400_000, item_fights=160, seed=0):
     S = Set(path); units, tiers, items = parse(path); rng = np.random.default_rng(seed)
     U, T = S.U, S.T; by_trait = [[i for i, u in enumerate(units) if t in u["traits"]] for t in range(T)]
-    playable = {i for i, u in enumerate(units) if u["cost"] <= 5}
-    full = [i for i, it in enumerate(items) if it["comp"]]
+    playable = set(range(U))
+    full = [i for i, it in enumerate(items) if it["kind"] in (1, 3, 4)]
     F = U * 3 + T * 8
 
     base = 40_000; teams, lineups, levels = [], [], []
@@ -70,20 +70,14 @@ def run(path, out, fights=400_000, item_fights=160, seed=0):
             if seen[t, k] < 150: tr[t, k] = tr[t, k - 1] * 1.25 + 0.1
             tr[t, k] = max(tr[t, k], tr[t, k - 1])
 
-    # Items: same team with and without the item on one two-star unit.
-    ir = np.zeros((U, S.I), np.float32); rows, key = [], []
-    for u in sorted(playable):
-        mates = [sample_team(rng, units, by_trait, playable - {u}, 6, [.3, .7, 0]) for _ in range(item_fights)]
-        for it in full:
-            for m in mates:
-                x = [(q, s, -1) for q, s in m]; rows.append((x + [(u, 2, -1, [it])], x + [(u, 2, -1)])); key.append((u, it))
+    # Items: same team with and without the item on one two-star unit, against its own mirror.
     wins, cnt = np.zeros((U, S.I)), np.zeros((U, S.I))
-    for i in range(0, len(rows), 100_000):
-        t = np.stack([np.stack([team(p), team(q)]) for p, q in rows[i:i + 100_000]]); y = S.fights(t, seed + 99 + i)[0]
-        k = np.array(key[i:i + 100_000]); np.add.at(wins, (k[:, 0], k[:, 1]), np.where(y == 0, 1, np.where(y < 0, .5, 0))); np.add.at(cnt, (k[:, 0], k[:, 1]), 1)
+    for u in range(U):
+        base = np.stack([team([(u, 2, -1)] + [(q, s, -1) for q, s in sample_team(rng, units, by_trait, playable - {u}, 6, [.3, .7, 0])]) for _ in range(item_fights)])
+        pair = np.broadcast_to(base[None, :, None], (len(full), item_fights, 2, SIDE, 6)).copy(); pair[:, :, 0, 0, 3] = np.array(full)[:, None]
+        y = S.fights(pair.reshape(-1, 2, SIDE, 6), seed + 99 + u)[0].reshape(len(full), -1); wins[u, full] = np.where(y == 0, 1, np.where(y < 0, .5, 0)).sum(1); cnt[u, full] = item_fights
     p = (wins + 2) / (cnt + 4); ir = np.where(cnt > 0, np.log(p / (1 - p)), 0).astype(np.float32)
-    gl = next((i for i, x in enumerate(items) if x["id"] == "ThiefsGloves"), None)
-    if gl is not None: ir[:, gl] *= 0.5      # takes three slots for two random items
+    for gl in [i for i, x in enumerate(items) if x["id"].endswith("ThiefsGloves")]: ir[:, gl] *= 0.5      # takes three slots for two random items
     np.savez(out, unit=ur, trait=tr, item=ir, accuracy=acc)
     return ur, tr, ir
 

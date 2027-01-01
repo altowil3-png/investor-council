@@ -1,0 +1,1982 @@
+{
+"DA_ThreeFourTime": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_FourFourTime": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_AdvancedLoanPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_AdvancedLoan": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_AimHigh": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_AllThatShimmers+": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_AllThatShimmers": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ArcaneViktory": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_19_ArcanistCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Arcanist trait active (at least 2 Arcanist champions)"
+},
+"DA_19_ArcanistCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Arcanist trait active (at least 2 Arcanist champions)"
+},
+"DA_ArmorStand": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Ascension": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_AugmentedPower": {
+"rounds": [
+"3-2"
+],
+"need": ""
+},
+"DA_Olaf19_HeroAugment": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BacklineBlueprint": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_BackupBows": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BandOfThievesIIPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_BandOfThievesIIPlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_BandOfThievesII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BandOfThieves": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BaronsLair": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_BattleOfTheBands": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_19_OceanSongCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Beach Pop trait active (at least 3 Beach Pop champions)"
+},
+"DA_19_OceanSongCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Beach Pop trait active (at least 3 Beach Pop champions)"
+},
+"DA_BeltOverflow": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_BigGrabBag": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Augment19_Heartsteel_BigSolo": {
+"rounds": [
+"2-1"
+],
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+},
+"DA_BirthdayPresent": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BirthdayReunion": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Elise19_HeroAugment": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_VIPAccessII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_VIPAccessIIPlus": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_VIPAccess": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_VIPAccessPlus": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_VIPAccessPlusPlus": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BodyguardTraining": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BonusGiftPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_BonusGift": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BoosterPackPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_BoosterPackPlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_BoosterPack": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BoxingLessons": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_BranchingOutPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_BranchingOut": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BuildABud": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BundleOShrooms": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_BuriedTreasuresIII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CalculatedLoss": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CallToChaos": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_CalledShot": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CapitalGainsII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CapitalGainsI": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CaretakersAlly": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_CaretakersFavor": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_CarveAPath": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CasterApprentice": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_CelestialBlessingII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_CelestialBlessingIII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_CelestialBlessingI": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_ChampDeliveryPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_ChampDeliveryPlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_ChampDelivery": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ChampionAirdrop": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_ChoreographerCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Choreographer trait active (at least 2 Choreographer champions)"
+},
+"DA_19_ChoreographerCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Choreographer trait active (at least 2 Choreographer champions)"
+},
+"DA_19_VirtuososCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Classical trait active (at least 2 Classical champions)"
+},
+"DA_19_VirtuososCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Classical trait active (at least 2 Classical champions)"
+},
+"DA_ClearMind": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Cloning": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ClutteredMind": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CognitiveOverload": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_ComebackStory": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CommerceCore": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_ComponentQuest": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ConstructACompanion": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_CookingPot": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Corrosion": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_CraftedCrafting": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CritQuintessence": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CryMeARiver": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CursedCrown": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_CyberneticImplants_Gold": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_CyberneticUplink_Gold": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Choreographer19_DanceParty": {
+"rounds": [
+"3-2"
+],
+"need": "the Choreographer trait active (at least 2 Choreographer champions)"
+},
+"DA_Lillia19_HeroAugment": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_DeadlierBlades": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_DeadlierCaps": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Swiftstriker19_DeathByAThousandCuts": {
+"rounds": [
+"2-1"
+],
+"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)"
+},
+"DA_DemonVision19_Deathbringer": {
+"rounds": [
+"2-1"
+],
+"need": "the Rock trait active (at least 3 Rock champions)"
+},
+"DA_Jazz19_DigOnThis": {
+"rounds": [
+"2-1"
+],
+"need": "the Jazz trait active (at least 2 Jazz champions)"
+},
+"DA_DoubleTrouble": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Dummify": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_DuoQueue": {
+"rounds": [
+"4-2"
+],
+"need": ""
+},
+"DA_DuplicatorDeal": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_EarlyLearnings": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ElectrochargeII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ElectrochargeI": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_EpicRolldown": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_EpochPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Epoch": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ThatsThatEspresso": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ExclusiveCustomization": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_ExpectedUnexpectedness": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Expedition": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ExtraBuckles": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_FeelingLucky": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_FighterApprentice": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_FighterFlightII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_FighterFlight": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_FindYourCenter": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Flexible": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_FlowingTears": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_FocusedFire": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_IonicSpark19_ForeverBurningBrighter": {
+"rounds": [
+"2-1"
+],
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+},
+"DA_ForgeAFriend": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_ForgedInStrength": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_18_FOURcing": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_FrontlineFoundation": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_FutureFocused": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_GainGold": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Pentakill19_GatheringStorm": {
+"rounds": [
+"2-1"
+],
+"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+},
+"DA_GiantAndMighty": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_GildedSteel": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_GlassCannon_Gold": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_GlassCannon_Silver": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_GoldDestinyPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_GoldDestiny": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_GoldenGamblePlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_GoldenGamblePlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_GoldenGamble": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_GoodForSomethingI": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_GoodFOURtune": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_GroupHugII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_GroupHugI": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_HardBargain": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_HealingOrbsII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_HealingOrbsI": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_HeartOfSteel": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_HeartsteelCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+},
+"DA_19_HeartsteelCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+},
+"DA_19_HeartsteelPrismaticTourPlus": {
+"rounds": [
+"3-2"
+],
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+},
+"DA_19_HeartsteelPrismaticTour": {
+"rounds": [
+"2-1"
+],
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+},
+"DA_HedgeFund": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_HeroicGrabBagPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_HeroicGrabBagPlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_HeroicGrabBag": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Kennen19_HeroAugment": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Renegade19_HighRolling": {
+"rounds": [
+"2-1"
+],
+"need": "the Renegade trait active (at least 2 Renegade champions)"
+},
+"DA_19_HitmakerCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Hitmaker trait active (at least 2 Hitmaker champions)"
+},
+"DA_19_HitmakerCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Hitmaker trait active (at least 2 Hitmaker champions)"
+},
+"DA_HoldTheLine": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Hustler": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_IllBeatsCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Illbeats trait active (at least 2 Illbeats champions)"
+},
+"DA_19_IllBeatsCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Illbeats trait active (at least 2 Illbeats champions)"
+},
+"DA_Classical19_CombatAugment": {
+"rounds": [
+"2-1"
+],
+"need": "the Classical trait active (at least 2 Classical champions)"
+},
+"DA_InfinityProtection": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_InvestedPlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_InvestedPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_InvestmentStrategy": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_InvestmentStrategyI": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_IonicSparkCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+},
+"DA_19_IonicSparkCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+},
+"DA_19_IonicSparkPrismaticTourPlus": {
+"rounds": [
+"3-2"
+],
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+},
+"DA_19_IonicSparkPrismaticTour": {
+"rounds": [
+"2-1"
+],
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+},
+"DA_IronAssets": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ItemGrabBag": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_ItsMeBaby": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_19_JazzCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Jazz trait active (at least 2 Jazz champions)"
+},
+"DA_19_JazzCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Jazz trait active (at least 2 Jazz champions)"
+},
+"DA_JeweledLotus_II": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_JeweledLotus_I": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_19_KDACirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the K/DA trait active (at least 3 K/DA champions)"
+},
+"DA_19_KDACrown": {
+"rounds": [
+"2-1"
+],
+"need": "the K/DA trait active (at least 3 K/DA champions)"
+},
+"DA_19_KDAPrismaticTourPlus": {
+"rounds": [
+"3-2"
+],
+"need": "the K/DA trait active (at least 3 K/DA champions)"
+},
+"DA_19_KDAPrismaticTour": {
+"rounds": [
+"2-1"
+],
+"need": "the K/DA trait active (at least 3 K/DA champions)"
+},
+"DA_Steamroll": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_KickStart": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Kingslayer": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_LateGameScaling": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_LateGameSpecialist": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_LatentForge": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_LegionOfThrees": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_LevelUp": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Renekton19_HeroAugment": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_IonicSpark19_LightUpTheSky": {
+"rounds": [
+"2-1"
+],
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+},
+"DA_LivingForge": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_LuckyGlovesPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_LuckyGloves": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_LuxurySubscription": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_MadScience": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_MagicRoll": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_MakeshiftArmorII": {
+"rounds": [
+"3-2"
+],
+"need": "at least 4 of your champions holding no items"
+},
+"DA_MakeshiftArmorI": {
+"rounds": [
+"3-2"
+],
+"need": "at least 4 of your champions holding no items"
+},
+"DA_Augment19_Manager_ManagementTrackPlus": {
+"rounds": [
+"4-2"
+],
+"need": "the Manager trait active (at least 2 Manager champions)"
+},
+"DA_Augment19_Manager_ManagementTrack": {
+"rounds": [
+"3-2"
+],
+"need": "the Manager trait active (at least 2 Manager champions)"
+},
+"DA_MarksmanApprentice": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_MaxBuild": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_Min_Max": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_MissedConnections": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_MoneyHungryPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_MoneyHungry_NotBroken": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_MoneyMonsoon": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_NestingAnvilsPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_NestingAnvils": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_NoScoutNoPivot": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_OneBuffTwoBuff": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_OneTwoFive": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_OneTwosThree": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_IonicSpark19_OurHeartsAligned": {
+"rounds": [
+"3-2"
+],
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+},
+"DA_TrueDamage19_PainIntoPassion": {
+"rounds": [
+"2-1"
+],
+"need": "the True Damage trait active (at least 3 True Damage champions)"
+},
+"DA_PandorasBench": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PandorasItemsIIPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_PandorasItemsIIPlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_PandorasItemsIIMinus": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PandorasItemsIII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PandorasItemsI": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PartialAscension": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_PatienceIsAVirtue": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PatientStudy": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_PentakillCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+},
+"DA_19_PentakillCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+},
+"DA_19_PentakillPrismaticTourPlus": {
+"rounds": [
+"3-2"
+],
+"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+},
+"DA_19_PentakillPrismaticTour": {
+"rounds": [
+"2-1"
+],
+"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+},
+"DA_Pinata": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Pilfer": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_PlotArmor": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_PortableForge": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PrismaticDestinyPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_PrismaticDestiny": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PrismaticTicket": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_PromisedProtection": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Sett19_HeroAugment": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_PyramidScheme": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_QuickStreaks": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_RadiantRascal": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_RadiantRelic": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_Recombobulator": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_19_RenegadeCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Renegade trait active (at least 2 Renegade champions)"
+},
+"DA_19_RenegadeCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Renegade trait active (at least 2 Renegade champions)"
+},
+"DA_Replication": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Glitterbomb19_RerollExe": {
+"rounds": [
+"2-1"
+],
+"need": "the Hyperpop trait active (at least 2 Hyperpop champions)"
+},
+"DA_ReunionShowII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_ReunionShowI": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_DemonVision19_RockAllNite": {
+"rounds": [
+"2-1"
+],
+"need": "the Rock trait active (at least 3 Rock champions)"
+},
+"DA_19_DemonVisionCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Rock trait active (at least 3 Rock champions)"
+},
+"DA_19_DemonVisionCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Rock trait active (at least 3 Rock champions)"
+},
+"DA_RollingForDays": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Royalties": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_KDA19_RunningWild": {
+"rounds": [
+"3-2"
+],
+"need": "the K/DA trait active (at least 3 K/DA champions)"
+},
+"DA_Omelas": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SalvageBinPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_SalvageBin": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SeraphimsStaff": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ShimmerscaleEssence": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ShoppingSpree": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SilverDestinyPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_SilverDestinyPlusPlus": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_SilverDestiny": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SilverSpoon": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SlamminPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Slammin": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_MosherCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Slayer trait active (at least 2 Slayer champions)"
+},
+"DA_19_MosherCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Slayer trait active (at least 2 Slayer champions)"
+},
+"DA_SliceOfLife": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SlightlyMagicRoll": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SmallGrabBag": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Augment19_Heartsteel_SmallSquad": {
+"rounds": [
+"2-1"
+],
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+},
+"DA_SoloLeveling": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SoloPlate": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SoulAwakening": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_SpeedyDoubleKill": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SpiritOfRedemption": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_SpreadingRootsPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_SpreadingRoots": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_Staffsmith": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_StaffSmith1": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_Augment19_Manager_StakeholderMeetingLate": {
+"rounds": [
+"4-2"
+],
+"need": "the Manager trait active (at least 2 Manager champions)"
+},
+"DA_Augment19_Manager_StakeholderMeeting": {
+"rounds": [
+"3-2"
+],
+"need": "the Manager trait active (at least 2 Manager champions)"
+},
+"DA_KDA19_StarPower": {
+"rounds": [
+"2-1"
+],
+"need": "the K/DA trait active (at least 3 K/DA champions)"
+},
+"DA_StatsOnStatsII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_StatsOnStats": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_DangerousDuetII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_DangerousDuetIII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_DangerousDuet": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_SubmitToThePit": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_SweetTreats": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_19_SwiftstrikerCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)"
+},
+"DA_19_SwiftstrikerCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)"
+},
+"DA_SwordOverflow": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Swordsmith": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_SwordSmith1": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_TacticiansKitchen": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_TankApprentice": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_TeamBuilding": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_TheDropGold": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_TheDrop": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_TheGoldenDragon": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_GoldenEgg": {
+"rounds": [
+"4-2"
+],
+"need": "your Tactician not being low on Health"
+},
+"DA_Heavenscale19_TheImmortalJourney": {
+"rounds": [
+"3-2"
+],
+"need": "the Gu Feng trait active (at least 2 Gu Feng champions)"
+},
+"DA_TheTower": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_TheTraitTreePlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_TheTraitTree": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_ThreeStepsAhead": {
+"rounds": [
+"4-2"
+],
+"need": "No requirement."
+},
+"DA_Annie19_HeroAugment": {
+"rounds": [
+"2-1"
+],
+"need": ""
+},
+"DA_TimeSkip": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_TonsOfStatsI": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_TonsOfStatsII": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_TradeSectorPlus": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_TradeSector": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_TraitLadder": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_19_TrueDamageCirclet": {
+"rounds": [
+"3-2"
+],
+"need": "the True Damage trait active (at least 3 True Damage champions)"
+},
+"DA_19_TrueDamageCrown": {
+"rounds": [
+"2-1"
+],
+"need": "the True Damage trait active (at least 3 True Damage champions)"
+},
+"DA_19_TrueDamagePrismaticTour": {
+"rounds": [
+"4-2"
+],
+"need": "the True Damage trait active (at least 3 True Damage champions)"
+},
+"DA_TwinGuardians": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Oceansong19_EconAugment": {
+"rounds": [
+"2-1"
+],
+"need": "the Beach Pop trait active (at least 3 Beach Pop champions)"
+},
+"DA_UpwardMobility": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_URF": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_UrfsGrabBag": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_VerticalityII": {
+"rounds": [
+"3-2"
+],
+"need": "at least 4 of your champions sharing one trait"
+},
+"DA_VerticalityIII": {
+"rounds": [
+"3-2"
+],
+"need": "at least 4 of your champions sharing one trait"
+},
+"DA_VerticalityI": {
+"rounds": [
+"3-2"
+],
+"need": "at least 4 of your champions sharing one trait"
+},
+"DA_WandOverflow": {
+"rounds": [
+"3-2"
+],
+"need": "No requirement."
+},
+"DA_Warpath": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_WeStickTogether": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_18_WeightTheWorth": {
+"rounds": [
+"3-2"
+],
+"need": "at least 7 copies of one champion in your possession"
+},
+"DA_WorldTour": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_WorththeWaitII": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_WorththeWait": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_WovenMagic": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+},
+"DA_YoungAndWildAndFree": {
+"rounds": [
+"2-1"
+],
+"need": "No requirement."
+}
+}

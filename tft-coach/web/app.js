@@ -104,15 +104,20 @@ const stateView = (s, team) => still(team, "กระดานของคุณ
   `<h3>ร้านค้า</h3><div class="row">${s.shop.map(u => u < 0 ? "<span class='chip'>ว่าง</span>" : chip(u) + "").join("")}</div><h3>ม้านั่งสำรอง</h3><div class="row">${s.units.filter(u => !u[2]).map(u => chip(u[0], u[1])).join("") || "ว่าง"}</div>${s.inv.length ? `<h3>ของที่ยังไม่ได้ใช้</h3><div class="row">${s.inv.map(i => `<span class="chip">${esc(info.items[i][0])}</span>`).join("")}</div>` : ""}<h3>คุณสมบัติที่ทำงานอยู่</h3><div class="tr">${traits(s.units.filter(u => u[2]))}</div>`;
 
 // ---------------------------------------------------------------- tab 2: practice
-const SPOTS = [[2, 1], [2, 5], [3, 1], [3, 2], [3, 5], [4, 1], [4, 2], [4, 5], [5, 1], [5, 5]]; let Q = null; const score = store.get("score", { n: 0, good: 0, loss: 0 });
+const SPOTS = [[2, 1], [2, 5], [3, 1], [3, 2], [3, 5], [4, 1], [4, 2], [4, 5], [5, 1], [5, 5]]; let Q = null, bank = []; const score = store.get("score", { n: 0, good: 0, loss: 0 });
 const showScore = () => $("score").textContent = score.n ? `ทำแล้ว ${score.n} ข้อ เลือกได้ดี ${score.good} ข้อ เสียอันดับเฉลี่ยข้อละ ${(score.loss / score.n).toFixed(2)}` : "เลือกทางที่คิดว่าจะจบอันดับดีที่สุด แล้วครูจะลองเล่นต่อจนจบเกมให้ดู";
 async function question() {
   job++; $("qnew").disabled = true; $("qres").innerHTML = ""; $("qai").innerHTML = ""; $("qopts").innerHTML = `<p class="wait">กำลังหาสถานการณ์…</p>`;
-  for (let z = 0; z < 12; z++) {
-    const [stage, round] = SPOTS[Math.floor(Math.random() * SPOTS.length)], args = { stage, round, n: 1, seed: 1 + Math.floor(Math.random() * 1e6) }; if (!await pool[0]("tables", args)) continue;
-    const seats = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - .5); let st, seat; for (const s of seats) { const x = await pool[0]("state", { t: 0, seat: s }); if (x.foes[s][0] > 0) { st = x; seat = s; break; } } const P = plansFor(st.level, st.xp, st.gold); if (P.length < 3) continue;
-    Q = { args, seat, st, P, team: await pool[0]("team", { t: 0, seat }), ai: await pool[0]("policy", { t: 0, seat }) }; break;
-  }
+  const load = async (args, seat) => {
+    if (!await pool[0]("tables", args)) return false; let st;
+    for (const s of seat == null ? [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - .5) : [seat]) { const x = await pool[0]("state", { t: 0, seat: s }); if (x.foes[s][0] > 0) { st = x; seat = s; break; } }
+    if (!st) return false; const P = plansFor(st.level, st.xp, st.gold); if (P.length < 3) return false;
+    Q = { args, seat, st, P, team: await pool[0]("team", { t: 0, seat }), ai: await pool[0]("policy", { t: 0, seat }) }; return true;
+  };
+  // Prepared positions where the choice matters; each is replayed from its seed. Falls back to a random one.
+  let ok = false; if (bank.length) { let k = store.get("bankpos", 0); for (let z = 0; z < 3 && !ok; z++) { const b = bank[k++ % bank.length]; ok = await load({ stage: b[0], round: b[1], n: 1, seed: b[2] }, b[3]); } store.set("bankpos", k % bank.length); }
+  for (let z = 0; z < 12 && !ok; z++) { const [stage, round] = SPOTS[Math.floor(Math.random() * SPOTS.length)]; ok = await load({ stage, round, n: 1, seed: 1 + Math.floor(Math.random() * 1e6) }); }
+  if (!ok) { $("qopts").innerHTML = "<p>หาสถานการณ์ไม่สำเร็จ กดข้อต่อไปอีกครั้ง</p>"; $("qnew").disabled = false; return; }
   $("qt").textContent = `รอบ ${Q.st.stage}-${Q.st.round} คุณจะทำอะไร`; $("qs").innerHTML = stateView(Q.st, Q.team); const f = Q.st.foes.map((x, i) => [...x, i]).filter(x => x[3] !== Q.seat && x[0] > 0).sort((a, b) => b[0] - a[0]);
   $("qf").innerHTML = `<h3>คู่แข่งที่เหลือ ${f.length} คน</h3>` + f.map(x => `<div class="foe"><span>เลือด ${x[0]}</span><div class="meter"><i style="width:${x[0]}%"></i></div><span>เลเวล ${x[1]}</span></div>`).join("");
   $("qopts").innerHTML = Q.P.map((p, i) => `<button data-i="${i}">${esc(p.name)}</button>`).join(""); [...$("qopts").children].forEach(b => b.onclick = () => answer(+b.dataset.i)); $("qnew").disabled = false;
@@ -165,6 +170,7 @@ for (const k of TABS) $("t-" + k).onclick = e => { e.preventDefault(); history.r
 addEventListener("keydown", e => { if (e.target.matches("input,select,button,a") || $("watch").hidden || !G) return; if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
 show(location.hash.slice(1)); showScore(); if (matchMedia("(prefers-reduced-motion:reduce)").matches) setPlay(false);
 boot().then(async () => {
+  try { bank = await (await fetch("bank.json")).json(); } catch { }
   uid = Object.fromEntries(info.units.map((u, i) => [u[0], i]).filter(([n, i]) => info.units[i][1] <= 5)); iid = Object.fromEntries(info.items.map((x, i) => [x[0], i])); $("names").innerHTML = Object.keys(uid).sort().map(n => `<option value="${esc(n)}">`).join(""); $("a-comp").innerHTML = '<option value="">เพิ่มของ</option>' + info.items.map(x => `<option>${esc(x[0])}</option>`).join("");
   P0.units = P0.units.filter(u => u[0] in uid); drawAsk(); $("sub").textContent = `AI ตัวนี้ฝึกเองด้วยการเล่นกับตัวเอง ตัดสินใจมาแล้ว ${(info.decisions / 1e6).toFixed(0)} ล้านครั้ง ในเกมจำลองเซ็ต 19`; $("main").classList.remove("load"); lessons().catch(() => $("l-body").innerHTML = "<p>โหลดบทเรียนไม่สำเร็จ ลองเปิดหน้านี้ใหม่</p>"); if (!$("practice").hidden) { seenQ = true; question(); } await newGame(store.get("seed", 7)); loop();
 }).catch(e => { $("sub").textContent = "เปิดตัวจำลองไม่สำเร็จ ลองเปิดหน้านี้ใหม่ในเบราว์เซอร์รุ่นล่าสุด"; console.error(e); });

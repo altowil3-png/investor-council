@@ -1,0 +1,1972 @@
+{
+"units": [
+{
+"id": "DA_Elise19",
+"name": "Elise",
+"cost": 1,
+"role": "APTank",
+"range": 1,
+"traits": [
+14,
+4
+],
+"ability": "Cocoon"
+},
+{
+"id": "DA_Gnar19",
+"name": "Gnar",
+"cost": 1,
+"role": "HSpecialist",
+"range": 4,
+"traits": [
+19,
+22
+],
+"ability": "Hard Rock"
+},
+{
+"id": "DA_Katarina19",
+"name": "Katarina",
+"cost": 1,
+"role": "APFighter",
+"range": 1,
+"traits": [
+24,
+17
+],
+"ability": "Blade Sonata"
+},
+{
+"id": "DA_Kayn19",
+"name": "Kayn",
+"cost": 1,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+11,
+17
+],
+"ability": "Shadow of the Night"
+},
+{
+"id": "DA_Kennen19",
+"name": "Kennen",
+"cost": 1,
+"role": "APTank",
+"range": 1,
+"traits": [
+23,
+3
+],
+"ability": "Electric Shock"
+},
+{
+"id": "DA_Kobuko19",
+"name": "Kobuko",
+"cost": 1,
+"role": "APTank",
+"range": 1,
+"traits": [
+10,
+4
+],
+"ability": "Pump It Up!"
+},
+{
+"id": "DA_Lillia19",
+"name": "Lillia",
+"cost": 1,
+"role": "APTank",
+"range": 1,
+"traits": [
+15,
+3
+],
+"ability": "We Love You K/DA"
+},
+{
+"id": "DA_Neeko19",
+"name": "Neeko",
+"cost": 1,
+"role": "APCaster",
+"range": 4,
+"traits": [
+15,
+8,
+20
+],
+"ability": "K/DA Fan Club"
+},
+{
+"id": "DA_Olaf19",
+"name": "Olaf",
+"cost": 1,
+"role": "ADTank",
+"range": 1,
+"traits": [
+19,
+6,
+9
+],
+"ability": "Ragnarok 'n' Roll"
+},
+{
+"id": "DA_Sett19",
+"name": "Sett",
+"cost": 1,
+"role": "ADTank",
+"range": 1,
+"traits": [
+11,
+4
+],
+"ability": "Live My Life"
+},
+{
+"id": "DA_Taric19",
+"name": "Taric",
+"cost": 1,
+"role": "APTank",
+"range": 1,
+"traits": [
+18,
+9
+],
+"ability": "Good Reverberations"
+},
+{
+"id": "DA_Varus19",
+"name": "Varus",
+"cost": 1,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+6,
+8
+],
+"ability": "One Thousand Arrows"
+},
+{
+"id": "DA_Yunara19",
+"name": "Yunara",
+"cost": 1,
+"role": "ADCarry",
+"range": 4,
+"traits": [
+14,
+21
+],
+"ability": "Cultivation of Teen Spirit"
+},
+{
+"id": "DA_Ziggs19",
+"name": "Ziggs",
+"cost": 1,
+"role": "APCarry",
+"range": 4,
+"traits": [
+10,
+0,
+21
+],
+"ability": "GlitterBOM3S"
+},
+{
+"id": "DA_Zoe19",
+"name": "Zoe",
+"cost": 1,
+"role": "APCaster",
+"range": 4,
+"traits": [
+18,
+0
+],
+"ability": "Paddle Ball"
+},
+{
+"id": "DA_Annie19",
+"name": "Annie",
+"cost": 2,
+"role": "APTank",
+"range": 1,
+"traits": [
+14,
+0,
+9
+],
+"ability": "We DID Start the Fire"
+},
+{
+"id": "DA_Ashe19",
+"name": "Ashe",
+"cost": 2,
+"role": "ADCarry",
+"range": 5,
+"traits": [
+18,
+21
+],
+"ability": "Feelin' Shot Shot Shot"
+},
+{
+"id": "DA_Camille19",
+"name": "Camille",
+"cost": 2,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+6,
+17
+],
+"ability": "Hookshot Through the Heart"
+},
+{
+"id": "DA_Ezreal19",
+"name": "Ezreal",
+"cost": 2,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+11,
+8
+],
+"ability": "Bite the Bullet"
+},
+{
+"id": "DA_Gragas19",
+"name": "Gragas",
+"cost": 2,
+"role": "APTank",
+"range": 1,
+"traits": [
+15,
+9
+],
+"ability": "Fan Clubbing"
+},
+{
+"id": "DA_Illaoi19",
+"name": "Illaoi",
+"cost": 2,
+"role": "APTank",
+"range": 1,
+"traits": [
+13,
+4
+],
+"ability": "Smash-Hit Royalties"
+},
+{
+"id": "DA_Jax19",
+"name": "Jax",
+"cost": 2,
+"role": "APFighter",
+"range": 1,
+"traits": [
+7,
+3,
+21
+],
+"ability": "Instant Crush"
+},
+{
+"id": "DA_Karthus19",
+"name": "Karthus",
+"cost": 2,
+"role": "APCaster",
+"range": 4,
+"traits": [
+19,
+0
+],
+"ability": "Requiem"
+},
+{
+"id": "DA_Lucian19",
+"name": "Lucian",
+"cost": 2,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+25,
+2,
+8
+],
+"ability": "Relentless Pursuit"
+},
+{
+"id": "DA_Lulu19",
+"name": "Lulu",
+"cost": 2,
+"role": "APCaster",
+"range": 4,
+"traits": [
+10,
+5
+],
+"ability": "Hype Girl"
+},
+{
+"id": "DA_Lux19",
+"name": "Lux",
+"cost": 2,
+"role": "APCaster",
+"range": 4,
+"traits": [
+14,
+20
+],
+"ability": "Lux Lux Beam!"
+},
+{
+"id": "DA_Nasus19",
+"name": "Nasus",
+"cost": 2,
+"role": "APTank",
+"range": 1,
+"traits": [
+24,
+3
+],
+"ability": "Patron of the Arts"
+},
+{
+"id": "DA_Qiyana19",
+"name": "Qiyana",
+"cost": 2,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+23,
+1
+],
+"ability": "Shuffled Playlist"
+},
+{
+"id": "DA_RenataGlasc19",
+"name": "Renata Glasc",
+"cost": 2,
+"role": "APCaster",
+"range": 4,
+"traits": [
+24,
+5
+],
+"ability": "Hostile Measures"
+},
+{
+"id": "DA_Renekton19",
+"name": "Renekton",
+"cost": 2,
+"role": "ADTank",
+"range": 1,
+"traits": [
+18,
+4
+],
+"ability": "Crocodile Rock"
+},
+{
+"id": "DA_Samira19",
+"name": "Samira",
+"cost": 2,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+24,
+1,
+22
+],
+"ability": "Bullets N' Roses"
+},
+{
+"id": "DA_Seraphine19_Indie",
+"name": "Seraphine",
+"cost": 2,
+"role": "APCaster",
+"range": 4,
+"traits": [
+37
+],
+"ability": "Livestream of Note"
+},
+{
+"id": "DA_Tristana19",
+"name": "Tristana",
+"cost": 2,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+10,
+2
+],
+"ability": "Head Banger"
+},
+{
+"id": "DA_Amumu19",
+"name": "Amumu",
+"cost": 3,
+"role": "APTank",
+"range": 1,
+"traits": [
+28
+],
+"ability": "So Sad and Lorn"
+},
+{
+"id": "DA_Bard19",
+"name": "Bard",
+"cost": 3,
+"role": "APCarry",
+"range": 4,
+"traits": [
+25,
+21
+],
+"ability": "Come Chime With Me"
+},
+{
+"id": "DA_Braum19",
+"name": "Braum",
+"cost": 3,
+"role": "APTank",
+"range": 1,
+"traits": [
+13,
+9
+],
+"ability": "Percussive Slam"
+},
+{
+"id": "DA_Briar19",
+"name": "Briar",
+"cost": 3,
+"role": "ADReaper",
+"range": 1,
+"traits": [
+14,
+17
+],
+"ability": "Snack Attack"
+},
+{
+"id": "DA_Draven19",
+"name": "Draven",
+"cost": 3,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+13,
+22
+],
+"ability": "You Spin Me Round (Like An Axe)"
+},
+{
+"id": "DA_Ekko19",
+"name": "Ekko",
+"cost": 3,
+"role": "APTank",
+"range": 1,
+"traits": [
+23,
+9,
+20
+],
+"ability": "Turn Back Time"
+},
+{
+"id": "DA_Evelynn19",
+"name": "Evelynn",
+"cost": 3,
+"role": "APFighter",
+"range": 1,
+"traits": [
+15,
+1
+],
+"ability": "Villainous"
+},
+{
+"id": "DA_Galio19",
+"name": "Galio",
+"cost": 3,
+"role": "APTank",
+"range": 1,
+"traits": [
+25,
+4
+],
+"ability": "Blow Up a Storm"
+},
+{
+"id": "DA_KSante19",
+"name": "K'Sante",
+"cost": 3,
+"role": "ADTank",
+"range": 1,
+"traits": [
+11,
+3
+],
+"ability": "In Your House!"
+},
+{
+"id": "DA_Kaisa19",
+"name": "Kai'Sa",
+"cost": 3,
+"role": "ADCarry",
+"range": 5,
+"traits": [
+15,
+22
+],
+"ability": "Make it Rain"
+},
+{
+"id": "DA_Malzahar19",
+"name": "Malzahar",
+"cost": 3,
+"role": "APCaster",
+"range": 4,
+"traits": [
+38,
+20
+],
+"ability": "Forbidden Cacophony"
+},
+{
+"id": "DA_Senna19",
+"name": "Senna",
+"cost": 3,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+23,
+2
+],
+"ability": "Reverberation Devastation"
+},
+{
+"id": "DA_Swain19",
+"name": "Swain",
+"cost": 3,
+"role": "APTank",
+"range": 1,
+"traits": [
+6,
+0,
+4
+],
+"ability": "A Cruel Devil's Thesis"
+},
+{
+"id": "DA_Syndra19",
+"name": "Syndra",
+"cost": 3,
+"role": "APCaster",
+"range": 4,
+"traits": [
+18,
+5
+],
+"ability": "Serve's Up"
+},
+{
+"id": "DA_Tibbers19",
+"name": "Tibbers",
+"cost": 3,
+"role": "ADTank",
+"range": 1,
+"traits": [
+14,
+3
+],
+"ability": "Girl's Best Friend"
+},
+{
+"id": "DA_Viego19",
+"name": "Viego",
+"cost": 3,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+19,
+5,
+17
+],
+"ability": "Singled Out"
+},
+{
+"id": "DA_19_Ahri",
+"name": "Ahri",
+"cost": 4,
+"role": "APCaster",
+"range": 4,
+"traits": [
+15,
+5
+],
+"ability": "Burn it Down"
+},
+{
+"id": "DA_Alistar19",
+"name": "Alistar",
+"cost": 4,
+"role": "APTank",
+"range": 1,
+"traits": [
+35
+],
+"ability": "Blue Cow Crying in the Rain"
+},
+{
+"id": "DA_Alune19",
+"name": "Alune",
+"cost": 4,
+"role": "APCaster",
+"range": 4,
+"traits": [
+11,
+16,
+20
+],
+"ability": "Spotlight"
+},
+{
+"id": "DA_Aurora19",
+"name": "Aurora",
+"cost": 4,
+"role": "APCaster",
+"range": 4,
+"traits": [
+14,
+1
+],
+"ability": "Between Worlds Apart"
+},
+{
+"id": "DA_Garen19",
+"name": "Garen",
+"cost": 4,
+"role": "ADTank",
+"range": 1,
+"traits": [
+27,
+5
+],
+"ability": "Sword of Truth"
+},
+{
+"id": "DA_Graves19",
+"name": "Graves",
+"cost": 4,
+"role": "ADFighter",
+"range": 2,
+"traits": [
+18,
+1
+],
+"ability": "Left Hand Free"
+},
+{
+"id": "DA_Jhin19",
+"name": "Jhin",
+"cost": 4,
+"role": "ADSpecialist",
+"range": 5,
+"traits": [
+24,
+8
+],
+"ability": "String Quartet"
+},
+{
+"id": "DA_Jinx19",
+"name": "Jinx",
+"cost": 4,
+"role": "ADCarry",
+"range": 4,
+"traits": [
+14,
+2
+],
+"ability": "Boom Boom POW POW"
+},
+{
+"id": "DA_Kayle19",
+"name": "Kayle",
+"cost": 4,
+"role": "APCarry",
+"range": 4,
+"traits": [
+19,
+21
+],
+"ability": "Stairway to Hell"
+},
+{
+"id": "DA_Leona19",
+"name": "Leona",
+"cost": 4,
+"role": "APTank",
+"range": 1,
+"traits": [
+15,
+3,
+16
+],
+"ability": "Coordinated Light Show"
+},
+{
+"id": "DA_Locke19",
+"name": "Locke",
+"cost": 4,
+"role": "APReaper",
+"range": 1,
+"traits": [
+6,
+21
+],
+"ability": "Pursue Sin (The Soul Nail Song)"
+},
+{
+"id": "DA_Mel19",
+"name": "Mel",
+"cost": 4,
+"role": "APCaster",
+"range": 4,
+"traits": [
+32,
+0
+],
+"ability": "Chain of Blues"
+},
+{
+"id": "DA_Shyvana19",
+"name": "Shyvana",
+"cost": 4,
+"role": "APTank",
+"range": 1,
+"traits": [
+14,
+4
+],
+"ability": "Dragon Force"
+},
+{
+"id": "DA_Thresh19",
+"name": "Thresh",
+"cost": 4,
+"role": "APTank",
+"range": 1,
+"traits": [
+24,
+4
+],
+"ability": "Dark Passage (Reprise)"
+},
+{
+"id": "DA_Vayne19",
+"name": "Vayne",
+"cost": 4,
+"role": "ADCarry",
+"range": 5,
+"traits": [
+6,
+22
+],
+"ability": "Darkest Hour"
+},
+{
+"id": "DA_Wukong19",
+"name": "Wukong",
+"cost": 4,
+"role": "ADTank",
+"range": 1,
+"traits": [
+12
+],
+"ability": "The Tricks of the Many Mythical Tricksters"
+},
+{
+"id": "DA_Xayah19",
+"name": "Xayah",
+"cost": 4,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+12,
+2
+],
+"ability": "Feathers Flying Like Leaves on the Wind"
+},
+{
+"id": "DA_Yasuo19",
+"name": "Yasuo",
+"cost": 4,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+23,
+17
+],
+"ability": "Last Breath"
+},
+{
+"id": "DA_Yone19",
+"name": "Yone",
+"cost": 4,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+11,
+17
+],
+"ability": "Two Sides"
+},
+{
+"id": "DA_Yorick19",
+"name": "Yorick",
+"cost": 4,
+"role": "APTank",
+"range": 1,
+"traits": [
+19,
+9
+],
+"ability": "Danse Macabre"
+},
+{
+"id": "DA_Yuumi19",
+"name": "Yuumi",
+"cost": 4,
+"role": "APCaster",
+"range": 4,
+"traits": [
+13,
+8
+],
+"ability": "Girl, Put Your Records On (Your Head)"
+},
+{
+"id": "DA_Zac19",
+"name": "Zac",
+"cost": 4,
+"role": "APTank",
+"range": 1,
+"traits": [
+18,
+9
+],
+"ability": "Cannonball!"
+},
+{
+"id": "DA_AkaliKDA19",
+"name": "Akali (K/DA)",
+"cost": 5,
+"role": "ADReaper",
+"range": 1,
+"traits": [
+15
+],
+"ability": "Sk8er Gurl"
+},
+{
+"id": "DA_Akali_TrueDamage19",
+"name": "Akali (True Damage)",
+"cost": 5,
+"role": "APFighter",
+"range": 1,
+"traits": [
+23,
+45
+],
+"ability": "Killin' Like Domino"
+},
+{
+"id": "DA_Aphelios19",
+"name": "Aphelios",
+"cost": 5,
+"role": "ADCarry",
+"range": 5,
+"traits": [
+11
+],
+"ability": "BANG BANG BANGERS"
+},
+{
+"id": "DA_DrMundo19",
+"name": "Dr. Mundo",
+"cost": 5,
+"role": "APTank",
+"range": 1,
+"traits": [
+34,
+16
+],
+"ability": "Big Business"
+},
+{
+"id": "DA_Gwen19",
+"name": "Gwen",
+"cost": 5,
+"role": "APFighter",
+"range": 2,
+"traits": [
+14,
+30
+],
+"ability": "Glimmer in the Night"
+},
+{
+"id": "DA_Janna19",
+"name": "Janna",
+"cost": 5,
+"role": "APCaster",
+"range": 4,
+"traits": [
+41,
+12,
+20
+],
+"ability": "Hymn of the Heaven's Gale"
+},
+{
+"id": "DA_LeeSin19",
+"name": "Lee Sin",
+"cost": 5,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+12
+],
+"ability": "Celestial Combo To Impress The Heavens"
+},
+{
+"id": "DA_MissFortune19",
+"name": "Miss Fortune",
+"cost": 5,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+42,
+2
+],
+"ability": "Pinball Wizard"
+},
+{
+"id": "DA_Mordekaiser19",
+"name": "Mordekaiser",
+"cost": 5,
+"role": "APFighter",
+"range": 1,
+"traits": [
+19
+],
+"ability": "Hand of Doom"
+},
+{
+"id": "DA_Nidalee19",
+"name": "Nidalee",
+"cost": 5,
+"role": "APFighter",
+"range": 6,
+"traits": [
+43,
+5
+],
+"ability": "Pounce Party/Dance of Life"
+},
+{
+"id": "DA_Nunu19",
+"name": "Nunu & Willump",
+"cost": 5,
+"role": "APSpecialist",
+"range": 1,
+"traits": [
+29,
+4
+],
+"ability": "It's the Time to Disco!"
+},
+{
+"id": "DA_Pyke19",
+"name": "Pyke",
+"cost": 5,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+6,
+1
+],
+"ability": "Execute Gon' Give it to Ya"
+},
+{
+"id": "DA_Rell19",
+"name": "Rell",
+"cost": 5,
+"role": "APTank",
+"range": 1,
+"traits": [
+32,
+31
+],
+"ability": "Rhythm Blaster / Metal Pony Club"
+},
+{
+"id": "DA_Taliyah19",
+"name": "Taliyah",
+"cost": 5,
+"role": "APCaster",
+"range": 4,
+"traits": [
+18,
+8
+],
+"ability": "Crowd Surfing"
+},
+{
+"id": "DA_Teemo19",
+"name": "Teemo",
+"cost": 5,
+"role": "APCaster",
+"range": 4,
+"traits": [
+10,
+36
+],
+"ability": "Going Viral"
+},
+{
+"id": "DA_TwistedFate19",
+"name": "Twisted Fate",
+"cost": 5,
+"role": "APCarry",
+"range": 4,
+"traits": [
+26,
+22
+],
+"ability": "Wildcard Cortado"
+},
+{
+"id": "DA_Vi19",
+"name": "Vi",
+"cost": 5,
+"role": "ADFighter",
+"range": 1,
+"traits": [
+7,
+9
+],
+"ability": "Drop the Beatdown"
+},
+{
+"id": "DA_Vladimir19",
+"name": "Vladimir",
+"cost": 5,
+"role": "APFighter",
+"range": 2,
+"traits": [
+24,
+0
+],
+"ability": "The Opera Phantom"
+},
+{
+"id": "DA_Zeri19",
+"name": "Zeri",
+"cost": 5,
+"role": "ADCaster",
+"range": 4,
+"traits": [
+33,
+21
+],
+"ability": "Lasers After Midnight"
+},
+{
+"id": "DA_BaronNashor19",
+"name": "Baron Nashor",
+"cost": 7,
+"role": "ADFighter",
+"range": 2,
+"traits": [
+44
+],
+"ability": "Assemble the Ensemble"
+},
+{
+"id": "DA_Rakan19",
+"name": "Rakan",
+"cost": 7,
+"role": "APReaper",
+"range": 2,
+"traits": [
+46,
+5
+],
+"ability": "Fly like a Peacock"
+},
+{
+"id": "DA_Smeech19",
+"name": "Smeech",
+"cost": 7,
+"role": "ADSpecialist",
+"range": 1,
+"traits": [
+25,
+17
+],
+"ability": "Upswing"
+},
+{
+"id": "DA_Sona19",
+"name": "Sona",
+"cost": 7,
+"role": "APSpecialist",
+"range": 10,
+"traits": [
+39,
+40
+],
+"ability": "feat. Sona"
+}
+],
+"traits": [
+{
+"id": "DA_Arcanist19",
+"name": "Arcanist",
+"tiers": [
+2,
+4,
+6
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Renegade19",
+"name": "Renegade",
+"tiers": [
+2,
+3,
+4,
+5
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Hitmaker19",
+"name": "Hitmaker",
+"tiers": [
+2,
+4
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Bodyguard19",
+"name": "Bodyguard",
+"tiers": [
+2,
+4,
+6
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Frontman19",
+"name": "Frontman",
+"tiers": [
+2,
+4,
+6
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Choreographer19",
+"name": "Choreographer",
+"tiers": [
+2,
+3,
+4,
+5
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_DemonVision19",
+"name": "Rock",
+"tiers": [
+3,
+4,
+5,
+7
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_EDM19",
+"name": "EDM",
+"tiers": [
+2
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Encore19",
+"name": "Encore",
+"tiers": [
+2,
+4
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Juggernaut19",
+"name": "Juggernaut",
+"tiers": [
+2,
+4,
+6
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_GlitterBomb19",
+"name": "Hyperpop",
+"tiers": [
+2,
+3,
+4,
+5
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Heartsteel19",
+"name": "Heartsteel",
+"tiers": [
+1,
+3,
+5,
+7
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Heavenscale19",
+"name": "Gu Feng",
+"tiers": [
+2,
+3,
+4
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Illbeats19",
+"name": "Illbeats",
+"tiers": [
+2,
+3,
+4
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_IonicSpark19",
+"name": "Ionic Spark",
+"tiers": [
+3,
+5,
+7,
+10
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_KDA19",
+"name": "K/DA",
+"tiers": [
+3,
+5,
+7,
+10,
+13,
+15
+],
+"stars": true,
+"unique": false
+},
+{
+"id": "DA_Manager19",
+"name": "Manager",
+"tiers": [
+2,
+3,
+4
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Mosher19",
+"name": "Slayer",
+"tiers": [
+2,
+4,
+6
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_OceanSong19",
+"name": "Beach Pop",
+"tiers": [
+3,
+5,
+7
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Pentakill19",
+"name": "Pentakill",
+"tiers": [
+3,
+5,
+7
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Prodigy19",
+"name": "Prodigy",
+"tiers": [
+2,
+3,
+4,
+5
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Swiftstriker19",
+"name": "Swiftstriker",
+"tiers": [
+2,
+3,
+4,
+5
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Trickshot19",
+"name": "Trickshot",
+"tiers": [
+2,
+3,
+4
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_TrueDamage19",
+"name": "True Damage",
+"tiers": [
+3,
+5
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Virtuosos19",
+"name": "Classical",
+"tiers": [
+2,
+4,
+6
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Jazz19",
+"name": "Jazz",
+"tiers": [
+2,
+3,
+4
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_TwistedFate19_UniqueTrait",
+"name": "Tango",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Garen19_UniqueTrait",
+"name": "Synthwave",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Amumu19_UniqueTrait",
+"name": "Emo",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Nunu19_UniqueTrait",
+"name": "Disco",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Gwen19_UniqueTrait",
+"name": "Melodic Heart",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Rell19_UniqueTrait",
+"name": "Beat Master",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_RnB19",
+"name": "R&B",
+"tiers": [
+1,
+2
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Zeri19_UniqueTrait",
+"name": "Goth",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_DrMundo19_UniqueTrait",
+"name": "Record Mogul",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Alistar19_UniqueTrait",
+"name": "Country",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Teemo19_UniqueTrait",
+"name": "Hype Man",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Seraphine19_IndieTrait",
+"name": "Indie",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Malzahar19_UniqueTrait",
+"name": "Composer",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Sona19_UniqueTrait",
+"name": "Producer",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Collab19",
+"name": "Collab",
+"tiers": [
+3,
+5
+],
+"stars": false,
+"unique": false
+},
+{
+"id": "DA_Janna19_UniqueTrait",
+"name": "Windblessed",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_MissFortune19_UniqueTrait",
+"name": "8-Bit",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Nidalee19_UniqueTrait",
+"name": "Mariachi",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_BaronNashor19_UniqueTrait",
+"name": "One Monster Band",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Akali_TrueDamage19_UniqueTrait",
+"name": "Freestyle",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+},
+{
+"id": "DA_Rakan19_UniqueTrait",
+"name": "Boy Band",
+"tiers": [
+1
+],
+"stars": false,
+"unique": true
+}
+],
+"items": [
+{
+"id": "BFSword",
+"name": "B.F. Sword",
+"comp": null
+},
+{
+"id": "NeedlesslyLargeRod",
+"name": "Needlessly Large Rod",
+"comp": null
+},
+{
+"id": "RecurveBow",
+"name": "Recurve Bow",
+"comp": null
+},
+{
+"id": "TearOfTheGoddess",
+"name": "Tear Of The Goddess",
+"comp": null
+},
+{
+"id": "ChainVest",
+"name": "Chain Vest",
+"comp": null
+},
+{
+"id": "NegatronCloak",
+"name": "Negatron Cloak",
+"comp": null
+},
+{
+"id": "GiantsBelt",
+"name": "Giant's Belt",
+"comp": null
+},
+{
+"id": "SparringGloves",
+"name": "Sparring Gloves",
+"comp": null
+},
+{
+"id": "RabadonsDeathcap",
+"name": "Rabadon's Deathcap",
+"comp": [
+1,
+1
+]
+},
+{
+"id": "ArchangelsStaff",
+"name": "Archangel's Staff",
+"comp": [
+1,
+3
+]
+},
+{
+"id": "WarmogsArmor",
+"name": "Warmog's Armor",
+"comp": [
+6,
+6
+]
+},
+{
+"id": "TitansResolve",
+"name": "Titan's Resolve",
+"comp": [
+2,
+4
+]
+},
+{
+"id": "Bloodthirster",
+"name": "Bloodthirster",
+"comp": [
+0,
+5
+]
+},
+{
+"id": "SpearOfShojin",
+"name": "Spear of Shojin",
+"comp": [
+3,
+0
+]
+},
+{
+"id": "SteraksGage",
+"name": "Sterak's Gage",
+"comp": [
+0,
+6
+]
+},
+{
+"id": "Morellonomicon",
+"name": "Morellonomicon",
+"comp": [
+6,
+1
+]
+},
+{
+"id": "SteadfastHeart",
+"name": "Steadfast Heart",
+"comp": [
+4,
+7
+]
+},
+{
+"id": "SpiritVisage",
+"name": "Spirit Visage",
+"comp": [
+6,
+3
+]
+},
+{
+"id": "LastWhisper",
+"name": "Last Whisper",
+"comp": [
+2,
+7
+]
+},
+{
+"id": "GuinsoosRageblade",
+"name": "Guinsoo's Rageblade",
+"comp": [
+2,
+1
+]
+},
+{
+"id": "Crownguard",
+"name": "Crownguard",
+"comp": [
+1,
+4
+]
+},
+{
+"id": "HandOfJustice",
+"name": "Hand Of Justice",
+"comp": [
+3,
+7
+]
+},
+{
+"id": "HextechGunblade",
+"name": "Hextech Gunblade",
+"comp": [
+0,
+1
+]
+},
+{
+"id": "InfinityEdge",
+"name": "Infinity Edge",
+"comp": [
+0,
+7
+]
+},
+{
+"id": "JeweledGauntlet",
+"name": "Jeweled Gauntlet",
+"comp": [
+7,
+1
+]
+},
+{
+"id": "Deathblade",
+"name": "Deathblade",
+"comp": [
+0,
+0
+]
+},
+{
+"id": "DragonsClaw",
+"name": "Dragon's Claw",
+"comp": [
+5,
+5
+]
+},
+{
+"id": "VoidStaff",
+"name": "Void Staff",
+"comp": [
+2,
+3
+]
+},
+{
+"id": "BlueBuff",
+"name": "Blue Buff",
+"comp": [
+3,
+3
+]
+},
+{
+"id": "ProtectorsVow",
+"name": "Protector's Vow",
+"comp": [
+4,
+3
+]
+},
+{
+"id": "BrambleVest",
+"name": "Bramble Vest",
+"comp": [
+4,
+4
+]
+},
+{
+"id": "KrakensFury",
+"name": "Kraken's Fury",
+"comp": [
+2,
+5
+]
+},
+{
+"id": "SunfireCape",
+"name": "Sunfire Cape",
+"comp": [
+4,
+6
+]
+},
+{
+"id": "Quicksilver",
+"name": "Quicksilver",
+"comp": [
+5,
+7
+]
+},
+{
+"id": "IonicSpark",
+"name": "Ionic Spark",
+"comp": [
+1,
+5
+]
+},
+{
+"id": "Evenshroud",
+"name": "Evenshroud",
+"comp": [
+5,
+6
+]
+},
+{
+"id": "GargoyleStoneplate",
+"name": "Gargoyle Stoneplate",
+"comp": [
+4,
+5
+]
+},
+{
+"id": "ThiefsGloves",
+"name": "Thief's Gloves",
+"comp": [
+7,
+7
+]
+},
+{
+"id": "AdaptiveHelm",
+"name": "Adaptive Helm",
+"comp": [
+3,
+5
+]
+},
+{
+"id": "EdgeOfNight",
+"name": "Edge of Night",
+"comp": [
+0,
+4
+]
+},
+{
+"id": "GiantSlayer",
+"name": "Giant Slayer",
+"comp": [
+2,
+0
+]
+},
+{
+"id": "StrikersFlail",
+"name": "Striker's Flail",
+"comp": [
+6,
+7
+]
+},
+{
+"id": "NashorsTooth",
+"name": "Nashor's Tooth",
+"comp": [
+2,
+6
+]
+},
+{
+"id": "RedBuff",
+"name": "Red Buff",
+"comp": [
+2,
+2
+]
+}
+],
+"locked": [
+47,
+39,
+46,
+51,
+57,
+63,
+66,
+70,
+56,
+62,
+73,
+79,
+71,
+72,
+82,
+64,
+76,
+77,
+88
+]
+}

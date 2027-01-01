@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ดู AI เล่น TFT</title>
+<meta name="claude:search" content="Replay of a full simulated Teamfight Tactics Set 19 game played by a self-taught AI. Step through every round to see what it bought, sold, rolled and levelled, then watch the fight on a hex board with units moving, attacking and casting. Dark teal arena with gold and coral accents, Thai text. Also known as a TFT game viewer or auto-battler replay.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#08262c;--deep:#051a1f;--panel:#0e363e;--line:#1f5059;--ink:#eef7f4;--dim:#a5c4c3;--us:#4fe0c6;--them:#ff7a59;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:600}h2{font-size:22px;font-weight:600}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+header{padding-block:22px 14px}header p{margin:6px 0 0;color:var(--dim);max-width:68ch}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.arena{background:var(--deep);border-radius:14px;padding:12px}
+.vs{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;padding:0 4px 6px}.vs b:first-child{color:var(--us)}.vs b:last-child{color:var(--them);text-align:right}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.u{transition:transform .19s linear,opacity .25s}.bar{transition:width .15s linear}
+text{font-family:"IBM Plex Sans Thai",sans-serif;fill:#fff;text-anchor:middle}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px}
+button{font:600 15px/1 Kanit,"IBM Plex Sans Thai",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:0 15px;cursor:pointer}
+button:hover{border-color:var(--us)}button.main{background:var(--us);color:#04221f;border-color:var(--us);min-width:96px}button[aria-pressed=true]{background:var(--gold);color:#2b1d00;border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range]{flex:1 1 150px;accent-color:var(--us);height:44px}
+.side{display:grid;gap:14px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.nums div{background:var(--panel);border-radius:10px;padding:8px 10px}.nums span{display:block;font-size:13px;color:var(--dim)}.nums .n{font-size:22px;font-weight:600}
+ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;max-height:400px;overflow:auto}
+li{display:flex;gap:9px;align-items:center;background:var(--panel);border-radius:8px;padding:6px 10px;font-size:15px}
+li i{font-style:normal;font-weight:600;flex:none;width:72px;color:var(--dim)}li.up{background:#4b3a0e}li.up em{color:var(--gold)}li em{font-style:normal;margin-left:auto;font-weight:600;text-align:right}
+.chip{display:inline-block;border-left:4px solid;padding-left:7px;font-weight:600}
+.tr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tr span{background:var(--panel);border-radius:7px;padding:3px 9px;font-size:14px}.tr b{color:var(--gold)}
+.sec{padding-block:26px 8px}
+.time{display:flex;gap:4px;overflow-x:auto;padding:10px 0 12px}
+.time button{flex:1 0 44px;min-height:112px;padding:0 0 7px;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px;font-size:13px;background:var(--deep);overflow:hidden}
+.time button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--gold)}
+.time u{display:block;text-decoration:none;background:var(--line)}.time .w u{background:var(--us)}.time .l u{background:var(--them)}
+.legend{font-size:14px;color:var(--dim);margin:4px 0 0}
+footer{margin-top:22px;background:var(--deep);padding-block:24px 34px}footer p{max-width:72ch;margin:8px 0 0;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.u,.bar{transition:none}}
+</style></head><body>
+<div class="wrap">
+<header><h1>ดู AI เล่น TFT</h1><p id="sub">กำลังโหลดเกม…</p></header>
+<main>
+<section class="arena" aria-label="กระดานต่อสู้">
+<div class="vs"><b id="usn">AI ตัวที่ชนะ</b><span id="res"></span><b id="thn"></b></div>
+<svg id="bd" viewBox="5 -36 780 740" role="img" aria-label="กระดานหกเหลี่ยม"></svg>
+<div class="ctl"><button id="prev" aria-label="รอบก่อนหน้า">‹ รอบก่อน</button><button id="play" class="main">หยุด</button><button id="next" aria-label="รอบถัดไป">รอบถัดไป ›</button><button id="spd" aria-pressed="false">เร็ว 2 เท่า</button><input id="seek" type="range" min="0" value="0" aria-label="เลื่อนเวลาในไฟต์"></div>
+</section>
+<section class="side">
+<div><h2 id="rt"></h2><div class="nums" id="nums" style="margin-top:8px"></div></div>
+<div><h3>สิ่งที่ AI ทำในรอบนี้</h3><ol id="acts"></ol></div>
+<div><h3>คุณสมบัติที่ทำงานอยู่</h3><div class="tr" id="tr"></div></div>
+</section>
+</main>
+<section class="sec"><h2>ทั้งเกม เลือกดูทีละรอบ</h2><p class="legend">ความสูงของแท่งคือเลือดผู้เล่นที่เหลือ สีเขียวคือชนะ สีส้มคือแพ้ สีเทาคือรอบมอนสเตอร์</p><div class="time" id="time"></div></section>
+</div>
+<footer><div class="wrap"><h2>อ่านผลอย่างไรให้ถูก</h2><p>ตัวละคร ค่าพลัง สกิล และไอเทมมาจากไฟล์เกมเซ็ต 19 แต่การต่อสู้เป็นแบบจำลองที่เขียนขึ้นใหม่ ไม่ใช่เกมจริง ยังไม่มีออกเมนต์ ตัวช่วยพิเศษ และตัวละครราคา 7 เหรียญ ส่วนการจัดตำแหน่งและการใส่ไอเทมตอนนี้ใช้กฎจากผลจำลอง AI ยังไม่ได้เลือกเอง</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),COST={1:"#9fb0b3",2:"#3fc46b",3:"#3f9bff",4:"#d65bff",5:"#ffb52e",7:"#ff5d73"},W=100,H=86.6,R=55;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let G,hd,cur=0,fr=0,play=true,fast=false,F=null,els=[],timer;
+const xy=c=>{const r=Math.floor(c/7),k=c%7;return[70+k*W+(r&1?W/2:0),640-r*H]};
+const hexp=(x,y,r)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-90);return(x+r*Math.cos(a)).toFixed(1)+","+(y+r*Math.sin(a)).toFixed(1)}).join(" ");
+const grid=()=>Array.from({length:56},(_,c)=>{const[x,y]=xy(c);return`<polygon points="${hexp(x,y,R)}" fill="${c<28?"#0f4049":"#3a2a2b"}" stroke="#051a1f" stroke-width="3"/>`}).join("");
+const short=n=>{n=n.replace(/ \(.*/,"").replace(" & Willump","");return n.length>9?n.split(" ")[0].slice(0,9):n};
+function decode(f){const b=atob(f.f),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return{a,T:f.shape[0],N:f.shape[1]}}
+function token(u,us,sum){const[n,c]=u?hd.units[u[0]]:["ตัวเสริม",1],col=COST[c]||"#aaa",st=u?u[1]:0;
+ return`<polygon points="${hexp(0,0,42)}" fill="${us?"#14665c":"#7c3322"}" stroke="${col}" stroke-width="6"/><text y="3" font-size="17" font-weight="600">${esc(short(n))}</text><text y="21" font-size="15" fill="#ffd166" style="fill:#ffd166">${"★".repeat(st)}</text>
+ <g class="sh" opacity="0"><polygon points="${hexp(0,0,49)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/></g><rect x="-34" y="-52" width="68" height="9" rx="3" fill="#031114"/><rect class="bar hp" x="-33" y="-51" width="66" height="7" rx="2" fill="${us?"#4fe0c6":"#ff7a59"}"/><rect x="-34" y="-42" width="68" height="5" rx="2" fill="#031114"/><rect class="bar mp" x="-33" y="-41" width="0" height="3" fill="#69b7ff"/>
+ ${[0,1,2].filter(k=>u&&u[3+k]>=0).map((k,i)=>`<rect x="${-22+i*16}" y="29" width="13" height="13" rx="3" fill="#ffd166" stroke="#051a1f" stroke-width="2"><title>${esc(hd.items[u[3+k]])}</title></rect>`).join("")}<text class="sp" y="-60" font-size="17" font-weight="600" style="fill:#ffd166" opacity="0">${u?esc(hd.units[u[0]][3]):""}</text>`}
+function setup(){const r=G[cur],f=r.fight;els=[];fr=0;let h=grid()+'<g id="fx"></g>';
+ if(f){F=decode(f);const list=[...f.teams[0].map(u=>[u,1]),...f.teams[1].map(u=>[u,0])];for(let i=0;i<F.N;i++){const q=list[i]||[null,1];h+=`<g class="u" data-i="${i}" opacity="0">${token(q[0],q[1])}</g>`}}
+ else{F=null;h+=`<text x="400" y="345" font-size="28">รอบมอนสเตอร์ รับของและเงินอย่างเดียว</text>`}
+ $("bd").innerHTML=h;els=[...$("bd").querySelectorAll(".u")];$("seek").max=F?F.T-1:0;
+ $("thn").textContent=f?"ผู้เล่น "+(f.opp+1)+(f.ghost?" (ร่างสำเนา)":""):"มอนสเตอร์";$("usn").textContent="AI ผู้เล่น "+(hd.hero+1);draw();side()}
+function draw(){if(!F){$("res").textContent="";return}const{a,N}=F,o=fr*N*6,p=(fr?fr-1:0)*N*6,fx=[];
+ for(let i=0;i<N;i++){const k=o+i*6,c=a[k]-2,e=els[i];if(c<0){e.setAttribute("opacity",0);e.style.opacity=0;continue}
+  const[x,y]=xy(c);e.style.opacity=1;e.setAttribute("opacity",1);e.style.transform=`translate(${x}px,${y}px)`;e.querySelector(".hp").setAttribute("width",.66*a[k+1]);e.querySelector(".mp").setAttribute("width",.66*a[k+2]);
+  const fl=a[k+3];e.querySelector(".sh").setAttribute("opacity",fl&2?.9:0);const sp=e.querySelector(".sp");sp.setAttribute("opacity",fl&1?1:0);sp.style.textAnchor=x<180?"start":x>620?"end":"middle";sp.setAttribute("x",x<180?-36:x>620?36:0);e.querySelector("polygon").setAttribute("fill-opacity",fl&4?.35:1);
+  const t=a[k+4]-1;if(t>=0&&(a[k+5]!==a[p+i*6+5]||fl&1)){const tc=a[o+t*6]-2;if(tc>=0){const[X,Y]=xy(tc);fx.push(`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${fl&1?"#ffd166":"#fff"}" stroke-width="${fl&1?7:3}" stroke-opacity="${fl&1?.75:.5}" stroke-linecap="round"/>`)}}}
+ $("fx").innerHTML=fx.join("");$("seek").value=fr;const f=G[cur].fight,end=fr>=F.T-1;$("res").textContent=end?(f.win===1?"ชนะ":f.win===0?"แพ้":"เสมอ"):(fr*.2).toFixed(0)+" วินาที"}
+const chip=u=>`<span class="chip" style="border-color:${COST[hd.units[u][1]]}">${esc(hd.units[u][0])}</span>`;
+function side(){const r=G[cur];$("rt").textContent="รอบ "+r.r;
+ $("nums").innerHTML=[["เงินเริ่มรอบ",r.gold],["เงินที่เก็บไว้",r.end??r.gold],["เลเวล",r.lvl2&&r.lvl2!==r.lvl?r.lvl+" → "+r.lvl2:r.lvl],["เลือด",r.hp2!==r.hp?r.hp+" → "+Math.max(0,r.hp2):r.hp]].map(([a,b])=>`<div><span>${a}</span><span class="n" style="color:var(--ink)">${b}</span></div>`).join("");
+ const L=[];for(const a of r.a){const q=L[L.length-1];if(a[0]==="roll"){if(q&&q.k==="roll")q.n++;else L.push({k:"roll",n:1})}else if(a[0]==="xp"){if(q&&q.k==="xp"){q.n++;q.l=a[1]}else L.push({k:"xp",n:1,l:a[1]})}else if(a[0]==="buy"&&q&&q.k==="buy"&&q.u===a[1]&&!q.up){q.n++;q.up=a[3];q.s=a[2]}else L.push({k:a[0],u:a[1],s:a[2],up:a[0]==="buy"?a[3]:0,n:1})}
+ $("acts").innerHTML=L.length?L.map(x=>x.k==="roll"?`<li><i>สุ่มร้าน</i>${x.n} ครั้ง<em>−${x.n*2} เงิน</em></li>`:x.k==="xp"?`<li><i>ซื้อเลเวล</i>${x.n} ครั้ง<em>เลเวล ${x.l}</em></li>`:x.k==="buy"?`<li class="${x.up?"up":""}"><i>ซื้อ</i>${chip(x.u)}${x.n>1?" "+x.n+" ใบ":""}<em>${x.up?"รวมเป็น "+"★".repeat(x.s):""}</em></li>`:`<li><i>ขาย</i>${chip(x.u)} ${"★".repeat(x.s)}</li>`).join(""):"<li>ไม่ซื้ออะไร เก็บเงินไว้กินดอกเบี้ย</li>";
+ const c={};if(r.fight){const seen=new Map;for(const u of r.fight.teams[0])seen.set(u[0],Math.max(seen.get(u[0])||0,u[1]));for(const[u,s]of seen)for(const t of hd.units[u][4])c[t]=(c[t]||0)+(hd.traits[t][2]?s:1)}
+ const on=Object.entries(c).map(([t,n])=>[hd.traits[t][0],n,hd.traits[t][1].filter(x=>n>=x).pop()]).filter(x=>x[2]&&!(x[2]===1)).sort((a,b)=>b[1]-a[1]);$("tr").innerHTML=on.length?on.map(x=>`<span><b>${x[1]}</b> ${esc(x[0])}</span>`).join(""):"<span>ยังไม่มี</span>";
+ [...$("time").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));const b=$("time").children[cur];if(b){const t=$("time");t.scrollLeft=b.offsetLeft-t.offsetLeft-t.clientWidth/2+22}}
+const go=i=>{cur=Math.max(0,Math.min(G.length-1,i));setup()};
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{if(play&&G){if(F&&fr<F.T-1){fr++;draw()}else if(F&&fr>=F.T-1){F.w=(F.w||0)+1;if(F.w>9&&cur<G.length-1)go(nextFight())}else if(!F&&cur<G.length-1)go(nextFight())}loop()},fast?100:200)}
+const nextFight=()=>{const k=G.findIndex((r,i)=>i>cur&&r.fight);return k<0?G.length-1:k};
+$("play").onclick=()=>{play=!play;$("play").textContent=play?"หยุด":"เล่น";if(play&&F&&fr>=F.T-1)fr=0};
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);$("spd").onclick=()=>{fast=!fast;$("spd").setAttribute("aria-pressed",fast)};$("seek").oninput=e=>{fr=+e.target.value;play=false;$("play").textContent="เล่น";draw()};
+addEventListener("keydown",e=>{if(e.target.matches("input"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+fetch("game.json").then(r=>r.json()).then(d=>{hd=d[0];G=d.slice(1);
+ $("sub").textContent=hd.label;$("time").innerHTML=G.map(r=>`<button class="${r.fight?(r.fight.win===1?"w":"l"):""}" aria-label="รอบ ${r.r}"><u style="height:${Math.max(2,.78*r.hp)}px"></u>${r.r}</button>`).join("");[...$("time").children].forEach((b,i)=>b.onclick=()=>go(i));
+ const s=G.findIndex(r=>r.r==="3-2"&&r.fight);go(s<0?nextFight():s);if(matchMedia("(prefers-reduced-motion:reduce)").matches){play=false;$("play").textContent="เล่น"}loop()}).catch(()=>{$("sub").textContent="โหลดเกมไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง"});
+}
+</script></body></html>

@@ -1,0 +1,117 @@
+"""Python access to the C++ simulator."""
+import ctypes as C
+import os
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEATS, SIDE, SHOP, OWN = 8, 16, 5, 20
+A_END, A_ROLL, A_XP, A_BUY0, A_SELL0 = 0, 1, 2, 3, 8
+INFO = ["stage", "round", "level", "gold", "hp", "streak", "xp", "alive", "rolls", "strength", "over", "place"]
+L = C.CDLL(os.environ.get("TFT_LIB", os.path.join(ROOT, "build", "libtft.so")))
+P = C.c_void_p
+L.tft_error.restype = C.c_char_p
+L.tft_load.restype = P; L.tft_load.argtypes = [C.c_char_p]
+L.env_new.restype = P; L.env_new.argtypes = [P, C.c_int, C.c_uint64]
+L.env_fights.restype = C.c_long
+L.tft_fights.argtypes = [P, P, P, C.c_int, C.c_uint64, P, P, P, P]; L.tft_tiers.argtypes = [P, P, C.c_int, P]
+L.tft_replay.argtypes = [P, P, C.c_uint64, P, C.c_int, P]
+L.tft_dims.argtypes = [P, P]; L.tft_set_ratings.argtypes = [P, P, P, P]
+L.env_obs.argtypes = [P] * 6; L.env_step.argtypes = [P] * 6 + [C.c_int]
+L.env_info.argtypes = [P, P]; L.env_free.argtypes = [P]; L.env_fights.argtypes = [P]
+L.env_units.argtypes = [P, C.c_int, C.c_int, P]; L.env_shop.argtypes = [P, C.c_int, C.c_int, P]
+L.env_copy.argtypes = [P, C.c_int, P, C.c_int, C.c_uint64]
+L.env_set_seat.argtypes = [P] + [C.c_int] * 7 + [P, C.c_int, P, C.c_int, P]
+
+
+L.env_trace.argtypes = [P, C.c_int]; L.env_trace_get.argtypes = [P, C.c_int, P, P, P, C.c_int]; L.env_inv.argtypes = [P, C.c_int, C.c_int, P]
+
+
+def ptr(a):
+    return None if a is None else a.ctypes.data_as(P)
+
+
+class Set:
+    def __init__(self, path):
+        self.h = L.tft_load(str(path).encode())
+        if not self.h:
+            raise RuntimeError(L.tft_error().decode())
+        d = np.zeros(8, np.int32); L.tft_dims(self.h, ptr(d))
+        self.U, self.T, self.I, self.ncomp, self.D, self.A, self.K, self.F = map(int, d)
+
+    def ratings(self, unit=None, trait=None, item=None):
+        c = lambda a: None if a is None else np.ascontiguousarray(a, np.float32)
+        u, t, i = c(unit), c(trait), c(item)
+        L.tft_set_ratings(self.h, ptr(u), ptr(t), ptr(i))
+
+    def tiers(self, teams):
+        t = np.ascontiguousarray(teams, np.int32); o = np.zeros((len(t), self.T), np.int32); L.tft_tiers(self.h, ptr(t), len(t), ptr(o)); return o
+
+    def fights(self, teams, seed=1, meta=None):
+        t = np.ascontiguousarray(teams, np.int32); m = len(t); meta = None if meta is None else np.ascontiguousarray(meta, np.int32)
+        w, s, d, tm = np.zeros(m, np.int32), np.zeros((m, 2), np.float32), np.zeros((m, 2, SIDE), np.float32), np.zeros(m, np.float32)
+        L.tft_fights(self.h, ptr(t), ptr(meta), m, seed, ptr(w), ptr(s), ptr(d), ptr(tm))
+        return w, s, d, tm
+
+    def replay(self, pair, seed=1, maxf=400):
+        t = np.ascontiguousarray(pair, np.int32); f = np.zeros((maxf, 1 + 32 * 4), np.float32); w = np.zeros(1, np.int32)
+        n = L.tft_replay(self.h, ptr(t), seed, ptr(f), maxf, ptr(w))
+        return f[:n], int(w[0])
+
+
+def team(units):
+    """units: list of (def, star, cell, [items]); cell -1 = automatic placement."""
+    t = np.full((SIDE, 6), -1, np.int32)
+    for i, (d, s, c, *it) in enumerate(units[:SIDE]):
+        t[i, :3] = d, s, c
+        for k, q in enumerate((it[0] if it else [])[:3]):
+            t[i, 3 + k] = q
+    return t
+
+
+class Env:
+    def __init__(self, st, n, seed=0):
+        self.S, self.n, self.N = st, n, n * SEATS
+        self.h = L.env_new(st.h, n, seed)
+        N = self.N
+        self.obs = np.zeros((N, st.D), np.float32); self.ids = np.zeros((N, st.K), np.int32)
+        self.sf = np.zeros((N, st.K, st.F), np.float32); self.mask = np.zeros((N, st.A), np.uint8)
+        self.active = np.zeros(N, np.uint8); self.rew = np.zeros(N, np.float32)
+        self.done = np.zeros(N, np.uint8); self.place = np.zeros(N, np.int32)
+
+    def __del__(self):
+        if getattr(self, "h", None):
+            L.env_free(self.h); self.h = None
+
+    def observe(self):
+        L.env_obs(self.h, ptr(self.obs), ptr(self.ids), ptr(self.sf), ptr(self.mask), ptr(self.active))
+        return self.active.astype(bool)
+
+    def step(self, a, kind=None, autoreset=True):
+        a = np.ascontiguousarray(a, np.int32)
+        k = None if kind is None else np.ascontiguousarray(kind, np.int32)
+        L.env_step(self.h, ptr(a), ptr(k), ptr(self.rew), ptr(self.done), ptr(self.place), int(autoreset))
+
+    def info(self):
+        o = np.zeros((self.N, 12), np.int32); L.env_info(self.h, ptr(o)); return o
+
+    def units(self, g, s):
+        o = np.zeros((OWN, 6), np.int32); n = L.env_units(self.h, g, s, ptr(o)); return o[:n]
+
+    def shop(self, g, s):
+        o = np.zeros(SHOP, np.int32); L.env_shop(self.h, g, s, ptr(o)); return o
+
+    def fights(self):
+        return L.env_fights(self.h)
+
+    def inv(self, g, s):
+        o = np.zeros(16, np.int32); n = L.env_inv(self.h, g, s, ptr(o)); return o[:n]
+
+    def trace(self, g=0):
+        L.env_trace(self.h, g)
+
+    def traced(self, k, maxf=260):
+        h, t, f = np.zeros(8, np.int32), np.zeros((2, SIDE, 6), np.int32), np.zeros((maxf, 1 + 32 * 8), np.float32)
+        n = L.env_trace_get(self.h, k, ptr(h), ptr(t), ptr(f), maxf); return h, t, f[:n]
+
+    def trace_count(self):
+        return L.env_trace_count()

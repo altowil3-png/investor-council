@@ -77,7 +77,7 @@ def main():
                 buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), e.mask[i].copy()))
             if len(j): a[j] = act(old, e, j)[0]
             d = np.nonzero(on & (kind == 0) & GL.due(e, e.info()))[0]; new = GL.choose(net, e, d, rng, 0.06, 0.3) if len(d) else None
-            e.step(a, kind); R[t], Dn[t] = e.rew, e.done == 1; games += int(e.done.sum()) // 8; pl += list(e.place[(e.done == 1) & learn])
+            e.step(a, kind); R[t], Dn[t] = e.rew, e.done == 1; games += float(e.done.sum()) / 8; pl += list(e.place[(e.done == 1) & learn])
             if new is not None: new[e.done == 1] = -2; e.set_goal(new)
         # Value of each seat's next decision; seats waiting for others are bridged over.
         on = e.observe(); i = np.nonzero(on & learn)[0]; boot = np.zeros(N, np.float32); known = np.zeros(N, bool)
@@ -104,7 +104,7 @@ def main():
             if kl / nb > 0.03: break
         it += 1; ev = 1 - ((ret - v0).var() / ret.var()).item()
         if it % 25 == 0: past.append(copy.deepcopy(net.state_dict())); past = past[:1] + past[1:][-19:]
-        now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), games=games, saver=round(sv, 2), goal=round(gw, 3), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / nb, 4))
+        now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), games=round(games), saver=round(sv, 2), goal=round(gw, 3), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / nb, 4))
         if now - last_eval > EVERY:
             last_eval = now
             L.tft_tune(0, gw)

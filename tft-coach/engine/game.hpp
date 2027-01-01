@@ -9,7 +9,7 @@ namespace tft {
 
 constexpr int SEATS = 8, MAX_OWN = 20, MAX_INV = 16, SHOP = 5;
 enum Act { A_END, A_ROLL, A_XP, A_BUY0, A_SELL0 = A_BUY0 + SHOP, N_ACT = A_SELL0 + MAX_OWN };
-constexpr int MAX_ACTS = 60;      // per round, per player
+constexpr int MAX_ACTS = 100;      // per round, per player
 
 struct Rules {
   float odds[11][5];
@@ -219,6 +219,7 @@ class Game {
     Player &p = P[s];
     if (!legal(s, a)) a = A_END;
     p.acts++;
+    if (a != A_END) p.rew -= 0.0003f;      // discourages buying and selling the same unit back and forth
     if (a == A_END) p.ended = true;
     else if (a == A_ROLL) { p.gold -= 2; p.rolls++; rollShop(p); }
     else if (a == A_XP) { p.gold -= 4; addXp(p, 4); }

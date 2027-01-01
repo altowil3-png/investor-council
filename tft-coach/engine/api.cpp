@@ -6,7 +6,7 @@ using namespace tft;
 // Replaces a seat with a described position; used by the coach.
 static void setSeat(Game &g, int seat, int hp, int gold, int level, int xp, int streak, const int32_t *un, int n, const int32_t *inv, int ni, const int32_t *shop, const int32_t *augs, int na) {
   const FullSet &S = *g.S; Player &p = g.P[seat]; g.clearShop(p); while (p.no) g.drop(p, 0, false);
-  p.hp = hp; p.gold = gold; p.level = level; p.xp = xp; p.streak = streak; p.ni = p.acts = p.rolls = 0; p.ended = false; p.alive = true; p.na = 0; p.teamPlus = 0; p.phase = PH_PLAN; p.hold = -1;
+  p.hp = hp; p.gold = gold; p.level = level; p.xp = xp; p.streak = streak; p.ni = p.acts = p.rolls = 0; p.ended = false; p.alive = true; p.na = 0; p.teamPlus = 0; p.phase = PH_PLAN; p.hold = -1; p.nw = p.mix = 0;
   for (int i = 0; i < n && p.no < MAX_OWN - 1; i++) { Own &o = p.own[p.no++]; o.def = (int16_t)un[i * 5]; o.star = (int8_t)un[i * 5 + 1]; o.board = 0; for (int k = 0; k < 3; k++) o.it[k] = (int16_t)un[i * 5 + 2 + k]; g.pool[o.def] -= gold3(o.star); int l = S.lockOf[o.def]; if (l >= 0) p.open |= 1ull << l; }
   for (int i = 0; i < ni && p.ni < MAX_INV; i++) p.inv[p.ni++] = (int16_t)inv[i]; for (int i = 0; i < na && p.na < MAX_AUG; i++) { int k = p.na++; p.augs[k] = (int16_t)augs[i]; p.memo[k] = -1; p.tally[k] = 0; for (size_t z = 0; z < S.augs[augs[i]].ops.size() && z < MAX_OPS; z++) p.left[k][z] = (int8_t)std::min(120, S.augs[augs[i]].ops[z].arg); }
   if (shop) for (int i = 0; i < SHOP; i++) { p.shop[i] = (int16_t)shop[i]; if (shop[i] >= 0) g.pool[shop[i]]--; } else g.rollShop(p); g.arrange(p);

@@ -14,12 +14,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATS = ["HP", "HP_PCT", "AD", "AP", "AS", "ARMOR", "MR", "CRIT", "CRITDMG", "MANA0", "REGEN", "DR", "AMP", "VAMP", "RANGE", "PRECISION", "SHIELD_PCT", "MANA_ATK", "AD_MULT", "AP_MULT", "HEALPOWER"]
 ST = {k: i for i, k in enumerate(STATS)}
 PROCS = ["NONE", "ARCHANGEL", "TITANS", "BT", "STERAKS", "BURN", "STEADFAST", "VISAGE", "LW", "RAGEBLADE", "CROWNGUARD", "HOJ", "GUNBLADE", "DCLAW", "VOID", "PROTECTOR", "BRAMBLE", "KRAKEN", "SUNFIRE", "QSS", "IONIC", "EVENSHROUD", "GARGOYLE", "THIEF", "HELM", "EDGE", "GSLAYER", "STRIKER", "NASHOR",
-         "DEATHS", "MITTENS", "RFC", "MOGUL", "COLLECTOR", "GAMBLER", "HORIZON", "LICH", "INDOM", "DAWNCORE", "FLICKER", "CREST", "LUDEN", "FISHBONES", "SEEKER", "STATIKK", "WITSEND", "ZHONYA", "SILVERMERE", "HYDRA", "TALISMAN", "HULL", "BLIGHT", "CAPPA", "VOIDG", "DAWN", "DUSK", "PACT", "HATCHET", "ZEKE", "RANDUIN", "CHALICE", "ZZROT", "IDOL", "MANAZANE", "EMB_FRONT", "EMB_SWIFT", "EMB_SLAYER", "EMB_RENEGADE", "EMB_JUGG", "EMB_CHOREO", "EMB_BODY", "EMB_CLASSIC", "EMB_ARCANIST"]
+         "DEATHS", "MITTENS", "RFC", "MOGUL", "COLLECTOR", "GAMBLER", "HORIZON", "LICH", "INDOM", "DAWNCORE", "FLICKER", "CREST", "LUDEN", "FISHBONES", "SEEKER", "STATIKK", "WITSEND", "ZHONYA", "SILVERMERE", "HYDRA", "TALISMAN", "HULL", "BLIGHT", "CAPPA", "VOIDG", "DAWN", "DUSK", "PACT", "HATCHET", "ZEKE", "RANDUIN", "CHALICE", "ZZROT", "IDOL", "MANAZANE", "EMB_FRONT", "EMB_SWIFT", "EMB_SLAYER", "EMB_RENEGADE", "EMB_JUGG", "EMB_CHOREO", "EMB_BODY", "EMB_CLASSIC", "EMB_ARCANIST", "EMB_HEART", "EMB_MANAGER", "EMB_PRODIGY"]
 PR = {k: i for i, k in enumerate(PROCS)}
 ROLE = {"Tank": 0, "Fighter": 1, "Reaper": 2, "Carry": 3, "Caster": 4, "Specialist": 5}
 
-# Rules. Odds match the drop table in the game's map file (patch 16.24). Copies, XP, income,
-# streaks and player damage are from Set 19 community tables (checked January 2027).
+# Rules. Odds, streak gold and player damage match the game's map file (patch 16.24). Copies, XP and
+# income are from Set 19 community tables (checked January 2027).
 RULES = """ODDS 100 0 0 0 0 100 0 0 0 0 75 25 0 0 0 55 30 15 0 0 45 33 20 2 0 30 40 25 5 0 19 30 40 10 1 15 20 32 30 3 10 17 25 33 15 5 10 20 40 25
 COPIES 30 25 18 10 9
 XP 2 2 6 10 20 36 60 68 68 9999
@@ -62,7 +62,7 @@ ITEMS = {   # stats as (stat, field), then effect and the fields it reads; fit 0
     "Bloodthirster": ([("AD", "BaseAD"), ("AP", "BaseAP"), ("MR", "BaseMagicResist"), ("VAMP", "BaseOmnivamp")], "BT", ["ShieldMaxHealthRatio", "ThresholdMaxHealthRatio", "AdditionalOmnivamp"], 3),
     "SpearOfShojin": ([("AD", "AttackDamage"), ("AP", "AbilityPower"), ("REGEN", "ManaPerSecond"), ("MANA_ATK", "ManaPerAttack")], None, [], 1),
     "SteraksGage": ([("AD", "BaseAD"), ("HP", "BaseHealth")], "STERAKS", ["ShieldMaxHealthRatio", "MaxHealthProcThreshold", "Duration"], 3),
-    "Morellonomicon": ([("AP", "BaseAP"), ("HP", "BaseHealth"), ("REGEN", "BaseManaRegen")], "BURN", ["BurnAndWoundDuration"], 1),
+    "Morellonomicon": ([("AP", "BaseAP"), ("HP", "BaseHealth"), ("REGEN", "BaseManaRegen")], "BURN", ["BurnAndWoundDuration", ("BurnPercent", .01)], 1),
     "SteadfastHeart": ([("ARMOR", "Base_Armor"), ("CRIT", "Base_CritChance"), ("HP", "Base_Health")], "STEADFAST", [("HighHealthIncomingDmgMod", .01), ("LowHealthIncDmgMod", .01)], 2),
     "SpiritVisage": ([("HP", "BaseHealth"), ("REGEN", "BaseManaRegen")], "VISAGE", [("MissingHealthRegen", .01)], 2),
     "LastWhisper": ([("AD", "AttackDamage"), ("AS", "AttackSpeedMinusOne"), ("CRIT", "CritChance")], "LW", [("SunderPercent", .01), "SunderDuration"], 0),
@@ -77,12 +77,12 @@ ITEMS = {   # stats as (stat, field), then effect and the fields it reads; fit 0
     "VoidStaff": ([("AP", "Base_AP"), ("AS", "Base_AttackSpeedMinusOne"), ("REGEN", "Base_ManaPerSecond")], "VOID", [("ShredPercent", .01), "ShredDuration"], 1),
     "BlueBuff": ([("AD", "Base_AD"), ("AP", "Base_AP"), ("REGEN", "ManaRegen"), ("MANA0", "StartingMana")], None, [], 1),
     "ProtectorsVow": ([("ARMOR", "Armor"), ("MR", "MR"), ("REGEN", "ManaRegen"), ("MANA0", "StartingMana")], "PROTECTOR", ["ProcShield%MaxHealth", "Proc%HealthThreshold", "ProcGainMana"], 2),
-    "BrambleVest": ([("ARMOR", "ArmorBase"), ("HP_PCT", "MaxHealthMultiplierMinusOne")], "BRAMBLE", ["MagicDamageWhenHit", "Cooldown"], 2),
+    "BrambleVest": ([("ARMOR", "ArmorBase"), ("HP_PCT", "MaxHealthMultiplierMinusOne")], "BRAMBLE", ["MagicDamageWhenHit", "Cooldown", "AADamageReductionInverted"], 2),
     "KrakensFury": ([("AD", "Base_AD"), ("AS", "Base_ASMinusOne"), ("MR", "Base_MR")], "KRAKEN", [("ADCounter", .01), "Bonus_AS", "MaxStacks"], 0),
-    "SunfireCape": ([("ARMOR", "Armor"), ("HP", "MaxHealth"), ("HP_PCT", "MaxHealthMultiplierMinusOne")], "SUNFIRE", ["BurnWoundDuration", "BurnWoundFrequency"], 2),
+    "SunfireCape": ([("ARMOR", "Armor"), ("HP", "MaxHealth"), ("HP_PCT", "MaxHealthMultiplierMinusOne")], "SUNFIRE", ["BurnWoundDuration", "BurnWoundFrequency", ("BurnPercent", .01)], 2),
     "Quicksilver": ([("AS", "Base_AttackSpeedMinusOne"), ("CRIT", "Base_CritChance"), ("MR", "Base_MagicResist")], "QSS", ["EffectDuration", "StacksToAtkSpdMinusOne"], 0),
     "IonicSpark": ([("AP", "Base_AP"), ("HP", "Base_Health"), ("MR", "Base_MR")], "IONIC", ["ShredPercent", "EnemyCastManaAsDamagePercent"], 2),
-    "Evenshroud": ([("HP", "HealthMax"), ("MR", "MagicResist")], "EVENSHROUD", [("SunderPercent", .01), "ArmorOnBattleStart", "OnBattleStartEffectDuration"], 2),
+    "Evenshroud": ([("HP", "HealthMax"), ("MR", "MagicResist")], "EVENSHROUD", [("SunderPercent", .01), "ArmorOnBattleStart", "OnBattleStartEffectDuration", "HexRange"], 2),
     "GargoyleStoneplate": ([("ARMOR", "Armor"), ("MR", "MagicResist"), ("HP", "HealthMax")], "GARGOYLE", ["ArmorPerTargetingEnemy"], 2),
     "ThiefsGloves": ([("CRIT", "Base_CritChance"), ("HP", "Base_Health")], "THIEF", [], 3),
     "AdaptiveHelm": ([("MR", "MagicResistBase"), ("REGEN", "ManaRegenBase")], "HELM", ["ManaMultiplierFromAllSources", "ArmorForTanksandFighters", "ADForOthers"], 1),
@@ -90,7 +90,7 @@ ITEMS = {   # stats as (stat, field), then effect and the fields it reads; fit 0
     "GiantSlayer": ([("AD", "AttackDamage"), ("AP", "AbilityPower"), ("AS", "AttackSpeedMinusOne")], "GSLAYER", ["AmpRatioAgainstTanks"], 0),
     "StrikersFlail": ([("AS", "Base_AttackSpeedMinusOne"), ("CRIT", "Base_CritChance"), ("AMP", "Base_DamageAmp"), ("HP", "Base_Health")], "STRIKER", ["DABuff", "MaxStacks"], 0),
     "NashorsTooth": ([("AP", "AbilityPowerBase"), ("AS", "AttackSpeedBaseMinusOne"), ("CRIT", "CritChance"), ("HP", "HealthBase")], "NASHOR", ["ManaPerAttack", "ManaPerAttack_BonusOnCrit"], 1),
-    "RedBuff": ([("AS", "Base_AttackSpeedMinusOne"), ("AMP", "Base_DamageAmp")], "BURN", ["Duration"], 0),
+    "RedBuff": ([("AS", "Base_AttackSpeedMinusOne"), ("AMP", "Base_DamageAmp")], "BURN", ["Duration", ("Burn", .01)], 0),
 }
 ARTI = {   # artifacts and support items
     "Artifact_DeathsDefiance": ([("ARMOR", "Armor"), ("AD", "AttackDamage"), ("AS", "AttackSpeedMinusOne"), ("VAMP", "Omnivamp")], "DEATHS", ["DamageToDefer", "DamageOverTimeDuration"], 3), "Artifact_Mittens": ([("AS", "AttackSpeedMinusOne"), ("AMP", "DamageAmp")], "MITTENS", [], 0), "Artifact_RapidFireCannon": ([("AS", "AttackSpeedMinusOne"), ("AMP", "DamageAmpMinusOne"), ("RANGE", "BaseRangeIncrease")], "RFC", ["RangeIncreaseOnKill"], 0),
@@ -99,11 +99,14 @@ ARTI = {   # artifacts and support items
     "Artifact_NavoriFlickerblade": ([("AP", "AbilityPower"), ("AS", "AttackSpeedMinusOne")], "FLICKER", ["StackingAttackSpeedMinusOne", "StackingAttackDamage", "AttacksPerADAPBuff"], 0), "Artifact_LightshieldCrest": ([("ARMOR", "Armor"), ("MR", "MagicResist")], "CREST", ["ShieldFrequency", "PercentHealthShield", "AllyShieldDuration"], 2), "Artifact_LudensTempest": ([("AP", "AbilityPower"), ("AD", "AttackDamage")], "LUDEN", ["OverkillDamageRatio", "BonusFlatDamage"], 1), "Artifact_Fishbones": ([("AD", "AttackDamage"), ("AS", "AttackSpeedMinusOne"), ("RANGE", "BaseRangeIncrease")], "FISHBONES", [], 0),
     "Artifact_SeekersArmguard": ([("AP", "AbilityPower"), ("ARMOR", "Armor"), ("MR", "MagicResist"), ("VAMP", "Omnivamp")], "SEEKER", ["TakedownArmor", "TakedownAbilityPower"], 1), "Artifact_StatikkShiv": ([("AP", "AbilityPower"), ("AS", "AttackSpeedMinusOne")], "STATIKK", ["BaseDamage", "APScalar", "NumTargets"], 1), "Artifact_WitsEnd": ([("ARMOR", "Armor"), ("AS", "AttackSpeedMinusOne"), ("HP", "Health"), ("MR", "MagicResist")], "WITSEND", ["OnHitDamage", ("MagicVampPercent", .01)], 3), "Artifact_ZhonyasParadox": ([("AP", "AbilityPower"), ("ARMOR", "Armor"), ("MR", "MagicResist")], "ZHONYA", ["HealthRatioThreshold", "InvulnerableDuration"], 1),
     "Artifact_SilvermereDawn": ([("ARMOR", "Armor"), ("AD", "AttackDamage"), ("MR", "MagicResist"), ("VAMP", "Omnivamp")], "SILVERMERE", ["AttackSpeedCap", "StunDuration"], 3), "Artifact_TitanicHydra": ([("AD", "AttackDamage"), ("AS", "AttackSpeedMinusOne"), ("HP", "HealthMax")], "HYDRA", ["PercentHealthBonusDamage", "PercentADBonusDamage"], 3), "Item_Artifact_TalismanOfAscension": ([("AD", "ADBase"), ("AP", "APBase"), ("HP", "HealthBase")], "TALISMAN", ["DelayBeforeBuff", "HealthMultiplierBuff", "DamageAmpBuff", "ManaGen"], 3), "Artifact_Hullcrusher": ([("ARMOR", "ArmorBase"), ("MR", "MRBase")], "HULL", ["HealthBonus", "ADBonus"], 2),
-    "Artifact_BlightingJewel": ([("AP", "AbilityPowerMultiplier"), ("REGEN", "ManaRegenBase")], "BLIGHT", ["MagicResistShred", "ManaGain"], 1), "Artifact_CappaJuice": ([("AD", "Base_AD"), ("AP", "Base_AP"), ("AS", "Base_ASMinusOne")], "CAPPA", ["ADPerStack"], 0), "Artifact_VoidGauntlet": ([("DR", "DurabilityBaseInverted"), ("HP", "HealthBase")], "VOIDG", ["HealthStoreInitial", "HealthStoreTickAmount"], 2), "Artifact_AegisOfDawn": ([("ARMOR", "BaseArmor"), ("HP", "BaseHealth")], "DAWN", ["AOEFrequency", "ArmorSteal", "StageScalingMultiplier"], 2), "Artifact_AegisOfDusk": ([("MR", "BaseMR"), ("HP", "BaseHealth")], "DUSK", ["Frequency", "MRSteal", "MRDamagePercent"], 2),
+    "Artifact_BlightingJewel": ([("AP", "AbilityPowerMultiplier"), ("REGEN", "ManaRegenBase")], "BLIGHT", ["MagicResistShred", "ManaGain", "DOTCooldown"], 1), "Artifact_CappaJuice": ([("AD", "Base_AD"), ("AP", "Base_AP"), ("AS", "Base_ASMinusOne")], "CAPPA", ["ADPerStack"], 0), "Artifact_VoidGauntlet": ([("DR", "DurabilityBaseInverted"), ("HP", "HealthBase")], "VOIDG", ["HealthStoreInitial", "HealthStoreTickAmount"], 2), "Artifact_AegisOfDawn": ([("ARMOR", "BaseArmor"), ("HP", "BaseHealth")], "DAWN", ["AOEFrequency", "ArmorSteal", "StageScalingMultiplier"], 2), "Artifact_AegisOfDusk": ([("MR", "BaseMR"), ("HP", "BaseHealth")], "DUSK", ["Frequency", "MRSteal", "MRDamagePercent"], 2),
     "Artifact_EternalPact": ([("AP", "Base_AP"), ("REGEN", "Base_ManaPerSecond")], "PACT", ["Frequency", "ShieldPercentOfAP", "ManaRegenOnDeath", "APOnDeath"], 1), "Artifact_HellfireHatchet": ([("HP", "BaseHP"), ("VAMP", "BaseOmnivamp")], "HATCHET", ["PercentHPDamage", "AttackSpeedPerMissingHealthPercent"], 3), "Artifact_ForbiddenIdol": ([("HP", "Health"), ("REGEN", "ManaRegen")], "IDOL", ["ShieldConversionPercent"], 2), "Artifact_Manazane": ([("AD", "AttackDamage"), ("AP", "AbilityPower"), ("REGEN", "ManaRegen")], "MANAZANE", ["CastManaGain", "CastManaGainDuration"], 1),
     "ZekesHerald": ([("HP", "Health")], "ZEKE", ["AllyASMinusOne"], 2), "RanduinsOmen": ([("HP", "Health")], "RANDUIN", ["AllyResists"], 2), "ChaliceOfPower": ([("HP", "Health")], "CHALICE", ["AllyAP", "AllyMana"], 2), "ZZRotPortal": ([("HP", "Health")], "ZZROT", [], 2),
 }
-EMB_EXTRA = {"DA_Frontman19": ("EMB_FRONT", ["EmpoweredAttackCadence", "PercentHealthDamage"]), "DA_Swiftstriker19": ("EMB_SWIFT", ["OnHitTrueDamage"]), "DA_Mosher19": ("EMB_SLAYER", ["EnemyHealthBasedDamageIncrease"]), "DA_Renegade19": ("EMB_RENEGADE", ["EmpoweredCritDamageChance", "EmpoweredAdditionalCritDamage"]), "DA_Juggernaut19": ("EMB_JUGG", ["DamageAmpPer1000Health"]), "DA_Choreographer19": ("EMB_CHOREO", ["IncomingHealShieldBonus", "BackAttackSpeedMultiplierMinusOne"]), "DA_Bodyguard19": ("EMB_BODY", ["ResistConversionRatio"]), "DA_Virtuosos19": ("EMB_CLASSIC", ["CaptivateDuration"]), "DA_Arcanist19": ("EMB_ARCANIST", ["ManaOnKill"])}
+EMB_EXTRA = {"DA_Frontman19": ("EMB_FRONT", ["EmpoweredAttackCadence", "PercentHealthDamage"]), "DA_Swiftstriker19": ("EMB_SWIFT", ["OnHitTrueDamage"]), "DA_Mosher19": ("EMB_SLAYER", ["EnemyHealthBasedDamageIncrease"]), "DA_Renegade19": ("EMB_RENEGADE", ["EmpoweredCritDamageChance", "EmpoweredAdditionalCritDamage"]), "DA_Juggernaut19": ("EMB_JUGG", ["DamageAmpPer1000Health"]), "DA_Choreographer19": ("EMB_CHOREO", ["IncomingHealShieldBonus", "BackAttackSpeedMultiplierMinusOne"]), "DA_Bodyguard19": ("EMB_BODY", ["ResistConversionRatio"]), "DA_Virtuosos19": ("EMB_CLASSIC", ["CaptivateDuration"]), "DA_Arcanist19": ("EMB_ARCANIST", ["ManaOnKill"]), "DA_Heartsteel19": ("EMB_HEART", ["BiasStatPercentage"]), "DA_Manager19": ("EMB_MANAGER", ["EmblemMaxManaPercent"]), "DA_Prodigy19": ("EMB_PRODIGY", ["HealthGainPercent", "PerXManaSpent"])}
+# Radiant items that spell a field differently, and one effect only their text gives (Edge of Night heals all missing health).
+RAD_NAMES = {"HighHealthIncomingDmgMod": "HighHealthIncDmgMod", "ArmorForTanksandFighters": "ArmorForTanksAndFighters", "ManaPerAttack_BonusOnCrit": "ManaPerAttack_BonusCritical"}
+RAD_TEXT = {"EdgeOfNight": {"MissingHPHeal": 1}}
 EMB_STAT = [("AD", "EmblemAD"), ("AP", "EmblemAP"), ("AS", "EmblemAS"), ("ARMOR", "EmblemArmor"), ("CRIT", "EmblemCritChance"), ("AMP", "EmblemDA"), ("DR", "EmblemDR"), ("HP", "EmblemHealth"), ("MR", "EmblemMR"), ("REGEN", "EmblemManaRegen"), ("VAMP", "EmblemOmnivamp")]
 # The traits that are classes; every other trait is a band or belongs to one champion.
 CLASSES = ["Arcanist", "Renegade", "Hitmaker", "Bodyguard", "Frontman", "Choreographer", "Encore", "Juggernaut", "Manager", "Mosher", "Prodigy", "Swiftstriker", "Trickshot"]
@@ -135,6 +138,8 @@ def main():
         tid[t["name"]] = len(meta["traits"]); own, team = TRAIT.get(t["apiName"], ([], []))
         ln = [f"TRAIT {t['apiName']} {int(t['apiName'] == 'DA_KDA19')} {len(tiers)}"]
         for need, v in tiers.items():
+            # The 19.2 hotfix raised this from 120% to 140%; the file has the new text but the old number.
+            if t["apiName"] == "DA_Heartsteel19" and v["StanPercentIncrease"]: v["StanPercentIncrease"] = max(v["StanPercentIncrease"], v["StanIncreaseTooltip1"])
             def val(spec):
                 f = spec[1]; x = f if isinstance(f, (int, float)) else v[f]
                 if len(spec) > 2: x -= v[spec[2][1:]]
@@ -183,8 +188,9 @@ def main():
         it = by.get("DA_" + n + "Radiant") or by.get("DA_" + n + "_Radiant")
         if not it: print("no radiant", n); continue
         e, base = dict(it["effects"]), by["DA_" + n]["effects"]
+        e.update(RAD_TEXT.get(n, {}))
         for k, v in base.items():
-            if e.get(k) is None: e[k] = v                     # fields the radiant version does not restate keep the normal value
+            if e.get(k) is None: e[k] = v if e.get(RAD_NAMES.get(k)) is None else e[RAD_NAMES[k]]                     # fields the radiant version does not restate keep the normal value
         sv, pv = spec(e, stats, fields); item("Radiant_" + n, -1, -1, 3, -1, pr, pv, fit, sv, it["name"])
     for n, (stats, pr, fields, fit) in ARTI.items():
         it = by["DA_" + n]; sv, pv = spec(it["effects"], stats, fields); item(n, -1, -1, 4, -1, pr, pv, fit, sv, it["name"])

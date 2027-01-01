@@ -6,8 +6,8 @@ namespace tft {
 
 inline int nU(const FullSet &S) { return (int)S.units.size(); }
 inline int nT(const FullSet &S) { return (int)S.traits.size(); }
-constexpr int G_GLOBAL = 84 + N_EVENTS + 1, NTOK = SHOP + MAX_OWN + NCAND + NAUG + NCAR, TOK_F = 10, N_IDS = NTOK * 3 + MAX_AUG;
-inline int obsDim(const FullSet &S) { return G_GLOBAL + 4 * nU(S) + 3 * nT(S) + 2 + S.nComp + 2 * (int)S.locks.size() + 6 + nT(S) + NFORM; }
+constexpr int G_GLOBAL = 84 + N_EVENTS + 1, NTOK = SHOP + MAX_OWN + NCAND + NAUG + NCAR, TOK_F = 10, N_IDS = NTOK * 3 + MAX_AUG, PK_OBS = 15;      // PK_OBS: the choose-one block at the very end
+inline int obsDim(const FullSet &S) { return G_GLOBAL + 4 * nU(S) + 3 * nT(S) + 2 + S.nComp + 2 * (int)S.locks.size() + 6 + nT(S) + NFORM + PK_OBS; }
 
 // Tokens in order: shop slots, owned units, items that could be placed, offered augments, carousel picks.
 // Each has three ids (champion, item, augment; 0 = none) and a few facts. The last ids are the augments already taken.
@@ -37,23 +37,31 @@ inline void observe(const Game &g, int s, float *o, int32_t *ids, float *tf) {
   float *ex = lk + 2 * L; ex[0] = p.shopLock; ex[1] = std::min(3, p.removers) / 3.f; ex[2] = std::min(3, p.reforgers) / 3.f; ex[3] = p.tool == 1; ex[4] = p.tool == 2;      // tools in hand
   for (int i = 0; i < SEATS; i++) if (i != s && g.P[i].alive) { int oc[MAX_TRAITS]; g.countTraits(g.P[i], nullptr, oc); for (int t : S.goals) if (oc[t] * 5 >= S.goalNeed[t] * 3) ex[6 + t] += 1 / 7.f; ex[6 + T + g.P[i].form] += 1 / 7.f; }      // scouting: teams and formations of the others
   if (p.goal >= 0) ex[5] = ex[6 + p.goal];
+  float *pk = ex + 6 + T + NFORM; if (p.phase == PH_PICK) { pk[0] = 1; pk[p.picking < OF_CASH ? 1 : p.picking == OF_CASH ? 2 : 3] = 1; } pk[4] = std::min(4, (int)p.nw) / 4.f; pk[5 + p.mix] = 1;      // open offer, offers in line, mixer setting
+  pk[10] = p.scroll == 1; pk[11] = p.scroll == 2; pk[12] = std::min(1.f, p.beast / 999); pk[13] = p.blingRounds % 4 / 4.f; pk[14] = std::min(1.f, p.bling / 1000);
   auto fits = [&](int d) { return g.fits(p, d); }; auto has = [&](int d) { for (int i = 0; i < p.no; i++) if (p.own[i].def == d) return true; return false; };
   int q = 0; auto tok = [&](int u, int it, int a) { ids[q * 3] = u + 1; ids[q * 3 + 1] = it + 1; ids[q * 3 + 2] = a + 1; return tf + q * TOK_F; };
   auto unitFacts = [&](float *f, int d) { f[0] = S.units[d].cost / 5.f; f[1] = g.copies(p, d, 1) / 2.f; f[2] = g.copies(p, d, 2) / 2.f; f[4] = fits(d); f[5] = !has(d); f[6] = S.unitR[d][0]; f[7] = S.lockOf[d] >= 0; };
   for (int i = 0; i < SHOP; i++, q++) { int d = p.phase == PH_PLAN ? p.shop[i] : -1; if (d >= 0 && p.barred(d)) d = -1; float *f = tok(d, -1, -1); if (d >= 0) { unitFacts(f, d); f[3] = p.gold - S.units[d].cost >= 50; } }
   for (int i = 0; i < MAX_OWN; i++, q++) { bool h = i < p.no; const Own &w = p.own[i]; float *f = tok(h ? w.def : -1, p.hold, -1); if (!h) { ids[q * 3 + 1] = 0; continue; } int its = (w.it[0] >= 0) + (w.it[1] >= 0) + (w.it[2] >= 0); f[0] = w.star / 3.f; f[1] = w.board; f[2] = its / 3.f; f[3] = g.copies(p, w.def, w.star) / 2.f; f[4] = fits(w.def); f[5] = S.units[w.def].cost / 5.f; f[6] = S.unitR[w.def][w.star - 1]; if (p.hold >= 0) { f[7] = g.canHold(w, p.hold); f[8] = S.itemR[w.def][p.hold]; } f[9] = S.units[w.def].role == TANK; }
-  Cand cd[NCAND]; int nc = p.phase == PH_PLAN && p.ni ? g.cands(p, cd) : 0;
-  for (int i = 0; i < NCAND; i++, q++) { float *f = tok(-1, i < nc ? cd[i].item : -1, -1); if (i >= nc) continue; const ItemDef &d = S.items[cd[i].item]; f[0] = d.kind == IK_FULL; f[1] = d.kind == IK_EMBLEM; f[2] = d.kind == IK_RADIANT; f[3] = d.kind == IK_ARTIFACT; f[4] = d.trait >= 0 && d.trait == p.goal; f[5] = d.trait >= 0 ? cnt[d.trait] / 6.f : 0; float b = -1; for (int j = 0; j < p.no; j++) if (p.own[j].board && g.canHold(p.own[j], cd[i].item)) b = std::max(b, S.itemR[p.own[j].def][cd[i].item]); f[6] = b; f[7] = d.fit == 2; f[8] = cd[i].b < 0; f[9] = 1; }
+  Cand cd[NCAND]; int nc = p.phase == PH_PLAN && p.ni ? g.cands(p, cd) : 0; if (p.phase == PH_PICK && p.picking < OF_CASH) for (; nc < p.np; nc++) cd[nc] = {p.pick[nc], 0, -1};      // while choosing, these slots show the offered items
+  for (int i = 0; i < NCAND; i++, q++) { float *f = tok(-1, i < nc ? cd[i].item : -1, -1); if (i >= nc) continue; const ItemDef &d = S.items[cd[i].item]; f[0] = d.kind == IK_FULL; f[1] = d.kind == IK_EMBLEM; f[2] = d.kind == IK_RADIANT; f[3] = d.kind == IK_ARTIFACT; f[4] = d.trait >= 0 && d.trait == p.goal; f[5] = d.trait >= 0 ? cnt[d.trait] / 6.f : 0; float b = -1; for (int j = 0; j < p.no; j++) if (p.own[j].board && g.canHold(p.own[j], cd[i].item)) b = std::max(b, S.itemR[p.own[j].def][cd[i].item]); f[6] = d.kind == IK_COMP ? g.compWorth(p, cd[i].item) : b; f[7] = d.fit == 2; f[8] = cd[i].b < 0; f[9] = 1; }
   for (int i = 0; i < NAUG; i++, q++) { int a = p.phase == PH_AUG ? p.offer[i] : -1; float *f = tok(-1, -1, a); if (a < 0) continue; f[0] = S.augs[a].tier / 2.f; f[1] = p.offerRolled >> i & 1; for (const AugOp &w : S.augs[a].ops) { if ((w.kind == K_EMBLEM || w.kind == K_TUNIT) && (int)w.v[0] == p.goal && p.goal >= 0) f[2] = 1; if (w.kind == K_UNIT && fits((int)w.v[0])) f[2] = 1; if (w.kind == K_GOLD && w.when == W_NOW) f[3] += w.v[0] / 20.f; if (w.kind == K_STAT || w.kind == K_GROW || w.kind == K_FX) f[4] = 1; if (w.kind == K_XP || w.kind == K_ROLL) f[5] = 1; if (w.kind == K_ITEM || w.kind == K_COMP || w.kind == K_RADIANT) f[6] = 1; } f[9] = 1; }
   for (int i = 0; i < NCAR; i++, q++) { bool h = p.phase == PH_CAR; float *f = tok(h ? g.carUnit[i] : -1, h ? g.carItem[i] : -1, -1); if (h && g.carUnit[i] >= 0) unitFacts(f, g.carUnit[i]); f[9] = h; }
   for (int i = 0; i < p.na; i++) ids[NTOK * 3 + i] = p.augs[i] + 1;
+}
+
+// What the game used to choose by itself; only scripted players still use it.
+inline int oldPick(const Game &g, const Player &p) {
+  if (p.picking == OF_CASH) return p.bling >= 300 || p.hp <= 40 || g.stage >= 5 ? 0 : 1; if (p.picking == OF_SCROLL) return p.level >= 8 && p.hp >= 60 && p.streak > 0;      // the Beast pays only from a winning position
+  int b = 0; float bs = -1e9f; for (int i = 0; i < p.np; i++) { float v = p.picking == OF_COMP || p.picking == OF_COPY ? g.compWorth(p, p.pick[i]) + 0.01f * i : g.itemWorth(p, p.pick[i]); if (v > bs) { bs = v; b = i; } } return b;
 }
 
 // Scripted opponents used as fixed yardsticks.
 // 1 random, 2 spends everything every round, 3 saves to 50 and levels on the standard curve, 4 slow-rolls for upgrades.
 inline int bot(Game &g, int s, int kind, Rng &r) {
   const FullSet &S = *g.S; Player &p = g.P[s]; p.bot = true; if (p.goal >= 0) { g.setTarget(p, -1); g.arrange(p); } uint8_t lm[N_ACT]; g.maskOf(s, lm);
-  if (p.phase == PH_AUG) return A_AUG0 + r.below(NAUG); if (p.phase == PH_GIVE) { for (int i = 0; i < MAX_OWN; i++) if (lm[A_UNIT0 + i]) return A_UNIT0 + i; return A_END; }
+  if (p.phase == PH_PICK) return A_PICK0 + oldPick(g, p); if (p.phase == PH_AUG) return A_AUG0 + r.below(NAUG); if (p.phase == PH_GIVE) { for (int i = 0; i < MAX_OWN; i++) if (lm[A_UNIT0 + i]) return A_UNIT0 + i; return A_END; }
   if (p.phase == PH_CAR) { int b = 0; float bv = -1; for (int i = 0; i < NCAR; i++) { float v = S.units[g.carUnit[i]].cost * 0.3f + g.copies(p, g.carUnit[i], 1) + r.uni() * 0.3f; if (v > bv) { bv = v; b = i; } } return A_CAR0 + b; }
   if (kind == 1) { int a; do a = r.below(A_UNIT0); while (!lm[a]); return p.acts > 8 ? (int)A_END : a; }
   int best = -1; float bv = 0;

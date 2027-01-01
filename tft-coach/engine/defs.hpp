@@ -95,7 +95,7 @@ enum Proc {
   P_GARGOYLE, P_THIEF, P_HELM, P_EDGE, P_GSLAYER, P_STRIKER, P_NASHOR,
   P_DEATHS, P_MITTENS, P_RFC, P_MOGUL, P_COLLECTOR, P_GAMBLER, P_HORIZON, P_LICH, P_INDOM, P_DAWNCORE, P_FLICKER, P_CREST, P_LUDEN, P_FISHBONES,
   P_SEEKER, P_STATIKK, P_WITSEND, P_ZHONYA, P_SILVERMERE, P_HYDRA, P_TALISMAN, P_HULL, P_BLIGHT, P_CAPPA, P_VOIDG, P_DAWN, P_DUSK, P_PACT, P_HATCHET,
-  P_ZEKE, P_RANDUIN, P_CHALICE, P_ZZROT, P_IDOL, P_MANAZANE, P_EFRONT, P_ESWIFT, P_ESLAYER, P_ERENEGADE, P_EJUGG, P_ECHOREO, P_EBODY, P_ECLASSIC, P_EARCANIST
+  P_ZEKE, P_RANDUIN, P_CHALICE, P_ZZROT, P_IDOL, P_MANAZANE, P_EFRONT, P_ESWIFT, P_ESLAYER, P_ERENEGADE, P_EJUGG, P_ECHOREO, P_EBODY, P_ECLASSIC, P_EARCANIST, P_EHEART, P_EMANAGER, P_EPRODIGY
 };
 enum ItemKind { IK_COMP, IK_FULL, IK_EMBLEM, IK_RADIANT, IK_ARTIFACT, IK_CROWN };
 struct ItemDef { std::string id; int base = -1;      // base: the normal version of a radiant item
@@ -110,7 +110,7 @@ enum Champ {
   AHRI, ALISTAR, ALUNE, AURORA, GAREN, GRAVES, JHIN, JINX, KAYLE, LEONA, LOCKE, MEL, SHYVANA, THRESH, VAYNE, WUKONG, XAYAH, YASUO, YONE, YORICK, YUUMI, ZAC,
   AKALI_KDA, AKALI_TD, APHELIOS, BARON, MUNDO, GWEN, JANNA, LEESIN, MISSFORTUNE, MORDEKAISER, NIDALEE, NUNU, PYKE, RAKAN, RELL, SMEECH, SONA, TALIYAH, TEEMO, TWISTEDFATE, VI, VLADIMIR, ZERI
 };
-enum TraitScript { TS_NONE, TS_BEACH, TS_CHOREO, TS_CLASSICAL, TS_COLLAB, TS_EDM, TS_ENCORE, TS_FRONTMAN, TS_GUFENG, TS_HEARTSTEEL, TS_HITMAKER, TS_HYPERPOP, TS_IONIC, TS_JAZZ, TS_JUGG, TS_KDA, TS_MANAGER, TS_PENTAKILL, TS_RNB, TS_ROCK, TS_SLAYER, TS_SWIFT, TS_TRICKSHOT, TS_TRUEDMG, TS_ILL, N_TS };
+enum TraitScript { TS_NONE, TS_BEACH, TS_CHOREO, TS_CLASSICAL, TS_COLLAB, TS_EDM, TS_ENCORE, TS_FRONTMAN, TS_GUFENG, TS_HEARTSTEEL, TS_HITMAKER, TS_HYPERPOP, TS_IONIC, TS_JAZZ, TS_JUGG, TS_KDA, TS_MANAGER, TS_PENTAKILL, TS_RNB, TS_ROCK, TS_SLAYER, TS_SWIFT, TS_TRICKSHOT, TS_TRUEDMG, TS_ILL, TS_PRODIGY, TS_BODYGUARD, N_TS };
 
 struct Bind { const char *id; int script; const char *params; };
 // Each ability lists the data fields it reads, in the order the code uses them.
@@ -217,20 +217,20 @@ inline const std::vector<Bind> &traitBinds() {
   static const std::vector<Bind> B = {
     {"DA_OceanSong19", TS_BEACH, "AttackSpeed ManaRegen HPRegen_1 OceanBreezeHealing OceanBreezeMana"},
     {"DA_Choreographer19", TS_CHOREO, "Shield DamageAmp"},
-    {"DA_Virtuosos19", TS_CLASSICAL, "CaptivateDamageReduction DAFromCaptivating SecondsPerDA VirtuosoHeal"},
+    {"DA_Virtuosos19", TS_CLASSICAL, "CaptivateDamageReduction DAFromCaptivating SecondsPerDA VirtuosoHeal PercentCaptivateToBench"},
     {"DA_Collab19", TS_COLLAB, "CollabDamageInstancesToTrigger CollabInspiredADAP"},
     {"DA_EDM19", TS_EDM, ""},
     {"DA_Encore19", TS_ENCORE, "RecastEffectiveness"},
     {"DA_Frontman19", TS_FRONTMAN, "TitanPreCast TitanPostCast"},
     {"DA_Heavenscale19", TS_GUFENG, "HeavenscaleStats HeavenscaleHPPercent"},
-    {"DA_Heartsteel19", TS_HEARTSTEEL, "NumBiases AluneAP ApheliosAS EzrealCritChance KSanteArmorMR KaynAD SettHealth YoneOmnivamp StanPercentIncrease"},
+    {"DA_Heartsteel19", TS_HEARTSTEEL, "NumBiases AluneAP ApheliosAS EzrealCritChance KSanteArmorMR KaynAD SettHealth YoneOmnivamp StanPercentIncrease EmblemDurability"},
     {"DA_Hitmaker19", TS_HITMAKER, "NumHitmakers BonusAD"},
     {"DA_GlitterBomb19", TS_HYPERPOP, "BaseHealth BaseAttackSpeed FlatHealthPerHypeLevel AttackSpeedPerHypeLevel"},
     {"DA_IonicSpark19", TS_IONIC, "LetterFrequency LetterHealPercent LetterASGain PersonalGiftAD PersonalGiftAP FanGroupsVisible"},
     {"DA_Jazz19", TS_JAZZ, "JazzHealthPercent JazzDamageAmp JazzChampionBonus"},
     {"DA_Juggernaut19", TS_JUGG, "MinFrontmanDurability MaxFrontmanDurability"},
     {"DA_KDA19", TS_KDA, "ManaReduction MaxHealthShield ShieldDuration DecayingAS ASDuration PreviousTraitBoost StunDuration PercentMaxHealthDamage DamageOverSeconds MidCombatTrigger"},
-    {"DA_Manager19", TS_MANAGER, "ADAP Mana Interval"},
+    {"DA_Manager19", TS_MANAGER, "ADAP Mana Interval Gold"},
     {"DA_Pentakill19", TS_PENTAKILL, "ExecuteThreshold NumGhouls"},
     {"DA_RnB19", TS_RNB, "AbilityDamageBlocked DamageRedirection MelGunblade"},
     {"DA_DemonVision19", TS_ROCK, "HealPercent DamageRepeatDuration DamageRepeatNumTargets DamageRepeatPercent"},
@@ -239,6 +239,8 @@ inline const std::vector<Bind> &traitBinds() {
     {"DA_Trickshot19", TS_TRICKSHOT, "NumRichochets RichochetDamage"},
     {"DA_TrueDamage19", TS_TRUEDMG, "SideB_BonusTDPercent"},
     {"DA_Illbeats19", TS_ILL, "Remix SelflessStatMult StatMult"},
+    {"DA_Prodigy19", TS_PRODIGY, "PercentDamageAllyHeal"},
+    {"DA_Bodyguard19", TS_BODYGUARD, "NonBodyguardDefenses"},
   };
   return B;
 }
@@ -248,7 +250,7 @@ struct SetData {
   std::vector<ItemDef> items;
   std::vector<TraitDef> traits;
   int traitOf[N_TS];
-  std::vector<int> fullItems, emblems, radiants, artifacts;
+  std::vector<int> fullItems, emblems, radiants, artifacts, goldArtifacts;
   std::vector<char> isClass;                  // per trait: a class such as Slayer, not a band
   std::vector<std::array<int, 3>> ideal;      // best finished items per champion, from the fitted ratings
 
@@ -265,24 +267,31 @@ struct SetData {
       for (auto &tt : traits[t].tiers) { int k = 0; for (auto &nm : split(b.params)) { auto it = tt.par.find(nm); if (it == tt.par.end()) fail(traits[t].id + " has no field " + nm); tt.p[k++] = it->second; } }
     }
     fullItems.clear();
-    for (size_t i = 0; i < items.size(); i++) { if (items[i].kind == IK_FULL && items[i].proc != P_THIEF) fullItems.push_back((int)i); if (items[i].kind == IK_EMBLEM) emblems.push_back((int)i); if (items[i].kind == IK_RADIANT && items[i].proc != P_THIEF) radiants.push_back((int)i); if (items[i].kind == IK_ARTIFACT) artifacts.push_back((int)i); }
+    for (size_t i = 0; i < items.size(); i++) { if (items[i].kind == IK_FULL && items[i].proc != P_THIEF) fullItems.push_back((int)i); if (items[i].kind == IK_EMBLEM) emblems.push_back((int)i); if (items[i].kind == IK_RADIANT && items[i].proc != P_THIEF) radiants.push_back((int)i); if (items[i].kind == IK_ARTIFACT) { artifacts.push_back((int)i); if (items[i].proc == P_MOGUL || items[i].proc == P_COLLECTOR || items[i].proc == P_GAMBLER) goldArtifacts.push_back((int)i); } }
     for (ItemDef &a : items) if (a.kind == IK_RADIANT) for (size_t b = 0; b < items.size(); b++) if (items[b].kind == IK_FULL && a.id == "Radiant_" + items[b].id) a.base = (int)b;
     isClass.resize(traits.size(), 0);
     ideal.assign(units.size(), {fullItems[0], fullItems[1], fullItems[2]});
   }
 };
 
-struct Placed { int def = 0, star = 1, cell = 0; int items[3] = {-1, -1, -1}; bool collab = false, beast = false; };   // cell 0..27, row 0 = own back row
+struct Placed { int def = 0, star = 1, cell = 0; int items[3] = {-1, -1, -1}; bool collab = false, beast = false, contract = false; };   // cell 0..27, row 0 = own back row
 // Combat effects that come from augments: a stat for some units (from t0 on), a stat that grows, or a special effect.
 enum { CM_STAT, CM_GROW, CM_FX };
 enum { FX_HEALKILL = 1, FX_MASSSTUN, FX_DROP, FX_ELECTRO, FX_CORRODE, FX_HUG, FX_VERTICAL, FX_DUMMY, FX_SKY, FX_PLOT, FX_COMEBACK, FX_MAD, FX_HOLDLINE, FX_BOXING, FX_PIT, FX_DUET, FX_DOUBLE, FX_ITEMHP, FX_TOWER, FX_OVERHEAL,
        FX_HERO, FX_STATUE, FX_RUNWILD, FX_MOREHEX, FX_ROWSHIELD, FX_ALONEROW, FX_SLAY, FX_SACRIFICE, FX_PINATA, FX_MOVEDUMMY,
        FX_TRUEBONUS, FX_GLASS, FX_FLIGHT, FX_MANAUP, FX_SERAPH, FX_REDEEM, FX_GUNHEAL, FX_HEARTS, FX_ROCKNITE, FX_IDOLGROW, FX_JAZZUP, FX_BIGSOLO, FX_SQUAD };
 enum { CO_ALL, CO_BACK, CO_BACK2, CO_FRONT, CO_FRONT2, CO_BARE, CO_HOLDING, CO_FIVE, CO_MELEE, CO_CENTER, CO_EMBLEM3, CO_ONE, CO_UPTO4, CO_BOTTOMRIGHT, CO_TWINS, CO_BANDS, CO_PANS, CO_SAVED, CO_IDOL };      // 100+ a trait, 200+ holders of an item, 500+ once per copy held, 900+ once per component inside held items
+// Illbeats mixer: ways to spend the Decibels, at most ten a channel. 0 three fifths damage and the rest health, 1 damage first, 2 health first, 3 gold then damage, 4 gold then health.
+constexpr int NMIX = 5;
+struct Mix { int dmg, hp, gold; bool operator==(const Mix &o) const { return dmg == o.dmg && hp == o.hp && gold == o.gold; } };
+inline Mix mixOf(int total, int how) {
+  int a = std::min(10, how == 0 ? (total * 3 + 4) / 5 : total), b = std::min(10, total - a);
+  return how < 2 ? Mix{a, b, 0} : how == 2 ? Mix{b, a, 0} : how == 3 ? Mix{b, 0, a} : Mix{0, b, a};
+}
 struct CMod { int16_t kind, a; float v1, v2, v3; };
 struct Team {
-  int n = 0, stage = 4, level = 8, hp = 60, gold = 30, nm = 0; bool lucky = false; uint32_t prism = 0;
-  float neeko = 0, viego = 0, hype = 0, cook = 0, dummy = 0;      // permanent bonuses carried between fights
+  int n = 0, stage = 4, level = 8, hp = 60, gold = 30, nm = 0, mix = 0; bool lucky = false; uint32_t prism = 0;
+  float neeko = 0, viego = 0, hype = 0, cook = 0, dummy = 0, mundo = 0; int instruments = 0; bool sideB = false;      // permanent bonuses carried between fights
   uint8_t boost[6] = {0};                                         // stat boosters given to the best champion: health, attack speed, AD, AP, resists, mana regen
   Placed u[MAX_SIDE]; CMod m[40];
   void mod(int k, int a, float x, float y = 0, float z = 0) { if (nm < 40) m[nm++] = {(int16_t)k, (int16_t)a, x, y, z}; }

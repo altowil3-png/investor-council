@@ -54,7 +54,7 @@ inline void observe(const Game &g, int s, float *o, int32_t *ids, float *tf) {
 // What the game used to choose by itself; only scripted players still use it.
 inline int oldPick(const Game &g, const Player &p) {
   if (p.picking == OF_CASH) return p.bling >= 300 || p.hp <= 40 || g.stage >= 5 ? 0 : 1; if (p.picking == OF_SCROLL) return p.level >= 8 && p.hp >= 60 && p.streak > 0;      // the Beast pays only from a winning position
-  int b = 0; float bs = -1e9f; for (int i = 0; i < p.np; i++) { float v = p.picking == OF_COMP ? g.compWorth(p, p.pick[i]) + 0.01f * i : g.itemWorth(p, p.pick[i]); if (v > bs) { bs = v; b = i; } } return b;
+  int b = 0; float bs = -1e9f; for (int i = 0; i < p.np; i++) { float v = p.picking == OF_COMP || p.picking == OF_COPY ? g.compWorth(p, p.pick[i]) + 0.01f * i : g.itemWorth(p, p.pick[i]); if (v > bs) { bs = v; b = i; } } return b;
 }
 
 // Scripted opponents used as fixed yardsticks.

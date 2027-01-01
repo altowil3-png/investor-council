@@ -23,7 +23,7 @@ L.env_copy.argtypes = [P, C.c_int, P, C.c_int, C.c_uint64]
 L.env_set_seat.argtypes = [P] + [C.c_int] * 7 + [P, C.c_int, P, C.c_int, P]
 
 
-L.env_set_goal.argtypes = [P, P]; L.env_get_goal.argtypes = [P, P]; L.tft_goals.argtypes = [P, P, P]; L.env_augs.argtypes = [P, C.c_int, C.c_int, P]; L.env_open.argtypes = [P, C.c_int, C.c_int]; L.env_open.restype = C.c_longlong
+L.env_wide.argtypes = [P, P, P]; L.env_set_goal.argtypes = [P, P]; L.env_get_goal.argtypes = [P, P]; L.tft_goals.argtypes = [P, P, P]; L.env_augs.argtypes = [P, C.c_int, C.c_int, P]; L.env_open.argtypes = [P, C.c_int, C.c_int]; L.env_open.restype = C.c_longlong
 L.mind_new.restype = P; L.mind_new.argtypes = [P] + [C.c_int] * 6; L.mind_free.argtypes = [P]; L.mind_free.restype = None; L.mind_act.argtypes = [P, C.c_int, P, P, P, P, P, C.c_uint64, P, P, P]; L.mind_act.restype = None; L.env_goal_values.argtypes = [P, P, C.c_int, P, P]; L.env_goal_values.restype = None
 L.tft_vary.argtypes = [C.c_int]; L.tft_vary.restype = None; L.tft_carries.argtypes = [P, C.c_int]; L.tft_carries.restype = None
 L.tft_tune.argtypes = [C.c_float, C.c_float]; L.tft_tune.restype = None
@@ -109,6 +109,10 @@ class Env:
 
     def set_goal(self, g):
         g = np.ascontiguousarray(g, np.int32); L.env_set_goal(self.h, ptr(g))
+
+    def wide(self):
+        """Masks without the saving rule, and which seats it holds back now."""
+        m, f = np.zeros((self.N, self.mask.shape[1]), np.uint8), np.zeros(self.N, np.uint8); L.env_wide(self.h, ptr(m), ptr(f)); return m, f.astype(bool)
 
     def goal(self):
         g = np.zeros(self.N, np.int32); L.env_get_goal(self.h, ptr(g)); return g

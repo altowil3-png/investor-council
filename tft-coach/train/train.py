@@ -13,7 +13,7 @@ BOTS = {"spend": 2, "curve": 3, "slowroll": 4}
 
 
 def knobs(prog):
-    """Share of saving seats (gone by the end) and the reward for following the target trait (halved by the end, so every team stays playable)."""
+    """Share of saving seats, whose choices the network imitates (gone by the end) and the reward for following the target trait (halved by the end, so every team stays playable)."""
     return 0.3 * max(0., min(1., (0.7 - prog) / 0.3)), 0.04 + 0.04 * max(0., min(1., (0.85 - prog) / 0.35))
 
 
@@ -60,12 +60,12 @@ def main():
         sv, gw = knobs(prog); L.tft_tune(sv, gw); L.tft_vary(1); L.tft_carries(ptr(car), S.U)
         for g in opt.param_groups: g["lr"] = A.lr * (1 - 0.8 * prog)
         buf = []; R, Dn, On = np.zeros((T, N), np.float32), np.zeros((T, N), bool), np.zeros((T, N), bool)
-        V, Act, LP = np.zeros((T + 1, N), np.float32), np.zeros((T, N), np.int64), np.zeros((T, N), np.float32); pl = []
+        V, Act, LP = np.zeros((T + 1, N), np.float32), np.zeros((T, N), np.int64), np.zeros((T, N), np.float32); pl = []; Held = np.zeros((T, N), bool)
         for t in range(T):
             on = e.observe(); a = np.zeros(N, np.int32); i = np.nonzero(on & learn)[0]; j = np.nonzero(on & isold)[0]
             if len(i):
-                a[i], LP[t, i], V[t, i] = me.act(e, i); On[t, i] = True; Act[t, i] = a[i]
-                buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), e.mask[i].copy()))
+                mk = e.mask[i].copy(); wm, fl = e.wide(); fl = fl[i]; mk[fl] = wm[i[fl]]; Held[t, i] = fl; a[i], LP[t, i], V[t, i] = me.act(e, i); On[t, i] = True; Act[t, i] = a[i]
+                buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), mk))
             if len(j): a[j] = them.act(e, j)[0]
             d = np.nonzero(on & free & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06) if len(d) else None
             e.step(a, kind); R[t], Dn[t] = e.rew, e.done == 1; games += float(e.done.sum()) / 8; pl += list(e.place[(e.done == 1) & learn])
@@ -85,14 +85,15 @@ def main():
             na = np.where(o, np.where(known, x, 0), na); nv = np.where(o, V[t], nv); pr = np.where(o, 0, pr); known = known | o
         I = [np.concatenate([b[q] for b in buf]) for q in range(2, 6)]; tt = np.concatenate([np.full(len(b[1]), b[0]) for b in buf]); ss = np.concatenate([b[1] for b in buf])
         k = ok[tt, ss]; X = [torch.from_numpy(x[k]).to(dev) for x in I]; tt, ss = tt[k], ss[k]; ad = torch.from_numpy(adv[tt, ss]).to(dev); v0 = torch.from_numpy(V[tt, ss]).to(dev); ret = ad + v0
-        ac, lp = torch.from_numpy(Act[tt, ss]).to(dev), torch.from_numpy(LP[tt, ss]).to(dev); n = len(ac); total += n; kl = 0.0; nb = 0
+        ac, lp = torch.from_numpy(Act[tt, ss]).to(dev), torch.from_numpy(LP[tt, ss]).to(dev); hd = torch.from_numpy(Held[tt, ss].astype(np.float32)).to(dev); n = len(ac); total += n; kl = 0.0; nb = 0
         for ep in range(A.epochs):
             p = torch.randperm(n, device=dev)[:n if ep == 0 else n // 2]          # the second pass revisits half
             for q in range(0, len(p), A.batch):
                 m = p[q:q + A.batch]; lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg, validate_args=False); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
                 g = ad[m]; g = (g - g.mean()) / (g.std() + 1e-6)
-                pi = -torch.min(r * g, r.clamp(.8, 1.2) * g).mean(); vl = (v - ret[m]).pow(2).mean(); en = D.entropy().mean()
-                loss = pi + .5 * vl - ent * en; opt.zero_grad(); loss.backward(); nn = torch.nn.utils.clip_grad_norm_(net.parameters(), .5); opt.step(); kl += (lp[m] - nl).mean().item(); nb += 1
+                h = hd[m]; pi = -((1 - h) * torch.min(r * g, r.clamp(.8, 1.2) * g) + h * 0.3 * g.exp().clamp(max=3) * nl).mean()      # seats held by the saving rule are copied, more so when it went well
+                vl = (v - ret[m]).pow(2).mean(); en = D.entropy().mean()
+                loss = pi + .5 * vl - ent * en; opt.zero_grad(); loss.backward(); nn = torch.nn.utils.clip_grad_norm_(net.parameters(), .5); opt.step(); kl += ((1 - h) * (lp[m] - nl)).mean().item(); nb += 1
             if kl / nb > 0.03: break
         it += 1; ev = 1 - ((ret - v0).var() / ret.var()).item()
         if it % 25 == 0: past.append(snap()); past = past[:1] + past[1:][-19:]

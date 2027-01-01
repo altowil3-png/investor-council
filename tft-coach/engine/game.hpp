@@ -396,7 +396,7 @@ class Game {
     return std::min(c, NCAND);
   }
   bool canHold(const Own &o, int it) const { if (o.it[2] >= 0) return false; if (o.it[0] >= 0 && (S->items[it].proc == P_THIEF || S->items[o.it[0]].proc == P_THIEF)) return false; for (int16_t q : o.it) if (q == it && S->items[it].kind >= IK_EMBLEM && S->items[it].kind != IK_RADIANT) return false; if (S->items[it].trait >= 0) { const auto &t = S->units[o.def].traits; if (std::find(t.begin(), t.end(), S->items[it].trait) != t.end()) return false; } return true; }
-  void maskOf(int s, uint8_t *m) const {
+  void maskOf(int s, uint8_t *m, bool wide = false) const {      // wide: what would be allowed without the saving rule
     std::memset(m, 0, N_ACT); const Player &p = P[s]; if (!p.alive || p.ended) return;
     if (p.phase == PH_AUG) { for (int i = 0; i < NAUG; i++) { m[A_AUG0 + i] = 1; m[A_AUGR0 + i] = (p.offerRolled >> (2 * i) & 3) < (event == EV_SCOUT ? 2 : 1); } return; }
     if (p.phase == PH_PICK) { for (int i = 0; i < p.np; i++) m[A_PICK0 + i] = 1; return; }
@@ -415,7 +415,7 @@ class Game {
     if (p.moves < MAX_MOVES) for (int i = 0; i < p.no; i++) if (p.own[i].board) m[A_MOVE] = 1;
     if (int db = p.mixed ? 0 : decibels(p)) for (int i = 0; i < NMIX; i++) { bool same = mixOf(db, i) == mixOf(db, p.mix); for (int j = 0; j < i; j++) same |= mixOf(db, i) == mixOf(db, j); m[A_PICK0 + i] = !same; }      // once a round; settings that come to the same split are shown once
     { bool worn = false; for (int i = 0; i < p.no; i++) worn |= p.own[i].it[0] >= 0; m[A_REMOVE] = p.removers > 0 && worn && p.ni + 3 <= MAX_INV; m[A_REFORGE] = p.reforgers > 0 && worn; bool any = false; for (int d : p.shop) any |= d >= 0; m[A_LOCK] = any && !p.shopLock; }
-    if (p.saver && !p.bot && stage >= 2 && stage < 4 && p.hp > 35) {      // no rolling below 54 gold, experience only at set rounds, no stray buys that drop an interest step
+    if (p.saver && !wide && !p.bot && stage >= 2 && stage < 4 && p.hp > 35) {      // no rolling below 54 gold, experience only at set rounds, no stray buys that drop an interest step
       if (p.gold < 54 && !p.freeRolls) m[A_ROLL] = 0; if (p.gold < 54 && round != 1 && round != 5) m[A_XP] = 0;
       if (p.gold >= 10 && !guided(p)) for (int i = 0; i < SHOP; i++) if (m[A_BUY0 + i] && (p.gold - S->units[p.shop[i]].cost) / 10 < p.gold / 10 && !copies(p, p.shop[i], 1)) m[A_BUY0 + i] = 0;
     }

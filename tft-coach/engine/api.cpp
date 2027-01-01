@@ -138,6 +138,8 @@ long env_fights(void *h) { long c = 0; for (auto &g : ((Env *)h)->g) c += g.figh
 // Overwrites one seat with a described position. units: [n][5] = champion, star, three items.
 void env_set_seat(void *h, int game, int seat, int hp, int gold, int level, int xp, int streak, const int32_t *un, int n, const int32_t *inv, int ni, const int32_t *shop) { setSeat(((Env *)h)->g[game], seat, hp, gold, level, xp, streak, un, n, inv, ni, shop, nullptr, 0); }
 void env_set_goal(void *h, const int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) { int v = g[i * SEATS + s]; if (v > -2 && e.g[i].P[s].alive && !e.g[i].over) { e.g[i].setTarget(e.g[i].P[s], v); e.g[i].arrange(e.g[i].P[s]); } } }
+// For seats under the saving rule: every action they could have taken without it. flag marks seats where the two differ.
+void env_wide(void *h, uint8_t *m, uint8_t *flag) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) { const Game &g = e.g[i]; const Player &p = g.P[s]; int k = i * SEATS + s; flag[k] = 0; if (!p.alive || p.ended || !p.saver || p.phase != PH_PLAN || g.stage < 2 || g.stage > 3) continue; uint8_t a[N_ACT]; g.maskOf(s, a); g.maskOf(s, m + (size_t)k * N_ACT, true); flag[k] = std::memcmp(a, m + (size_t)k * N_ACT, N_ACT) != 0; } }
 void env_get_goal(void *h, int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) g[i * SEATS + s] = e.g[i].code(e.g[i].P[s]); }
 void tft_vary(int on) { TUNE_VARY = on; }
 void tft_carries(int32_t *o, int n) { for (int i = 0; i < n; i++) o[i] = CARRIES[i].exchange(0); }

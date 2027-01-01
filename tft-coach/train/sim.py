@@ -5,7 +5,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEATS, SIDE, SHOP, OWN = 8, 16, 5, 20
-A_END, A_ROLL, A_XP, A_BUY0, A_UNIT0, A_ITEM0, A_AUG0, A_AUGR0, A_CAR0, A_FORM0, A_LOCK, A_PICK0, N_ACT = 0, 1, 2, 3, 8, 28, 40, 43, 46, 55, 61, 64, 69
+A_END, A_ROLL, A_XP, A_BUY0, A_UNIT0, A_ITEM0, A_AUG0, A_AUGR0, A_CAR0, A_FORM0, A_LOCK, A_PICK0, A_MOVE, A_HEX0, N_ACT = 0, 1, 2, 3, 8, 28, 40, 43, 46, 55, 61, 64, 69, 70, 98
 INFO = ["stage", "round", "level", "gold", "hp", "streak", "xp", "alive", "rolls", "strength", "over", "place"]
 L = C.CDLL(os.environ.get("TFT_LIB", os.path.join(ROOT, "build", "libtft.so")))
 P = C.c_void_p

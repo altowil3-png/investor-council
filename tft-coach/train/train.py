@@ -41,12 +41,13 @@ def main():
     S = Set(A.set)
     if A.ratings: load(S, A.ratings)
     net = make(S); GL = Goals(S, A.set); rng = np.random.default_rng(A.seed); opt = torch.optim.Adam(net.parameters(), A.lr, eps=1e-5, fused=True); ck = os.path.join(A.out, "last.pt")
+    names = [u["name"] for u in json.load(open(os.path.splitext(A.set)[0] + ".json"))["units"]]; share, car = np.zeros(S.U, np.float32), np.zeros(S.U, np.int32)
     it = total = games = 0; spent = 0.0; past = []
     if os.path.exists(ck):
-        z = torch.load(ck, weights_only=False); net.load_state_dict(z["net"]); opt.load_state_dict(z["opt"]); [g.update(fused=True, foreach=None) for g in opt.param_groups]; it, total, spent, past = z["it"], z["total"], z["spent"], z["past"]; games = z.get("games", 0)
+        z = torch.load(ck, weights_only=False); net.load_state_dict(z["net"]); opt.load_state_dict(z["opt"]); [g.update(fused=True, foreach=None) for g in opt.param_groups]; it, total, spent, past = z["it"], z["total"], z["spent"], z["past"]; games = z.get("games", 0); share = z.get("share", share)
         print("resumed at", it, flush=True)
     else: past = [copy.deepcopy(net.state_dict())]
-    L.tft_tune(*knobs(spent / 60 / max(A.total, spent / 60 + A.minutes))); e = Env(S, A.games, A.seed + 1000 * it + 1); old = make(S)
+    L.tft_vary(1); L.tft_tune(*knobs(spent / 60 / max(A.total, spent / 60 + A.minutes))); e = Env(S, A.games, A.seed + 1000 * it + 1); old = make(S)
     # Seat plan: most seats learn; some are earlier versions, and a few are scripted, so play stays varied.
     kind = np.zeros((A.games, 8), np.int32); isold = np.zeros((A.games, 8), bool)
     isold[:A.games // 2, 6:] = True; kind[-A.games // 8:, 5:] = [3, 4, 2]; kind, isold = kind.ravel(), isold.ravel()
@@ -55,7 +56,7 @@ def main():
     while (time.time() - t0) / 60 < A.minutes:
         old.load_state_dict(past[np.random.randint(len(past))]); me, them = mind(S, net), mind(S, old)
         prog = min(1, (spent + time.time() - t0) / 60 / max(A.total, spent / 60 + A.minutes)); ent = 0.02 * (1 - prog) + 0.004
-        sv, gw = knobs(prog); L.tft_tune(sv, gw)
+        sv, gw = knobs(prog); L.tft_tune(sv, gw); L.tft_vary(1); L.tft_carries(ptr(car), S.U)
         for g in opt.param_groups: g["lr"] = A.lr * (1 - 0.8 * prog)
         buf = []; R, Dn, On = np.zeros((T, N), np.float32), np.zeros((T, N), bool), np.zeros((T, N), bool)
         V, Act, LP = np.zeros((T + 1, N), np.float32), np.zeros((T, N), np.int64), np.zeros((T, N), np.float32); pl = []
@@ -65,9 +66,8 @@ def main():
                 a[i], LP[t, i], V[t, i] = me.act(e, i); On[t, i] = True; Act[t, i] = a[i]
                 buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), e.mask[i].copy()))
             if len(j): a[j] = them.act(e, j)[0]
-            d = np.nonzero(on & (kind == 0) & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06, (0.7, 0.8)) if len(d) else None
             e.step(a, kind); R[t], Dn[t] = e.rew, e.done == 1; games += float(e.done.sum()) / 8; pl += list(e.place[(e.done == 1) & learn])
-            if new is not None: new[e.done == 1] = -2; e.set_goal(new)
+        L.tft_carries(ptr(car), S.U); share = ((.9 * share if share.any() else 0) + (.1 if share.any() else 1) * car / max(1, car.sum())).astype(np.float32)      # who ends games as the carry
         # Value of each seat's next decision; seats waiting for others are bridged over.
         on = e.observe(); i = np.nonzero(on & learn)[0]; boot = np.zeros(N, np.float32); known = np.zeros(N, bool)
         if len(i): boot[i] = me.act(e, i)[2]; known[i] = True
@@ -97,14 +97,14 @@ def main():
         now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), games=round(games), saver=round(sv, 2), goal=round(gw, 3), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / nb, 4))
         if now - last_eval > EVERY:
             last_eval = now
-            L.tft_tune(0, gw)
+            rec["carries"] = {names[u]: round(float(share[u]), 2) for u in np.argsort(-share)[:10]}; L.tft_tune(0, gw); L.tft_vary(0)
             for name, b in BOTS.items(): rec[name] = [round(x, 3) for x in evaluate(net, S, GL, b)]
         if "curve" in rec or it % 10 == 0: log.write(json.dumps(rec) + "\n"); log.flush(); print(rec, flush=True)
         if halted: os.remove(stop); break
-        if now - last_save > 180: last_save = now; torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, spent=spent + now - t0, past=past), ck + ".tmp"); os.replace(ck + ".tmp", ck)
-    torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, spent=spent + time.time() - t0, past=past), ck)
+        if now - last_save > 180: last_save = now; torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, share=share, spent=spent + now - t0, past=past), ck + ".tmp"); os.replace(ck + ".tmp", ck)
+    torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), it=it, total=total, games=games, share=share, spent=spent + time.time() - t0, past=past), ck)
     if halted: print("stopped at", it, flush=True); return
-    L.tft_tune(0, 0.04); fin = {name: evaluate(net, S, GL, b, 600, 991) for name, b in BOTS.items()}; print("final", fin, flush=True); log.write(json.dumps(dict(final=fin, it=it, decisions=total)) + "\n")
+    L.tft_vary(0); L.tft_tune(0, 0.04); fin = {name: evaluate(net, S, GL, b, 600, 991) for name, b in BOTS.items()}; print("final", fin, flush=True); log.write(json.dumps(dict(final=fin, it=it, decisions=total)) + "\n")
 
 
 if __name__ == "__main__":

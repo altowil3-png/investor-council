@@ -28,7 +28,7 @@ function makeEngine(base) {
     policy(a) { const n = X.w_policy(a.t, a.seat, a.seed || 1), o = ints(n * 4), r = []; for (let k = 0; k < n; k++) r.push(o.slice(k * 4, k * 4 + 4)); return r; },
     team(a) { const n = X.w_team(a.t, a.seat), o = ints(n * 6), r = []; for (let k = 0; k < n; k++) r.push(o.slice(k * 6, k * 6 + 6)); return r; },
     place(a) { return a.cells.map((c, i) => withInts([c], p => X.w_placement(a.t, a.seat, p, a.reps, a.seed + (a.vary ? i : 0)))); },
-    game(a) { const n = X.w_game(a.seed), o = ints(n * 12 + 9), log = []; for (let k = 0; k < n; k++) log.push(o.slice(k * 12, k * 12 + 12)); return { log, places: o.slice(n * 12, n * 12 + 8), event: o[n * 12 + 8], fights: X.w_fights() }; },
+    game(a) { const avoid = a.avoid || [], n = withInts([avoid], p => X.w_game(a.seed, p, avoid.length)), o = ints(n * 12 + 9), log = []; for (let k = 0; k < n; k++) log.push(o.slice(k * 12, k * 12 + 12)); return { log, places: o.slice(n * 12, n * 12 + 8), event: o[n * 12 + 8], fights: X.w_fights() }; },
     fight(a) { const T = X.w_fight(a.k), o = ints(10 + 192), N = o[8]; const teams = [0, 1].map(s => { const r = []; for (let i = 0; i < 16; i++) { const u = o.slice(10 + (s * 16 + i) * 6, 16 + (s * 16 + i) * 6); if (u[0] >= 0) r.push(u); } return r; }); return { i: o[0], j: o[1], ghost: o[2], stage: o[3], round: o[4], winner: o[5], n: [o[6], o[7]], N, T, teams, f: new Float32Array(X.memory.buffer, X.w_frames(), T * N * 8).slice() }; },
   };
   return async (f, a) => { await api.init(); return f === "init" ? api.init() : api[f](a); };

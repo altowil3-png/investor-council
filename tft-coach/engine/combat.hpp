@@ -35,7 +35,7 @@ struct U {
 class Combat {
  public:
   const SetData &S; Rng rng; U u[MAX_UNITS]; int n = 0; uint64_t occ = 0; float t = 0;
-  std::vector<Frame> *rec = nullptr; float limit = MAX_TIME, drip = 0, taken0 = 0;      // drip: steady half-physical, half-magic damage on side 0, for measuring tanks
+  std::vector<Frame> *rec = nullptr; float limit = MAX_TIME, drip = 0, taken0 = 0; bool horn = true;      // drip: steady half-physical, half-magic damage on side 0, for measuring tanks
   const float *T[2][N_TS]; int tcount[2][N_TS]; int stage[2], level[2], ghouls[2]; float dmgSum[2]; int idol[2];
   Over ov[160]; int no = 0; UnitDef sdef[4];
   struct TMod { int16_t kind, stat; float v, a; } tmods[2][24]; int ntm[2] = {0, 0}; CMod fx[2][24]; int nfx[2] = {0, 0}; float gold[2] = {0, 0}; int bareDead[2] = {0, 0}, statues[2] = {0, 0}, dummyIx[2] = {-1, -1}, actor = -1; int pgold[2] = {30, 30}; uint32_t prism[2] = {0, 0}; float capSec[2] = {0, 0}; int insp[2] = {0, 0}; bool illAP[2] = {false, false}; int maiden[2] = {0, 0};

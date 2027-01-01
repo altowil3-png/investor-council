@@ -20,7 +20,7 @@ void champBegin(int i) {
     case GWEN: x.untT = V(5); for (int j = 0; j < n; j++) if (u[j].side == x.side && dist(i, j) <= 1) addBuff(u[j], S_DR, V(6), V(5)); break;
     case JANNA: for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side && std::fabs(hex().x[u[j].cell] - hex().x[x.cell]) <= 0.8f) stun(j, V(5)); break;
     case NUNU: x.regen += V(0); x.c[0] = 1; break;
-    case BARD: if (x.bare) { x.c[3] = 1; x.manamax += 130; } break;      // the horn stays on while he carries nothing: experience for a dearer ability
+    case BARD: if (x.bare && horn) { x.c[3] = 1; x.manamax += 130; } break;      // the horn stays on while he carries nothing: experience for a dearer ability
     case RAKAN: for (int k = 0; k < (int)V(5); k++) { int s = summon(x.side, freeNear(x.cell), x.maxhp * V(3), x.aa * V(4), x.as0, 2, x.armor, false); if (s < 0) break; } break;
     case TWISTEDFATE: { int b = -1, bd = 99; for (int j = 0; j < n; j++) if (j != i && u[j].alive && u[j].side == x.side && dist(i, j) < bd) { bd = dist(i, j); b = j; } x.asb += V(3); x.c[1] = (float)b; if (b >= 0) { u[b].asb += V(3); } break; }
     case VLADIMIR: x.vamp += V(0); break;

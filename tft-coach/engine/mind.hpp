@@ -2,6 +2,11 @@
 #pragma once
 #include "observe.hpp"
 
+#ifdef __wasm__
+#define PER_THREAD static          // the browser build runs one thread per worker
+#else
+#define PER_THREAD thread_local
+#endif
 namespace tft {
 struct Dense { int in = 0, out = 0; std::vector<float> w, b;      // w stored by input, so zero inputs are skipped
   void load(const float *&p, int i, int o) { in = i; out = o; w.resize((size_t)i * o); b.resize(o); for (int r = 0; r < o; r++) for (int c = 0; c < i; c++) w[(size_t)c * o + r] = *p++; for (float &v : b) v = *p++; }
@@ -16,7 +21,7 @@ struct Mind {
   }
   // Scores one observation. lg gets a score for every legal action (or is null for the value only). Mirrors train/net.py.
   float infer(const float *obs, const int32_t *ids, const float *tf, const uint8_t *m, float *lg) const {
-    thread_local std::vector<float> x, h1, h2, q, tk; x.assign(D + 5 * K + E, 0); std::memcpy(x.data(), obs, sizeof(float) * D); h1.resize(H); h2.resize(H); q.resize(6 * K); tk.assign(NTOK * K, 0);
+    PER_THREAD std::vector<float> x, h1, h2, q, tk; x.assign(D + 5 * K + E, 0); std::memcpy(x.data(), obs, sizeof(float) * D); h1.resize(H); h2.resize(H); q.resize(6 * K); tk.assign(NTOK * K, 0);
     static const int gs[6] = {0, 5, 25, 37, 40, 49}; float in[E + TOK_F];
     for (int gi = 0; gi < 5; gi++) for (int t = gs[gi]; t < gs[gi + 1]; t++) { const int32_t *d = &ids[t * 3]; if (!(d[0] + d[1] + d[2])) continue; for (int c = 0; c < E; c++) in[c] = eu[(size_t)d[0] * E + c] + ei[(size_t)d[1] * E + c] + ea[(size_t)d[2] * E + c]; std::memcpy(in + E, &tf[t * TOK_F], sizeof(float) * TOK_F); float *y = &tk[t * K]; slot.run(in, y); for (int c = 0; c < K; c++) { if (y[c] < 0) y[c] = 0; x[D + gi * K + c] += 0.3f * y[c]; } }
     for (int i = 0; i < MAX_AUG; i++) for (int c = 0; c < E; c++) x[D + 5 * K + c] += ea[(size_t)ids[NTOK * 3 + i] * E + c];
@@ -27,7 +32,7 @@ struct Mind {
     return o;
   }
   float run(const Game &g, int s, float *lg, std::vector<float> *dump = nullptr, std::vector<int32_t> *dids = nullptr) const {
-    thread_local std::vector<float> x, tf; thread_local std::vector<int32_t> ids; x.assign(D, 0); tf.assign(NTOK * TOK_F, 0); ids.assign(N_IDS, 0); observe(g, s, x.data(), ids.data(), tf.data());
+    PER_THREAD std::vector<float> x, tf; PER_THREAD std::vector<int32_t> ids; x.assign(D, 0); tf.assign(NTOK * TOK_F, 0); ids.assign(N_IDS, 0); observe(g, s, x.data(), ids.data(), tf.data());
     if (dump) { dump->assign(x.begin(), x.end()); dump->insert(dump->end(), tf.begin(), tf.end()); } if (dids) *dids = ids; uint8_t m[N_ACT]; if (lg) g.maskOf(s, m); return infer(x.data(), ids.data(), tf.data(), m, lg);
   }
   int sample(const float *lg, Rng &r, float temp) const { float m = -1e9f, t = 0, p[N_ACT]; for (int i = 0; i < N_ACT; i++) m = std::max(m, lg[i]); for (int i = 0; i < N_ACT; i++) t += p[i] = lg[i] < -1e8f ? 0 : std::exp((lg[i] - m) * temp); float z = r.uni() * t; int last = A_END; for (int i = 0; i < N_ACT; i++) if (p[i] > 0) { last = i; if ((z -= p[i]) < 0) return i; } return last; }

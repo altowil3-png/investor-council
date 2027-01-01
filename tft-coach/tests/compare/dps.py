@@ -11,5 +11,5 @@ print(len(R),'compared; median ratio',round(med,2)); lo=[x for x in R if x[0]<me
 
 # Half-way correction for champions still more than 20% away from the published figure (percent-health champions excluded).
 if "--write" in sys.argv:
-    fit = {i: round(max(-.3, min(.35, (1 / r) ** .5 - 1)), 3) for i, r in ((next(k for k, v in nm.items() if v == x[1]), x[0]) for x in R) if r < 5 and abs(r - 1) > .2}
+    fit = {i: round(max(-.3, min(.35, (1 / r) ** .5 - 1)), 3) for i, r in ((next(k for k, v in nm.items() if v == x[1]), x[0]) for x in R) if r < 5 and abs(r - 1) > .2 and i != 'DA_Bard19'}      # Bard's published figure seems to include his horn's mana without its cost
     json.dump(dict(source="published damage per second (tftraits.com, patch 19.2) against build/dps, square root of the ratio", fit=fit), open('/home/user/investor-council/tft-coach/data/fit19.json', 'w'), indent=0); print("corrections", len(fit), fit)

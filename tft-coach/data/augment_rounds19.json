@@ -3,1980 +3,3978 @@
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_FourFourTime"
+],
+"not_in_events": []
 },
 "DA_FourFourTime": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ThreeFourTime"
+],
+"not_in_events": []
 },
 "DA_AdvancedLoanPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_AdvancedLoan"
+],
+"not_in_events": []
 },
 "DA_AdvancedLoan": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_AdvancedLoanPlus"
+],
+"not_in_events": []
 },
 "DA_19_AimHigh": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_AllThatShimmers+": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_AllThatShimmers"
+],
+"not_in_events": []
 },
 "DA_AllThatShimmers": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_AllThatShimmers+"
+],
+"not_in_events": []
 },
 "DA_ArcaneViktory": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_19_ArcanistCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Arcanist trait active (at least 2 Arcanist champions)"
+"need": "the Arcanist trait active (at least 2 Arcanist champions)",
+"never_with": [
+"DA_19_ArcanistCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_ArcanistCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Arcanist trait active (at least 2 Arcanist champions)"
+"need": "the Arcanist trait active (at least 2 Arcanist champions)",
+"never_with": [
+"DA_19_ArcanistCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_ArmorStand": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Omelas"
+],
+"not_in_events": []
 },
 "DA_Ascension": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_PartialAscension"
+],
+"not_in_events": []
 },
 "DA_AugmentedPower": {
 "rounds": [
 "3-2"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Olaf19_HeroAugment": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+1
+]
 },
 "DA_BacklineBlueprint": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BackupBows": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CarveAPath",
+"DA_ExtraBuckles",
+"DA_FlowingTears"
+],
+"not_in_events": []
 },
 "DA_BandOfThievesIIPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BandOfThieves",
+"DA_BandOfThievesII",
+"DA_BandOfThievesIIPlusPlus"
+],
+"not_in_events": []
 },
 "DA_BandOfThievesIIPlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BandOfThieves",
+"DA_BandOfThievesII",
+"DA_BandOfThievesIIPlus"
+],
+"not_in_events": []
 },
 "DA_BandOfThievesII": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BandOfThieves",
+"DA_BandOfThievesIIPlus",
+"DA_BandOfThievesIIPlusPlus"
+],
+"not_in_events": []
 },
 "DA_BandOfThieves": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BandOfThievesII",
+"DA_BandOfThievesIIPlus",
+"DA_BandOfThievesIIPlusPlus"
+],
+"not_in_events": []
 },
 "DA_BaronsLair": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BattleOfTheBands": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_19_OceanSongCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Beach Pop trait active (at least 3 Beach Pop champions)"
+"need": "the Beach Pop trait active (at least 3 Beach Pop champions)",
+"never_with": [
+"DA_19_OceanSongCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_OceanSongCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Beach Pop trait active (at least 3 Beach Pop champions)"
+"need": "the Beach Pop trait active (at least 3 Beach Pop champions)",
+"never_with": [
+"DA_19_OceanSongCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_BeltOverflow": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BigGrabBag": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Augment19_Heartsteel_BigSolo": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BirthdayPresent": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BirthdayReunion": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Elise19_HeroAugment": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+1
+]
 },
 "DA_VIPAccessII": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_VIPAccessIIPlus": {
 "rounds": [
-"2-1"
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_VIPAccess": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_VIPAccessPlus": {
 "rounds": [
-"2-1"
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_VIPAccessPlusPlus": {
 "rounds": [
-"2-1"
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus"
+],
+"not_in_events": []
 },
 "DA_BodyguardTraining": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BonusGiftPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BonusGift",
+"DA_ConstructACompanion",
+"DA_ForgeAFriend",
+"DA_MissedConnections"
+],
+"not_in_events": []
 },
 "DA_BonusGift": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BonusGiftPlus",
+"DA_ConstructACompanion",
+"DA_ForgeAFriend",
+"DA_MissedConnections"
+],
+"not_in_events": []
 },
 "DA_BoosterPackPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BoosterPack",
+"DA_BoosterPackPlusPlus",
+"DA_PlotArmor"
+],
+"not_in_events": []
 },
 "DA_BoosterPackPlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BoosterPack",
+"DA_BoosterPackPlus",
+"DA_PlotArmor"
+],
+"not_in_events": []
 },
 "DA_BoosterPack": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BoosterPackPlus",
+"DA_BoosterPackPlusPlus"
+],
+"not_in_events": []
 },
 "DA_BoxingLessons": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BranchingOutPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BranchingOut"
+],
+"not_in_events": [
+15,
+16
+]
 },
 "DA_BranchingOut": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BranchingOutPlus"
+],
+"not_in_events": [
+15,
+16
+]
 },
 "DA_BuildABud": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_18_WeightTheWorth",
+"DA_WorththeWait",
+"DA_WorththeWaitII"
+],
+"not_in_events": [
+22
+]
 },
 "DA_BundleOShrooms": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_BuriedTreasuresIII": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ComponentQuest"
+],
+"not_in_events": []
 },
 "DA_CalculatedLoss": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+10
+]
 },
 "DA_CallToChaos": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CalledShot": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CapitalGainsII": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CapitalGainsI": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CaretakersAlly": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CaretakersFavor": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CarveAPath": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BackupBows",
+"DA_ExtraBuckles",
+"DA_FlowingTears"
+],
+"not_in_events": []
 },
 "DA_CasterApprentice": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CelestialBlessingII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CelestialBlessingI",
+"DA_CelestialBlessingIII"
+],
+"not_in_events": []
 },
 "DA_CelestialBlessingIII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CelestialBlessingI",
+"DA_CelestialBlessingII"
+],
+"not_in_events": []
 },
 "DA_CelestialBlessingI": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CelestialBlessingII",
+"DA_CelestialBlessingIII"
+],
+"not_in_events": []
 },
 "DA_ChampDeliveryPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ChampDeliveryPlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ChampDelivery": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ChampionAirdrop": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_19_ChoreographerCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Choreographer trait active (at least 2 Choreographer champions)"
+"need": "the Choreographer trait active (at least 2 Choreographer champions)",
+"never_with": [
+"DA_19_ChoreographerCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_ChoreographerCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Choreographer trait active (at least 2 Choreographer champions)"
+"need": "the Choreographer trait active (at least 2 Choreographer champions)",
+"never_with": [
+"DA_19_ChoreographerCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_VirtuososCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Classical trait active (at least 2 Classical champions)"
+"need": "the Classical trait active (at least 2 Classical champions)",
+"never_with": [
+"DA_19_VirtuososCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_VirtuososCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Classical trait active (at least 2 Classical champions)"
+"need": "the Classical trait active (at least 2 Classical champions)",
+"never_with": [
+"DA_19_VirtuososCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_ClearMind": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ClutteredMind",
+"DA_Expedition",
+"DA_PandorasBench"
+],
+"not_in_events": []
 },
 "DA_Cloning": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ClutteredMind": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ClearMind",
+"DA_Expedition",
+"DA_PandorasBench"
+],
+"not_in_events": []
 },
 "DA_CognitiveOverload": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ComebackStory": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CommerceCore": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ShoppingSpree",
+"DA_TradeSector",
+"DA_TradeSectorPlus"
+],
+"not_in_events": []
 },
 "DA_ComponentQuest": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BuriedTreasuresIII"
+],
+"not_in_events": []
 },
 "DA_ConstructACompanion": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BonusGift",
+"DA_BonusGiftPlus"
+],
+"not_in_events": []
 },
 "DA_CookingPot": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TacticiansKitchen",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_URF"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_Corrosion": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_CraftedCrafting": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_Flexible",
+"DA_HeartOfSteel",
+"DA_SalvageBin",
+"DA_SalvageBinPlus"
+],
+"not_in_events": [
+8,
+9,
+11,
+15
+]
 },
 "DA_CritQuintessence": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GainGold"
+],
+"not_in_events": []
 },
 "DA_CryMeARiver": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_LuckyGloves",
+"DA_LuckyGlovesPlus",
+"DA_MakeshiftArmorI",
+"DA_MakeshiftArmorII",
+"DA_PromisedProtection"
+],
+"not_in_events": []
 },
 "DA_CursedCrown": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_VerticalityI",
+"DA_VerticalityII",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+15,
+16
+]
 },
 "DA_CyberneticImplants_Gold": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoodForSomethingI",
+"DA_MakeshiftArmorI",
+"DA_MakeshiftArmorII"
+],
+"not_in_events": []
 },
 "DA_CyberneticUplink_Gold": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoodForSomethingI",
+"DA_MakeshiftArmorI",
+"DA_MakeshiftArmorII"
+],
+"not_in_events": []
 },
 "DA_Choreographer19_DanceParty": {
 "rounds": [
 "3-2"
 ],
-"need": "the Choreographer trait active (at least 2 Choreographer champions)"
+"need": "the Choreographer trait active (at least 2 Choreographer champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Lillia19_HeroAugment": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+1
+]
 },
 "DA_DeadlierBlades": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CraftedCrafting",
+"DA_DeadlierCaps",
+"DA_Flexible",
+"DA_HeartOfSteel",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_SeraphimsStaff",
+"DA_SoloPlate",
+"DA_SpiritOfRedemption",
+"DA_TwinGuardians"
+],
+"not_in_events": [
+9,
+15
+]
 },
 "DA_DeadlierCaps": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CraftedCrafting",
+"DA_DeadlierBlades",
+"DA_Flexible",
+"DA_HeartOfSteel",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_SeraphimsStaff",
+"DA_SoloPlate",
+"DA_SpiritOfRedemption",
+"DA_TwinGuardians"
+],
+"not_in_events": [
+9,
+15
+]
 },
 "DA_Swiftstriker19_DeathByAThousandCuts": {
 "rounds": [
 "2-1"
 ],
-"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)"
+"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_DemonVision19_Deathbringer": {
 "rounds": [
 "2-1"
 ],
-"need": "the Rock trait active (at least 3 Rock champions)"
+"need": "the Rock trait active (at least 3 Rock champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Jazz19_DigOnThis": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "the Jazz trait active (at least 2 Jazz champions)"
+"need": "the Jazz trait active (at least 2 Jazz champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_DoubleTrouble": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Dummify": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_NoScoutNoPivot",
+"DA_Pinata"
+],
+"not_in_events": []
 },
 "DA_DuoQueue": {
 "rounds": [
 "4-2"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_DuplicatorDeal": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_EarlyLearnings": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ElectrochargeII": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ElectrochargeI"
+],
+"not_in_events": []
 },
 "DA_ElectrochargeI": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ElectrochargeII"
+],
+"not_in_events": []
 },
 "DA_EpicRolldown": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_EpochPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Epoch"
+],
+"not_in_events": []
 },
 "DA_Epoch": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_EpochPlus"
+],
+"not_in_events": []
 },
 "DA_ThatsThatEspresso": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ExclusiveCustomization": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ExpectedUnexpectedness": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_MagicRoll",
+"DA_SlightlyMagicRoll"
+],
+"not_in_events": []
 },
 "DA_Expedition": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ClearMind",
+"DA_ClutteredMind",
+"DA_PandorasBench"
+],
+"not_in_events": []
 },
 "DA_ExtraBuckles": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BackupBows",
+"DA_CarveAPath",
+"DA_FlowingTears"
+],
+"not_in_events": []
 },
 "DA_FeelingLucky": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_FighterApprentice": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_FighterFlightII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_FighterFlight"
+],
+"not_in_events": []
 },
 "DA_FighterFlight": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_FighterFlightII"
+],
+"not_in_events": []
 },
 "DA_FindYourCenter": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Flexible": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CraftedCrafting",
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_HeartOfSteel",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_Slammin",
+"DA_SlamminPlus",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_URF"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_FlowingTears": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BackupBows",
+"DA_CarveAPath",
+"DA_ExtraBuckles"
+],
+"not_in_events": []
 },
 "DA_FocusedFire": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_IonicSpark19_ForeverBurningBrighter": {
 "rounds": [
 "2-1"
 ],
-"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ForgeAFriend": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BonusGift",
+"DA_BonusGiftPlus"
+],
+"not_in_events": []
 },
 "DA_ForgedInStrength": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+9,
+20
+]
 },
 "DA_18_FOURcing": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_FrontlineFoundation": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_FutureFocused": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_GainGold": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CritQuintessence"
+],
+"not_in_events": []
 },
 "DA_Pentakill19_GatheringStorm": {
 "rounds": [
 "2-1"
 ],
-"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+"need": "the Pentakill trait active (at least 3 Pentakill champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_GiantAndMighty": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_GildedSteel": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_GlassCannon_Gold": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GlassCannon_Silver"
+],
+"not_in_events": []
 },
 "DA_GlassCannon_Silver": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GlassCannon_Gold"
+],
+"not_in_events": []
 },
 "DA_GoldDestinyPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_GoldDestiny": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_GoldenGamblePlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldenGamble",
+"DA_GoldenGamblePlusPlus"
+],
+"not_in_events": []
 },
 "DA_GoldenGamblePlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldenGamble",
+"DA_GoldenGamblePlus"
+],
+"not_in_events": []
 },
 "DA_GoldenGamble": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldenGamblePlus",
+"DA_GoldenGamblePlusPlus"
+],
+"not_in_events": []
 },
 "DA_GoodForSomethingI": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CyberneticImplants_Gold",
+"DA_CyberneticUplink_Gold"
+],
+"not_in_events": []
 },
 "DA_GoodFOURtune": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_GroupHugII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DangerousDuet",
+"DA_DangerousDuetII",
+"DA_DangerousDuetIII",
+"DA_GroupHugI"
+],
+"not_in_events": []
 },
 "DA_GroupHugI": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DangerousDuet",
+"DA_DangerousDuetII",
+"DA_DangerousDuetIII",
+"DA_GroupHugII"
+],
+"not_in_events": []
 },
 "DA_HardBargain": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Kingslayer"
+],
+"not_in_events": []
 },
 "DA_HealingOrbsII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_HealingOrbsI": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_HeartOfSteel": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CraftedCrafting",
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_Flexible",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_SeraphimsStaff",
+"DA_SoloPlate",
+"DA_SpiritOfRedemption",
+"DA_TwinGuardians"
+],
+"not_in_events": [
+9,
+15
+]
 },
 "DA_19_HeartsteelCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)",
+"never_with": [
+"DA_19_HeartsteelCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_HeartsteelCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)",
+"never_with": [
+"DA_19_HeartsteelCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_HeartsteelPrismaticTourPlus": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTour",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTour",
+"DA_19_PentakillPrismaticTourPlus",
+"DA_19_TrueDamagePrismaticTour",
+"DA_Augment19_Heartsteel_SmallSquad"
+],
+"not_in_events": []
 },
 "DA_19_HeartsteelPrismaticTour": {
 "rounds": [
 "2-1"
 ],
-"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTour",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTour",
+"DA_19_PentakillPrismaticTourPlus",
+"DA_19_TrueDamagePrismaticTour",
+"DA_Augment19_Heartsteel_SmallSquad"
+],
+"not_in_events": []
 },
 "DA_HedgeFund": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Hustler",
+"DA_InvestedPlus",
+"DA_InvestedPlusPlus"
+],
+"not_in_events": []
 },
 "DA_HeroicGrabBagPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_HeroicGrabBag",
+"DA_HeroicGrabBagPlusPlus"
+],
+"not_in_events": []
 },
 "DA_HeroicGrabBagPlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_HeroicGrabBag",
+"DA_HeroicGrabBagPlus"
+],
+"not_in_events": []
 },
 "DA_HeroicGrabBag": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_HeroicGrabBagPlus",
+"DA_HeroicGrabBagPlusPlus"
+],
+"not_in_events": []
 },
 "DA_Kennen19_HeroAugment": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+1
+]
 },
 "DA_Renegade19_HighRolling": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "the Renegade trait active (at least 2 Renegade champions)"
+"need": "the Renegade trait active (at least 2 Renegade champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_19_HitmakerCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Hitmaker trait active (at least 2 Hitmaker champions)"
+"need": "the Hitmaker trait active (at least 2 Hitmaker champions)",
+"never_with": [
+"DA_19_HitmakerCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_HitmakerCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Hitmaker trait active (at least 2 Hitmaker champions)"
+"need": "the Hitmaker trait active (at least 2 Hitmaker champions)",
+"never_with": [
+"DA_19_HitmakerCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_HoldTheLine": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_SoloPlate",
+"DA_TwinGuardians"
+],
+"not_in_events": []
 },
 "DA_Hustler": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_HedgeFund",
+"DA_InvestedPlus",
+"DA_InvestedPlusPlus"
+],
+"not_in_events": []
 },
 "DA_19_IllBeatsCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Illbeats trait active (at least 2 Illbeats champions)"
+"need": "the Illbeats trait active (at least 2 Illbeats champions)",
+"never_with": [
+"DA_19_IllBeatsCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_IllBeatsCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Illbeats trait active (at least 2 Illbeats champions)"
+"need": "the Illbeats trait active (at least 2 Illbeats champions)",
+"never_with": [
+"DA_19_IllBeatsCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_Classical19_CombatAugment": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "the Classical trait active (at least 2 Classical champions)"
+"need": "the Classical trait active (at least 2 Classical champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_InfinityProtection": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_InvestedPlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_HedgeFund",
+"DA_Hustler",
+"DA_InvestedPlus"
+],
+"not_in_events": []
 },
 "DA_InvestedPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_HedgeFund",
+"DA_Hustler",
+"DA_InvestedPlusPlus"
+],
+"not_in_events": []
 },
 "DA_InvestmentStrategy": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_InvestmentStrategyI"
+],
+"not_in_events": []
 },
 "DA_InvestmentStrategyI": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_InvestmentStrategy"
+],
+"not_in_events": []
 },
 "DA_19_IonicSparkCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)",
+"never_with": [
+"DA_19_IonicSparkCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_IonicSparkCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)",
+"never_with": [
+"DA_19_IonicSparkCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_IonicSparkPrismaticTourPlus": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_KDAPrismaticTour",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTour",
+"DA_19_PentakillPrismaticTourPlus",
+"DA_19_TrueDamagePrismaticTour"
+],
+"not_in_events": []
 },
 "DA_19_IonicSparkPrismaticTour": {
 "rounds": [
 "2-1"
 ],
-"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTour",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTour",
+"DA_19_PentakillPrismaticTourPlus",
+"DA_19_TrueDamagePrismaticTour"
+],
+"not_in_events": []
 },
 "DA_IronAssets": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ItemGrabBag": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ItsMeBaby": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_19_JazzCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Jazz trait active (at least 2 Jazz champions)"
+"need": "the Jazz trait active (at least 2 Jazz champions)",
+"never_with": [
+"DA_19_JazzCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_JazzCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Jazz trait active (at least 2 Jazz champions)"
+"need": "the Jazz trait active (at least 2 Jazz champions)",
+"never_with": [
+"DA_19_JazzCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_JeweledLotus_II": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_JeweledLotus_I"
+],
+"not_in_events": []
 },
 "DA_JeweledLotus_I": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_JeweledLotus_II"
+],
+"not_in_events": []
 },
 "DA_19_KDACirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the K/DA trait active (at least 3 K/DA champions)"
+"need": "the K/DA trait active (at least 3 K/DA champions)",
+"never_with": [
+"DA_19_KDACrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_KDACrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the K/DA trait active (at least 3 K/DA champions)"
+"need": "the K/DA trait active (at least 3 K/DA champions)",
+"never_with": [
+"DA_19_KDACirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_KDAPrismaticTourPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "the K/DA trait active (at least 3 K/DA champions)"
+"need": "the K/DA trait active (at least 3 K/DA champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTour",
+"DA_19_PentakillPrismaticTour",
+"DA_19_PentakillPrismaticTourPlus",
+"DA_19_TrueDamagePrismaticTour"
+],
+"not_in_events": []
 },
 "DA_19_KDAPrismaticTour": {
 "rounds": [
 "2-1"
 ],
-"need": "the K/DA trait active (at least 3 K/DA champions)"
+"need": "the K/DA trait active (at least 3 K/DA champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTour",
+"DA_19_PentakillPrismaticTourPlus",
+"DA_19_TrueDamagePrismaticTour"
+],
+"not_in_events": []
 },
 "DA_Steamroll": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_KickStart": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Kingslayer": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_HardBargain"
+],
+"not_in_events": []
 },
 "DA_LateGameScaling": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_LateGameSpecialist": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_LevelUp"
+],
+"not_in_events": []
 },
 "DA_LatentForge": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+9,
+20
+]
 },
 "DA_LegionOfThrees": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+16
+]
 },
 "DA_LevelUp": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_LateGameSpecialist"
+],
+"not_in_events": []
 },
 "DA_Renekton19_HeroAugment": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_IonicSpark19_LightUpTheSky": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_LivingForge": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+9,
+20
+]
 },
 "DA_LuckyGlovesPlus": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CryMeARiver",
+"DA_LuckyGloves",
+"DA_MakeshiftArmorI",
+"DA_MakeshiftArmorII",
+"DA_PromisedProtection"
+],
+"not_in_events": []
 },
 "DA_LuckyGloves": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CryMeARiver",
+"DA_LuckyGlovesPlus",
+"DA_MakeshiftArmorI",
+"DA_MakeshiftArmorII",
+"DA_PromisedProtection"
+],
+"not_in_events": []
 },
 "DA_LuxurySubscription": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_MadScience": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_MagicRoll": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ExpectedUnexpectedness",
+"DA_SlightlyMagicRoll"
+],
+"not_in_events": []
 },
 "DA_MakeshiftArmorII": {
 "rounds": [
 "3-2"
 ],
-"need": "at least 4 of your champions holding no items"
+"need": "at least 4 of your champions holding no items",
+"never_with": [
+"DA_CryMeARiver",
+"DA_CyberneticImplants_Gold",
+"DA_CyberneticUplink_Gold",
+"DA_LuckyGloves",
+"DA_LuckyGlovesPlus",
+"DA_MakeshiftArmorI",
+"DA_PromisedProtection"
+],
+"not_in_events": []
 },
 "DA_MakeshiftArmorI": {
 "rounds": [
 "3-2"
 ],
-"need": "at least 4 of your champions holding no items"
+"need": "at least 4 of your champions holding no items",
+"never_with": [
+"DA_CryMeARiver",
+"DA_CyberneticImplants_Gold",
+"DA_CyberneticUplink_Gold",
+"DA_LuckyGloves",
+"DA_LuckyGlovesPlus",
+"DA_MakeshiftArmorII",
+"DA_PromisedProtection"
+],
+"not_in_events": []
 },
 "DA_Augment19_Manager_ManagementTrackPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "the Manager trait active (at least 2 Manager champions)"
+"need": "the Manager trait active (at least 2 Manager champions)",
+"never_with": [
+"DA_Augment19_Manager_ManagementTrack",
+"DA_Augment19_Manager_StakeholderMeeting",
+"DA_Augment19_Manager_StakeholderMeetingLate"
+],
+"not_in_events": []
 },
 "DA_Augment19_Manager_ManagementTrack": {
 "rounds": [
 "3-2"
 ],
-"need": "the Manager trait active (at least 2 Manager champions)"
+"need": "the Manager trait active (at least 2 Manager champions)",
+"never_with": [
+"DA_Augment19_Manager_ManagementTrackPlus",
+"DA_Augment19_Manager_StakeholderMeeting",
+"DA_Augment19_Manager_StakeholderMeetingLate"
+],
+"not_in_events": []
 },
 "DA_MarksmanApprentice": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_MaxBuild": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_OneBuffTwoBuff"
+],
+"not_in_events": []
 },
 "DA_Min_Max": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_MissedConnections": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BonusGift",
+"DA_BonusGiftPlus"
+],
+"not_in_events": []
 },
 "DA_MoneyHungryPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_MoneyHungry_NotBroken"
+],
+"not_in_events": []
 },
 "DA_MoneyHungry_NotBroken": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_MoneyHungryPlus"
+],
+"not_in_events": []
 },
 "DA_MoneyMonsoon": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_NestingAnvilsPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_NestingAnvils"
+],
+"not_in_events": [
+9,
+20
+]
 },
 "DA_NestingAnvils": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_NestingAnvilsPlus"
+],
+"not_in_events": [
+9,
+20
+]
 },
 "DA_NoScoutNoPivot": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Dummify",
+"DA_Pinata",
+"DA_Recombobulator"
+],
+"not_in_events": []
 },
 "DA_OneBuffTwoBuff": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_MaxBuild"
+],
+"not_in_events": []
 },
 "DA_OneTwoFive": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_OneTwosThree": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_IonicSpark19_OurHeartsAligned": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)"
+"need": "the Ionic Spark trait active (at least 3 Ionic Spark champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TrueDamage19_PainIntoPassion": {
 "rounds": [
 "2-1"
 ],
-"need": "the True Damage trait active (at least 3 True Damage champions)"
+"need": "the True Damage trait active (at least 3 True Damage champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_PandorasBench": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ClearMind",
+"DA_ClutteredMind",
+"DA_Expedition"
+],
+"not_in_events": []
 },
 "DA_PandorasItemsIIPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_Slammin",
+"DA_SlamminPlus",
+"DA_URF"
+],
+"not_in_events": [
+9,
+16
+]
 },
 "DA_PandorasItemsIIPlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_Slammin",
+"DA_SlamminPlus",
+"DA_URF"
+],
+"not_in_events": [
+9,
+16
+]
 },
 "DA_PandorasItemsIIMinus": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_Slammin",
+"DA_SlamminPlus",
+"DA_URF"
+],
+"not_in_events": [
+9,
+16
+]
 },
 "DA_PandorasItemsIII": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_Slammin",
+"DA_SlamminPlus",
+"DA_URF"
+],
+"not_in_events": [
+9,
+16
+]
 },
 "DA_PandorasItemsI": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_Slammin",
+"DA_SlamminPlus",
+"DA_URF"
+],
+"not_in_events": [
+9,
+16
+]
 },
 "DA_PartialAscension": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Ascension"
+],
+"not_in_events": []
 },
 "DA_PatienceIsAVirtue": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+10
+]
 },
 "DA_PatientStudy": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_19_PentakillCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+"need": "the Pentakill trait active (at least 3 Pentakill champions)",
+"never_with": [
+"DA_19_PentakillCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_PentakillCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+"need": "the Pentakill trait active (at least 3 Pentakill champions)",
+"never_with": [
+"DA_19_PentakillCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_PentakillPrismaticTourPlus": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+"need": "the Pentakill trait active (at least 3 Pentakill champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTour",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTour",
+"DA_19_TrueDamagePrismaticTour"
+],
+"not_in_events": []
 },
 "DA_19_PentakillPrismaticTour": {
 "rounds": [
 "2-1"
 ],
-"need": "the Pentakill trait active (at least 3 Pentakill champions)"
+"need": "the Pentakill trait active (at least 3 Pentakill champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTour",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTourPlus",
+"DA_19_TrueDamagePrismaticTour"
+],
+"not_in_events": []
 },
 "DA_Pinata": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Dummify",
+"DA_NoScoutNoPivot"
+],
+"not_in_events": []
 },
 "DA_Pilfer": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_PlotArmor": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_BoosterPackPlus",
+"DA_BoosterPackPlusPlus"
+],
+"not_in_events": []
 },
 "DA_PortableForge": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+9,
+20
+]
 },
 "DA_PrismaticDestinyPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_PrismaticDestiny": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_PrismaticTicket": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+10
+]
 },
 "DA_PromisedProtection": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CryMeARiver",
+"DA_LuckyGloves",
+"DA_LuckyGlovesPlus",
+"DA_MakeshiftArmorI",
+"DA_MakeshiftArmorII"
+],
+"not_in_events": []
 },
 "DA_Sett19_HeroAugment": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+1
+]
 },
 "DA_19_PyramidScheme": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_QuickStreaks": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_RadiantRascal": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_RadiantRelic": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Recombobulator": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_NoScoutNoPivot"
+],
+"not_in_events": []
 },
 "DA_19_RenegadeCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Renegade trait active (at least 2 Renegade champions)"
+"need": "the Renegade trait active (at least 2 Renegade champions)",
+"never_with": [
+"DA_19_RenegadeCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_RenegadeCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Renegade trait active (at least 2 Renegade champions)"
+"need": "the Renegade trait active (at least 2 Renegade champions)",
+"never_with": [
+"DA_19_RenegadeCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_Replication": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Glitterbomb19_RerollExe": {
 "rounds": [
 "2-1"
 ],
-"need": "the Hyperpop trait active (at least 2 Hyperpop champions)"
+"need": "the Hyperpop trait active (at least 2 Hyperpop champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ReunionShowII": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ReunionShowI"
+],
+"not_in_events": []
 },
 "DA_ReunionShowI": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ReunionShowII"
+],
+"not_in_events": []
 },
 "DA_DemonVision19_RockAllNite": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "the Rock trait active (at least 3 Rock champions)"
+"need": "the Rock trait active (at least 3 Rock champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_19_DemonVisionCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Rock trait active (at least 3 Rock champions)"
+"need": "the Rock trait active (at least 3 Rock champions)",
+"never_with": [
+"DA_19_DemonVisionCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_DemonVisionCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Rock trait active (at least 3 Rock champions)"
+"need": "the Rock trait active (at least 3 Rock champions)",
+"never_with": [
+"DA_19_DemonVisionCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_RollingForDays": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+10
+]
 },
 "DA_Royalties": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_TacticiansKitchen"
+],
+"not_in_events": []
 },
 "DA_KDA19_RunningWild": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the K/DA trait active (at least 3 K/DA champions)"
+"need": "the K/DA trait active (at least 3 K/DA champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Omelas": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ArmorStand"
+],
+"not_in_events": []
 },
 "DA_SalvageBinPlus": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CraftedCrafting",
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_Flexible",
+"DA_HeartOfSteel",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBin",
+"DA_URF"
+],
+"not_in_events": [
+8,
+9,
+11,
+15,
+16
+]
 },
 "DA_SalvageBin": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CraftedCrafting",
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_Flexible",
+"DA_HeartOfSteel",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBinPlus",
+"DA_URF"
+],
+"not_in_events": [
+8,
+9,
+11,
+15,
+16
+]
 },
 "DA_SeraphimsStaff": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_HeartOfSteel",
+"DA_SoloPlate",
+"DA_SpiritOfRedemption",
+"DA_TwinGuardians"
+],
+"not_in_events": []
 },
 "DA_ShimmerscaleEssence": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_ShoppingSpree": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CommerceCore",
+"DA_TradeSector",
+"DA_TradeSectorPlus"
+],
+"not_in_events": []
 },
 "DA_SilverDestinyPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_SilverDestinyPlusPlus": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestiny",
+"DA_SilverDestinyPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_SilverDestiny": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_GoldDestiny",
+"DA_GoldDestinyPlus",
+"DA_PrismaticDestiny",
+"DA_PrismaticDestinyPlus",
+"DA_SilverDestinyPlus",
+"DA_SilverDestinyPlusPlus",
+"DA_VIPAccess",
+"DA_VIPAccessII",
+"DA_VIPAccessIIPlus",
+"DA_VIPAccessPlus",
+"DA_VIPAccessPlusPlus"
+],
+"not_in_events": []
 },
 "DA_SilverSpoon": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_SlamminPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_Slammin"
+],
+"not_in_events": [
+16
+]
 },
 "DA_Slammin": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_Flexible",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SlamminPlus"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_MosherCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Slayer trait active (at least 2 Slayer champions)"
+"need": "the Slayer trait active (at least 2 Slayer champions)",
+"never_with": [
+"DA_19_MosherCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_MosherCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Slayer trait active (at least 2 Slayer champions)"
+"need": "the Slayer trait active (at least 2 Slayer champions)",
+"never_with": [
+"DA_19_MosherCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_SliceOfLife": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_SlightlyMagicRoll": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_ExpectedUnexpectedness",
+"DA_MagicRoll"
+],
+"not_in_events": []
 },
 "DA_SmallGrabBag": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Augment19_Heartsteel_SmallSquad": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "the Heartsteel trait active (at least 1 Heartsteel champions)"
+"need": "the Heartsteel trait active (at least 1 Heartsteel champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus"
+],
+"not_in_events": []
 },
 "DA_SoloLeveling": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_SoloPlate": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_HeartOfSteel",
+"DA_HoldTheLine",
+"DA_SeraphimsStaff",
+"DA_SpiritOfRedemption",
+"DA_TwinGuardians"
+],
+"not_in_events": []
 },
 "DA_SoulAwakening": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_SpeedyDoubleKill": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_SpiritOfRedemption": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_HeartOfSteel",
+"DA_SeraphimsStaff",
+"DA_SoloPlate",
+"DA_TwinGuardians"
+],
+"not_in_events": []
 },
 "DA_SpreadingRootsPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CursedCrown",
+"DA_Flexible",
+"DA_SpreadingRoots",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_URF",
+"DA_VerticalityI",
+"DA_VerticalityII",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_SpreadingRoots": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CursedCrown",
+"DA_Flexible",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_URF",
+"DA_VerticalityI",
+"DA_VerticalityII",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_Staffsmith": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_StaffSmith1": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Augment19_Manager_StakeholderMeetingLate": {
 "rounds": [
 "4-2"
 ],
-"need": "the Manager trait active (at least 2 Manager champions)"
+"need": "the Manager trait active (at least 2 Manager champions)",
+"never_with": [
+"DA_Augment19_Manager_ManagementTrack",
+"DA_Augment19_Manager_ManagementTrackPlus",
+"DA_Augment19_Manager_StakeholderMeeting"
+],
+"not_in_events": []
 },
 "DA_Augment19_Manager_StakeholderMeeting": {
 "rounds": [
 "3-2"
 ],
-"need": "the Manager trait active (at least 2 Manager champions)"
+"need": "the Manager trait active (at least 2 Manager champions)",
+"never_with": [
+"DA_Augment19_Manager_ManagementTrack",
+"DA_Augment19_Manager_ManagementTrackPlus",
+"DA_Augment19_Manager_StakeholderMeetingLate"
+],
+"not_in_events": []
 },
 "DA_KDA19_StarPower": {
 "rounds": [
 "2-1"
 ],
-"need": "the K/DA trait active (at least 3 K/DA champions)"
+"need": "the K/DA trait active (at least 3 K/DA champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_StatsOnStatsII": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_StatsOnStats": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_DangerousDuetII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DangerousDuet",
+"DA_DangerousDuetIII",
+"DA_GroupHugI",
+"DA_GroupHugII"
+],
+"not_in_events": []
 },
 "DA_DangerousDuetIII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DangerousDuet",
+"DA_DangerousDuetII",
+"DA_GroupHugI",
+"DA_GroupHugII"
+],
+"not_in_events": []
 },
 "DA_DangerousDuet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DangerousDuetII",
+"DA_DangerousDuetIII",
+"DA_GroupHugI",
+"DA_GroupHugII"
+],
+"not_in_events": []
 },
 "DA_SubmitToThePit": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_SweetTreats": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+9,
+20
+]
 },
 "DA_19_SwiftstrikerCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)"
+"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)",
+"never_with": [
+"DA_19_SwiftstrikerCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_SwiftstrikerCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)"
+"need": "the Swiftstriker trait active (at least 2 Swiftstriker champions)",
+"never_with": [
+"DA_19_SwiftstrikerCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_SwordOverflow": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Swordsmith": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_SwordSmith1": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TacticiansKitchen": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_Royalties",
+"DA_TraitLadder"
+],
+"not_in_events": []
 },
 "DA_TankApprentice": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TeamBuilding": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TheDropGold": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_TheDrop"
+],
+"not_in_events": []
 },
 "DA_TheDrop": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_TheDropGold"
+],
+"not_in_events": []
 },
 "DA_TheGoldenDragon": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_GoldenEgg": {
 "rounds": [
 "4-2"
 ],
-"need": "your Tactician not being low on Health"
+"need": "your Tactician not being low on Health",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Heavenscale19_TheImmortalJourney": {
 "rounds": [
 "3-2"
 ],
-"need": "the Gu Feng trait active (at least 2 Gu Feng champions)"
+"need": "the Gu Feng trait active (at least 2 Gu Feng champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TheTower": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TheTraitTreePlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CursedCrown",
+"DA_Flexible",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TraitLadder",
+"DA_URF",
+"DA_VerticalityI",
+"DA_VerticalityII",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_TheTraitTree": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CursedCrown",
+"DA_Flexible",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_URF",
+"DA_VerticalityI",
+"DA_VerticalityII",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_ThreeStepsAhead": {
 "rounds": [
 "4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Annie19_HeroAugment": {
 "rounds": [
 "2-1"
 ],
-"need": ""
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TimeSkip": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TonsOfStatsI": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TonsOfStatsII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_TradeSectorPlus": {
 "rounds": [
 "3-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CommerceCore",
+"DA_ShoppingSpree",
+"DA_TradeSector"
+],
+"not_in_events": []
 },
 "DA_TradeSector": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CommerceCore",
+"DA_ShoppingSpree",
+"DA_TradeSectorPlus"
+],
+"not_in_events": []
 },
 "DA_TraitLadder": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_CursedCrown",
+"DA_Flexible",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TacticiansKitchen",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_URF",
+"DA_VerticalityI",
+"DA_VerticalityII",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_19_TrueDamageCirclet": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "the True Damage trait active (at least 3 True Damage champions)"
+"need": "the True Damage trait active (at least 3 True Damage champions)",
+"never_with": [
+"DA_19_TrueDamageCrown"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_TrueDamageCrown": {
 "rounds": [
 "2-1"
 ],
-"need": "the True Damage trait active (at least 3 True Damage champions)"
+"need": "the True Damage trait active (at least 3 True Damage champions)",
+"never_with": [
+"DA_19_TrueDamageCirclet"
+],
+"not_in_events": [
+16
+]
 },
 "DA_19_TrueDamagePrismaticTour": {
 "rounds": [
 "4-2"
 ],
-"need": "the True Damage trait active (at least 3 True Damage champions)"
+"need": "the True Damage trait active (at least 3 True Damage champions)",
+"never_with": [
+"DA_19_HeartsteelPrismaticTour",
+"DA_19_HeartsteelPrismaticTourPlus",
+"DA_19_IonicSparkPrismaticTour",
+"DA_19_IonicSparkPrismaticTourPlus",
+"DA_19_KDAPrismaticTour",
+"DA_19_KDAPrismaticTourPlus",
+"DA_19_PentakillPrismaticTour",
+"DA_19_PentakillPrismaticTourPlus"
+],
+"not_in_events": []
 },
 "DA_TwinGuardians": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_DeadlierBlades",
+"DA_DeadlierCaps",
+"DA_HeartOfSteel",
+"DA_HoldTheLine",
+"DA_SeraphimsStaff",
+"DA_SoloPlate",
+"DA_SpiritOfRedemption"
+],
+"not_in_events": []
 },
 "DA_Oceansong19_EconAugment": {
 "rounds": [
 "2-1"
 ],
-"need": "the Beach Pop trait active (at least 3 Beach Pop champions)"
+"need": "the Beach Pop trait active (at least 3 Beach Pop champions)",
+"never_with": [],
+"not_in_events": []
 },
 "DA_UpwardMobility": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_URF": {
 "rounds": [
-"2-1"
+"2-1",
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_CookingPot",
+"DA_Flexible",
+"DA_PandorasItemsI",
+"DA_PandorasItemsIII",
+"DA_PandorasItemsIIMinus",
+"DA_PandorasItemsIIPlus",
+"DA_PandorasItemsIIPlusPlus",
+"DA_SalvageBin",
+"DA_SalvageBinPlus",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder"
+],
+"not_in_events": [
+9,
+15,
+16
+]
 },
 "DA_UrfsGrabBag": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_VerticalityII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "at least 4 of your champions sharing one trait"
+"need": "at least 4 of your champions sharing one trait",
+"never_with": [
+"DA_CursedCrown",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_VerticalityI",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+16
+]
 },
 "DA_VerticalityIII": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "at least 4 of your champions sharing one trait"
+"need": "at least 4 of your champions sharing one trait",
+"never_with": [
+"DA_CursedCrown",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_VerticalityI",
+"DA_VerticalityII"
+],
+"not_in_events": [
+16
+]
 },
 "DA_VerticalityI": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "at least 4 of your champions sharing one trait"
+"need": "at least 4 of your champions sharing one trait",
+"never_with": [
+"DA_CursedCrown",
+"DA_SpreadingRoots",
+"DA_SpreadingRootsPlus",
+"DA_TheTraitTree",
+"DA_TheTraitTreePlus",
+"DA_TraitLadder",
+"DA_VerticalityII",
+"DA_VerticalityIII"
+],
+"not_in_events": [
+16
+]
 },
 "DA_WandOverflow": {
 "rounds": [
-"3-2"
+"3-2",
+"4-2"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_Warpath": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_WeStickTogether": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": [
+16
+]
 },
 "DA_18_WeightTheWorth": {
 "rounds": [
 "3-2"
 ],
-"need": "at least 7 copies of one champion in your possession"
+"need": "at least 7 copies of one champion in your possession",
+"never_with": [
+"DA_BuildABud",
+"DA_WorththeWait",
+"DA_WorththeWaitII"
+],
+"not_in_events": [
+22
+]
 },
 "DA_WorldTour": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_WorththeWaitII": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_18_WeightTheWorth",
+"DA_BuildABud",
+"DA_WorththeWait"
+],
+"not_in_events": [
+22
+]
 },
 "DA_WorththeWait": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [
+"DA_18_WeightTheWorth",
+"DA_BuildABud",
+"DA_WorththeWaitII"
+],
+"not_in_events": [
+22
+]
 },
 "DA_WovenMagic": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
 },
 "DA_YoungAndWildAndFree": {
 "rounds": [
 "2-1"
 ],
-"need": "No requirement."
+"need": "No requirement.",
+"never_with": [],
+"not_in_events": []
+},
+"DA_BeltSmith1": {
+"rounds": [
+"4-2"
+],
+"need": "",
+"never_with": [],
+"not_in_events": [],
+"guess": true
+},
+"DA_BeltSmith2": {
+"rounds": [
+"4-2"
+],
+"need": "",
+"never_with": [],
+"not_in_events": [],
+"guess": true
+},
+"DA_StarOfTheShow": {
+"rounds": [
+"2-1"
+],
+"need": "",
+"never_with": [],
+"not_in_events": [],
+"guess": true
+},
+"DA_KnowledgeDownload": {
+"rounds": [
+"3-2",
+"4-2"
+],
+"need": "",
+"never_with": [],
+"not_in_events": [],
+"guess": true
 }
 }

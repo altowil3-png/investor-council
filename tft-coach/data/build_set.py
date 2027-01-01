@@ -105,6 +105,8 @@ ARTI = {   # artifacts and support items
 }
 EMB_EXTRA = {"DA_Frontman19": ("EMB_FRONT", ["EmpoweredAttackCadence", "PercentHealthDamage"]), "DA_Swiftstriker19": ("EMB_SWIFT", ["OnHitTrueDamage"]), "DA_Mosher19": ("EMB_SLAYER", ["EnemyHealthBasedDamageIncrease"]), "DA_Renegade19": ("EMB_RENEGADE", ["EmpoweredCritDamageChance", "EmpoweredAdditionalCritDamage"]), "DA_Juggernaut19": ("EMB_JUGG", ["DamageAmpPer1000Health"]), "DA_Choreographer19": ("EMB_CHOREO", ["IncomingHealShieldBonus", "BackAttackSpeedMultiplierMinusOne"]), "DA_Bodyguard19": ("EMB_BODY", ["ResistConversionRatio"]), "DA_Virtuosos19": ("EMB_CLASSIC", ["CaptivateDuration"]), "DA_Arcanist19": ("EMB_ARCANIST", ["ManaOnKill"])}
 EMB_STAT = [("AD", "EmblemAD"), ("AP", "EmblemAP"), ("AS", "EmblemAS"), ("ARMOR", "EmblemArmor"), ("CRIT", "EmblemCritChance"), ("AMP", "EmblemDA"), ("DR", "EmblemDR"), ("HP", "EmblemHealth"), ("MR", "EmblemMR"), ("REGEN", "EmblemManaRegen"), ("VAMP", "EmblemOmnivamp")]
+# The traits that are classes; every other trait is a band or belongs to one champion.
+CLASSES = ["Arcanist", "Renegade", "Hitmaker", "Bodyguard", "Frontman", "Choreographer", "Encore", "Juggernaut", "Manager", "Mosher", "Prodigy", "Swiftstriker", "Trickshot"]
 CROWNS = ["TacticiansCrown", "TacticiansShield", "TacticiansCape"]
 COMPS = [("BFSword", "AD", "AD%"), ("NeedlesslyLargeRod", "AP", "AP"), ("RecurveBow", "AS", "ASMinusOne"), ("TearOfTheGoddess", "REGEN", "ManaRegen"), ("ChainVest", "ARMOR", "Armor"), ("NegatronCloak", "MR", "MR"), ("GiantsBelt", "HP", "Health"), ("SparringGloves", "CRIT", "CritChance"), ("Spatula", None, None), ("FryingPan", None, None)]
 
@@ -198,11 +200,18 @@ def main():
             v = e.get(k); return ("%.6g" % (v * mul)) if isinstance(v, (int, float)) else "?"
         return re.sub(r"\s+", " ", re.sub(r"@([^@]+)@", r, t)).strip()
     cname = {"BF Sword": 0, "Needlessly Large Rod": 1, "Recurve Bow": 2, "Tear Of The Goddess": 3, "Chain Vest": 4, "Negatron Cloak": 5, "Giant's Belt": 6, "Sparring Gloves": 7}
-    ctx = dict(ST=ST, unit={u["name"]: i for i, u in enumerate(meta["units"])}, item=iid, itemname={x["name"]: i for i, x in enumerate(meta["items"]) if x["kind"] in (1, 4)}, trait=tapi, traitname={t["name"].lower(): i for i, t in enumerate(meta["traits"])}, compname=cname)
+    ctx = dict(ST=ST, unit={u["name"]: i for i, u in enumerate(meta["units"])}, item=iid, itemname={x["name"]: i for i, x in enumerate(meta["items"]) if x["kind"] in (1, 4)}, trait=tapi, traitname={t["name"].lower(): i for i, t in enumerate(meta["traits"])}, compname=cname, table={k: i for i, k in enumerate(TAB["tables"])})
     augs, left = augments.build([by[a] for a in s["augments"] if a in by], ctx, clean); meta["augments"] = [dict(id=a["id"], name=a["name"], tier=a["tier"], text=a["text"]) for a in augs]
     for a in augs:          # rounds it can appear in (bits for 2-1, 3-2, 4-2) and a trait that must already be active
-        w = WHENS.get(a["id"], {}); mask = sum(1 << ["2-1", "3-2", "4-2"].index(r) for r in w.get("rounds", []) if r in ("2-1", "3-2", "4-2")) or 7; m = re.match(r"the (.+?) trait active \(at least (\d+)", w.get("need", "")); t = ctx["traitname"].get(m[1].lower(), -1) if m else -1
-        out.append(f"AUG {a['id']} {a['tier']} {mask} {t} {int(m[2]) if m and t >= 0 else 0} {len(a['ops'])} " + " ".join(" ".join(num(x) for x in o) for o in a["ops"]))
+        w = WHENS.get(a["id"], {}); mask = sum(1 << ["2-1", "3-2", "4-2"].index(r) for r in w.get("rounds", []) if r in ("2-1", "3-2", "4-2")) or 7; m = re.match(r"the (.+?) trait active \(at least (\d+)", w.get("need", "")); t = ctx["traitname"].get(m[1].lower(), -1) if m else -1; k = int(m[2]) if m and t >= 0 else 0
+        for s, c, v in (("holding no items", -2, 4), ("sharing one trait", -3, 4), ("not being low on Health", -4, 30)):      # other conditions; 30 health as low is a guess
+            if s in w.get("need", ""): t, k = c, v
+        out.append(f"AUG {a['id']} {a['tier']} {mask} {t} {k} {len(a['ops'])} " + " ".join(" ".join(num(x) for x in o) for o in a["ops"]))
+    at = {a["id"]: i for i, a in enumerate(augs)}
+    for a in augs:          # opening events that rule it out (bits), and augments it never appears together with
+        w = WHENS.get(a["id"], {}); no = [at[x] for x in w.get("never_with", []) if x in at]; ev = sum(1 << e for e in w.get("not_in_events", []))
+        if no or ev: out.append(f"CLASH {at[a['id']]} {ev} {len(no)} " + " ".join(map(str, no)))
+    cl = [tapi[f"DA_{t}19"] for t in CLASSES]; out.append(f"CLASS {len(cl)} " + " ".join(map(str, cl)))
     W0, KI = augments.W["NOW"], augments.K; names = {}; tabs = list(TAB["tables"])
     for u in meta["units"]: names.setdefault(u["name"].split(" (")[0], uid[u["id"]])
     names["Akali"] = uid["DA_Akali_TrueDamage19"]

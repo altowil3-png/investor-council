@@ -326,7 +326,7 @@ AUG DA_WorththeWaitII 2 1 -1 0 2 0 0 8 2 1 2 -2 1 0 8 0 1 1 -3
 AUG DA_PatientStudy 1 1 -1 0 2 9 0 1 2 0 0 0 10 0 1 3 0 0 0
 AUG DA_BuriedTreasuresIII 2 1 -1 0 2 0 0 4 -1 1 0 0 4 6 4 -1 1 0 0
 AUG DA_GlassCannon_Gold 1 2 -1 0 2 0 0 21 1 1 -0.2 0 0 0 21 1 12 0.25 0
-AUG DA_ItemGrabBag 0 1 -1 0 1 0 0 5 -1 1 -1 -1
+AUG DA_ItemGrabBag 0 1 -1 0 1 0 0 5 -1 1 -2 -1
 AUG DA_CalledShot 0 1 -1 0 2 0 0 20 4 0 0 0 0 0 0 4 0 0 0
 AUG DA_GlassCannon_Silver 0 2 -1 0 2 0 0 21 1 1 -0.2 0 0 0 21 1 12 0.16 0
 AUG DA_HeroicGrabBag 1 1 -1 0 2 0 0 11 3 2 0 0 0 0 0 6 0 0 0
@@ -339,7 +339,7 @@ AUG DA_SilverSpoon 0 1 -1 0 1 0 0 1 10 0 0 0
 AUG DA_CalculatedLoss 1 1 -1 0 2 10 0 0 2 0 0 0 10 0 2 1 0 0 0
 AUG DA_RollingForDays 0 2 -1 0 1 0 0 2 10 0 0 0
 AUG DA_LatentForge 0 1 -1 0 1 7 8 5 -2 1 -1 -1
-AUG DA_IronAssets 0 1 -1 0 2 0 0 4 -1 1 0 0 0 0 0 3 0 0 0
+AUG DA_IronAssets 0 1 -1 0 2 0 0 4 -2 1 0 0 0 0 0 3 0 0 0
 AUG DA_InvestedPlus 2 2 -1 0 2 0 0 0 26 0 0 0 0 0 29 1 0 0 0
 AUG DA_InvestedPlusPlus 2 4 -1 0 2 0 0 0 45 0 0 0 0 0 29 1 0 0 0
 AUG DA_HealingOrbsI 0 2 -1 0 1 0 0 23 1 250 0 0
@@ -349,7 +349,7 @@ AUG DA_SwordOverflow 2 2 -1 0 1 0 0 4 0 4 0 0
 AUG DA_TradeSector 1 1 -1 0 2 1 0 2 1 0 0 0 0 0 0 2 0 0 0
 AUG DA_UpwardMobility 2 1 -1 0 3 0 0 18 1 0 0 0 6 0 3 2 0 0 0 6 0 2 2 0 0 0
 AUG DA_InvestmentStrategyI 1 1 -1 0 2 0 0 24 8 0 0 0 0 0 0 3 0 0 0
-AUG DA_CaretakersFavor 1 1 -1 0 4 5 5 4 -1 1 0 0 5 6 4 -1 1 0 0 5 7 4 -1 1 0 0 5 8 4 -1 1 0 0
+AUG DA_CaretakersFavor 1 1 -1 0 4 5 5 4 -2 1 0 0 5 6 4 -2 1 0 0 5 7 4 -2 1 0 0 5 8 4 -2 1 0 0
 AUG DA_YoungAndWildAndFree 0 1 -1 0 1 0 0 0 5 0 0 0
 AUG DA_BeltOverflow 2 2 -1 0 1 0 0 4 6 4 0 0
 AUG DA_PrismaticTicket 2 1 -1 0 1 0 0 19 0.45 0 0 0
@@ -390,8 +390,8 @@ AUG DA_CraftedCrafting 0 1 -1 0 1 0 0 29 4 2 0 0
 AUG DA_PandorasItemsI 0 1 -1 0 2 0 0 29 16 0 0 0 0 0 4 -1 1 0 0
 AUG DA_PandorasItemsIIPlus 1 2 -1 0 3 0 0 29 16 0 0 0 0 0 4 -1 2 0 0 0 0 0 4 0 0 0
 AUG DA_PandorasItemsIII 2 1 -1 0 1 0 0 7 -1 1 0 0
-AUG DA_SalvageBin 1 1 -1 0 3 0 0 5 -1 1 -1 -1 7 8 4 -1 1 0 0 0 0 29 12 0 0 0
-AUG DA_SalvageBinPlus 1 2 -1 0 3 0 0 5 -1 1 -1 -1 7 4 4 -1 1 0 0 0 0 29 12 0 0 0
+AUG DA_SalvageBin 1 1 -1 0 3 0 0 5 -1 1 -2 -1 7 8 4 -1 1 0 0 0 0 29 12 0 0 0
+AUG DA_SalvageBinPlus 1 2 -1 0 3 0 0 5 -1 1 -2 -1 7 4 4 -1 1 0 0 0 0 29 12 0 0 0
 AUG DA_ClearMind 1 1 -1 0 1 0 0 29 5 3 0 0
 AUG DA_CelestialBlessingI 0 2 -1 0 2 0 0 21 0 13 0.12 0 0 0 23 20 200 0 0
 AUG DA_CelestialBlessingII 1 2 -1 0 2 0 0 21 0 13 0.18 0 0 0 23 20 400 0 0
@@ -419,7 +419,7 @@ AUG DA_PromisedProtection 1 1 -1 0 3 0 0 5 31 1 -1 -1 0 0 21 231 0 175 0 0 0 21 
 AUG DA_CommerceCore 2 4 -1 0 2 0 0 2 16 0 0 0 1 0 2 3 0 0 0
 AUG DA_BodyguardTraining 1 1 -1 0 2 0 0 21 0 5 29 0 0 0 21 0 6 29 0
 AUG DA_SpeedyDoubleKill 1 1 -1 0 2 0 0 5 21 1 -1 -1 3 14 0 40 0 0 0
-AUG DA_ForgedInStrength 2 1 -1 0 4 0 0 5 -2 1 -1 -1 7 12 5 -2 1 -1 -1 7 12 5 -1 1 -1 -1 7 12 4 -1 3 0 0
+AUG DA_ForgedInStrength 2 1 -1 0 4 0 0 5 -2 1 -2 -1 7 12 5 -2 1 -2 -1 7 12 5 -1 1 -2 -1 7 12 4 -1 3 0 0
 AUG DA_SoulAwakening 2 2 -1 0 3 0 0 22 0 2 0.015 10 0 0 22 0 3 0.015 10 0 0 21 0 12 0.08 10
 AUG DA_FlowingTears 0 1 -1 0 2 0 0 4 3 1 0 0 7 6 4 3 2 0 0
 AUG DA_TheGoldenDragon 1 2 -1 0 4 0 0 5 111 1 -1 -1 0 0 14 -1 0 0 0 0 0 21 311 0 600 0 0 0 21 311 11 0.15 0
@@ -468,8 +468,8 @@ AUG DA_ComebackStory 2 1 -1 0 1 0 0 23 11 4 0.004 0
 AUG DA_CallToChaos 2 4 -1 0 1 0 0 29 21 0 0 0
 AUG DA_LuxurySubscription 2 2 -1 0 6 0 0 8 5 1 1 -1 0 0 8 1 2 1 -1 0 0 0 5 0 0 0 13 2 8 5 1 1 -1 13 2 8 1 2 1 -1 13 2 0 5 0 0 0
 AUG DA_ComponentQuest 2 1 -1 0 3 0 0 4 -1 1 0 0 0 0 0 1 0 0 0 14 7 4 -1 1 0 0
-AUG DA_NestingAnvils 2 2 -1 0 3 0 0 5 -2 1 -1 -1 0 0 4 -1 1 0 0 0 0 0 6 0 0 0
-AUG DA_NestingAnvilsPlus 2 4 -1 0 3 0 0 5 -2 1 -1 -1 0 0 4 -1 1 0 0 0 0 0 8 0 0 0
+AUG DA_NestingAnvils 2 2 -1 0 3 0 0 5 -2 1 -1 -1 0 0 4 -2 1 0 0 0 0 0 6 0 0 0
+AUG DA_NestingAnvilsPlus 2 4 -1 0 3 0 0 5 -2 1 -1 -1 0 0 4 -2 1 0 0 0 0 0 8 0 0 0
 AUG DA_ChampDelivery 0 1 -1 0 2 0 0 8 2 1 3 -1 3 6 8 2 1 3 -1
 AUG DA_ChampDeliveryPlus 0 2 -1 0 2 0 0 8 3 1 3 -1 3 6 8 3 1 3 -1
 AUG DA_ChampDeliveryPlusPlus 0 4 -1 0 2 0 0 8 4 1 3 -1 3 6 8 4 1 3 -1
@@ -580,7 +580,7 @@ AUG DA_Cloning 2 1 -1 0 1 0 0 29 11 0 0 0
 AUG DA_VIPAccess 0 1 -1 0 2 0 0 13 1 0 0 0 0 0 0 -5 0 0 0
 AUG DA_VIPAccessPlus 0 1 -1 0 2 0 0 13 1 0 0 0 0 0 0 -8 0 0 0
 AUG DA_VIPAccessPlusPlus 0 1 -1 0 2 0 0 13 1 0 0 0 0 0 0 -14 0 0 0
-AUG DA_PandorasBox 2 7 -1 0 4 0 0 29 18 0 0 0 0 0 29 40 0 0 0 0 0 13 1 0 0 0 0 0 5 -1 1 -1 -1
+AUG DA_PandorasBox 2 7 -1 0 4 0 0 29 18 0 0 0 0 0 29 40 0 0 0 0 0 13 1 0 0 0 0 0 5 -1 1 -2 -1
 AUG DA_VIPAccessII 1 1 -1 0 2 0 0 13 2 0 0 0 0 0 0 -8 0 0 0
 AUG DA_VIPAccessIIPlus 1 1 -1 0 2 0 0 13 2 0 0 0 0 0 0 -12 0 0 0
 AUG DA_StatsOnStats 0 1 -1 0 1 0 0 29 23 2 0 0

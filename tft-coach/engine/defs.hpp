@@ -274,9 +274,16 @@ enum { CM_STAT, CM_GROW, CM_FX };
 enum { FX_HEALKILL = 1, FX_MASSSTUN, FX_DROP, FX_ELECTRO, FX_CORRODE, FX_HUG, FX_VERTICAL, FX_DUMMY, FX_SKY, FX_PLOT, FX_COMEBACK, FX_MAD, FX_HOLDLINE, FX_BOXING, FX_PIT, FX_DUET, FX_DOUBLE, FX_ITEMHP, FX_TOWER, FX_OVERHEAL,
        FX_HERO, FX_STATUE, FX_RUNWILD, FX_MOREHEX, FX_ROWSHIELD, FX_ALONEROW, FX_SLAY, FX_SACRIFICE, FX_PINATA, FX_MOVEDUMMY };
 enum { CO_ALL, CO_BACK, CO_BACK2, CO_FRONT, CO_FRONT2, CO_BARE, CO_HOLDING, CO_FIVE, CO_MELEE, CO_CENTER, CO_EMBLEM3, CO_ONE, CO_UPTO4, CO_BOTTOMRIGHT, CO_TWINS, CO_BIGSMALL };
+// Illbeats mixer: ways to spend the Decibels, at most ten a channel. 0 three fifths damage and the rest health, 1 damage first, 2 health first, 3 gold then damage, 4 gold then health.
+constexpr int NMIX = 5;
+struct Mix { int dmg, hp, gold; bool operator==(const Mix &o) const { return dmg == o.dmg && hp == o.hp && gold == o.gold; } };
+inline Mix mixOf(int total, int how) {
+  int a = std::min(10, how == 0 ? (total * 3 + 4) / 5 : total), b = std::min(10, total - a);
+  return how < 2 ? Mix{a, b, 0} : how == 2 ? Mix{b, a, 0} : how == 3 ? Mix{b, 0, a} : Mix{0, b, a};
+}
 struct CMod { int16_t kind, a; float v1, v2, v3; };
 struct Team {
-  int n = 0, stage = 4, level = 8, hp = 60, gold = 30, nm = 0; bool lucky = false; uint32_t prism = 0;
+  int n = 0, stage = 4, level = 8, hp = 60, gold = 30, nm = 0, mix = 0; bool lucky = false; uint32_t prism = 0;
   float neeko = 0, viego = 0, hype = 0, cook = 0, cons = 0, dummy = 0;      // permanent bonuses carried between fights
   Placed u[MAX_SIDE]; CMod m[40];
   void mod(int k, int a, float x, float y = 0, float z = 0) { if (nm < 40) m[nm++] = {(int16_t)k, (int16_t)a, x, y, z}; }

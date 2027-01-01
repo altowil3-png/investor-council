@@ -51,7 +51,7 @@ struct FullSet : SetData {
         for (int i = 0; i < nt; i++) { TraitTier tt{}; int a, b, c, s; float v; std::string nm; f >> tt.need >> a; while (a--) { f >> s >> v; tt.self[s] += v; } f >> b; while (b--) { f >> s >> v; tt.team[s] += v; } f >> c; while (c--) { f >> nm >> v; tt.par[nm] = v; } t.tiers.push_back(tt); }
         traits.push_back(t);
       } else if (k == "UNIT") {
-        UnitDef u; int nt, nf, np; f >> u.id >> u.cost >> u.role >> u.range >> u.hp >> u.ad >> u.as >> u.armor >> u.mr >> u.mana0 >> u.mana >> u.crit >> u.critdmg >> u.cast >> u.jump >> u.anim >> u.lock >> u.lockShield; for (float &v : u.aa) f >> v;
+        UnitDef u; int nt, nf, np; f >> u.id >> u.cost >> u.role >> u.range >> u.hp >> u.ad >> u.as >> u.armor >> u.mr >> u.mana0 >> u.mana >> u.crit >> u.critdmg >> u.cast >> u.jump >> u.anim >> u.lock >> u.lockShield >> u.fit; for (float &v : u.aa) f >> v;
         f >> nt; while (nt--) { int t; f >> t; u.traits.push_back(t); }
         f >> nf; while (nf--) { Fx x; f >> x.type >> x.target >> x.shape >> x.radius >> x.count; for (float &v : x.v) f >> v; f >> x.scale >> x.dmg >> x.dur >> x.stat >> x.falloff; u.fx.push_back(x); }
         f >> np; while (np--) { std::string nm; std::array<float, 4> v; f >> nm; for (float &q : v) f >> q; u.par[nm] = v; }

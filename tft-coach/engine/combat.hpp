@@ -134,7 +134,7 @@ class Combat {
       int kk; if (proc(x, P_DAWNCORE, &kk)) x.manamax = std::max(x.pv[kk][2], x.manamax - x.pv[kk][0]);
       x.mana = std::min((x.hero ? 0 : d.mana0) + st[S_MANA0], x.manamax);
       x.regen = st[S_REGEN] + (x.role == CASTER ? 2.f : 0.f);
-      x.dr = st[S_DR]; x.amp = st[S_AMP]; x.vamp = st[S_VAMP]; x.hpow = st[S_HEALPOWER];
+      x.dr = st[S_DR]; x.amp = st[S_AMP] + d.fit; x.vamp = st[S_VAMP]; x.hpow = st[S_HEALPOWER];
       if (x.role == FIGHTER) x.asb += std::min(0.30f, 0.05f * tm.stage);
       if (!x.hero) x.range = d.range; x.range += (int)st[S_RANGE];
       static const float MPA[6] = {5, 10, 10, 10, 7, 10};
@@ -289,7 +289,8 @@ class Combat {
     return std::min(6.f, std::max(0.2f, as));
   }
   bool proc(const U &x, int p, int *k) const { for (int i = 0; i < x.np; i++) if (x.procs[i] == p) { *k = i; return true; } return false; }
-  void gainMana(U &x, float v) { int k; if (x.manamax <= 0 || x.castT > 0 || x.lockT > 0) return; if (proc(x, P_HELM, &k)) v *= 1 + x.pv[k][0]; x.mana = std::min(x.manamax, x.mana + v); }
+  // Mana past the maximum carries into the next cast, except mana from taking damage (patch 14.15 rule).
+  void gainMana(U &x, float v, bool hurt = false) { int k; if (x.manamax <= 0 || x.castT > 0 || x.lockT > 0) return; if (proc(x, P_HELM, &k)) v *= 1 + x.pv[k][0]; x.mana = hurt ? std::max(x.mana, std::min(x.manamax, x.mana + v)) : x.mana + v; }
   void shield(int i, float v, float dur) { U &x = u[i]; if (!x.alive) return; v *= 1 + x.hpow; int k; if (proc(x, P_IDOL, &k)) { gainHp(x, v * x.pv[k][0]); v *= 1 - x.pv[k][0]; } x.shield += v; x.shieldT = std::max(x.shieldT, dur); x.recv += v; }
   void addStat(U &x, int st, float v) {
     switch (st) { case S_HP: gainHp(x, v); break; case S_HP_PCT: gainHp(x, v * x.maxhp); break; case S_AD: x.ad += v; break; case S_AP: x.ap += v; break; case S_AS: x.asb += v; break; case S_ARMOR: x.armor += v; break; case S_MR: x.mr += v; break; case S_CRIT: x.crit += v; break; case S_CRITDMG: x.critdmg += v; break; case S_REGEN: x.regen += v; break; case S_DR: x.dr += v; break; case S_AMP: x.amp += v; break; case S_VAMP: x.vamp += v; break; case S_PRECISION: x.prec += v; break; case S_MANA0: gainMana(x, v); break; default: break; }
@@ -460,7 +461,7 @@ class Combat {
     if (proc(a, P_GUNBLADE, &k)) { int al = lowestAlly(ai, true); if (al >= 0) heal(al, v * a.pv[k][0]); }
     if (a.d->script == MEL && tcount[a.side][TS_RNB] >= 2) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == a.side && u[j].d->script == RELL) heal(j, v * T[a.side][TS_RNB][2]);
     if (T[a.side][TS_ROCK] && has1(a, TS_ROCK) && tcount[a.side][TS_ROCK] >= 4 && idol[a.side] >= 0) { heal(idol[a.side], v * T[a.side][TS_ROCK][0]); u[idol[a.side]].c[0] += v; }
-    if (b.role == TANK && b.manamax > 0) gainMana(b, std::min(42.5f, 0.01f * pre + 0.03f * v));
+    if (b.role == TANK && b.manamax > 0) gainMana(b, std::min(42.5f, 0.01f * pre + 0.03f * v), true);
     if (T[a.side][TS_COLLAB]) inspire(a); if (T[b.side][TS_COLLAB]) inspire(b);
     for (int q = 0; q < a.np; q++) { const float *pv = a.pv[q]; switch (a.procs[q]) {
       case P_BURN: burn(b, pv[0]); break; case P_VOID: shredMR(b, pv[0], pv[1]); break; case P_LW: sunder(b, pv[0], pv[1]); break;
@@ -599,7 +600,7 @@ class Combat {
     }
   }
   void startCast(int i) {
-    U &x = u[i]; float spent = x.manamax; x.mana = 0; x.castT = x.d->cast; x.lockT = std::max(0.1f, x.d->lock); x.lockSh = x.d->lockShield; { int k; if (proc(x, P_DAWNCORE, &k)) x.manamax = std::max(x.pv[k][2], x.manamax * (1 - x.pv[k][1])); if (proc(x, P_LICH, &k)) x.lichT = 1; if (proc(x, P_MANAZANE, &k) && !x.ps[k]) { x.ps[k] = 1; over(O_MANA, i, i, x.pv[k][0] / 10, x.pv[k][1] / 10, 10); } for (int j = 0; j < n; j++) if (u[j].alive && u[j].bind == i && proc(u[j], P_PACT, &k)) gainMana(u[j], 10); }
+    U &x = u[i]; float spent = x.manamax; x.mana = std::min(x.manamax * 0.9f, std::max(0.f, x.mana - x.manamax)); x.castT = x.d->cast; x.lockT = std::max(0.1f, x.d->lock); x.lockSh = x.d->lockShield; { int k; if (proc(x, P_DAWNCORE, &k)) x.manamax = std::max(x.pv[k][2], x.manamax * (1 - x.pv[k][1])); if (proc(x, P_LICH, &k)) x.lichT = 1; if (proc(x, P_MANAZANE, &k) && !x.ps[k]) { x.ps[k] = 1; over(O_MANA, i, i, x.pv[k][0] / 10, x.pv[k][1] / 10, 10); } for (int j = 0; j < n; j++) if (u[j].alive && u[j].bind == i && proc(u[j], P_PACT, &k)) gainMana(u[j], 10); }
     for (int j = 0; j < n; j++) { int k; if (u[j].alive && u[j].side != x.side && proc(u[j], P_IONIC, &k) && dist(i, j) <= 2) { hit(j, i, u[j].pv[k][1] * spent, MAGIC, F_DOT); if (!x.alive) return; } }
   }
   template <class F> void traitTick(int i, F every, bool second) {
@@ -626,7 +627,7 @@ class Combat {
     float before = x.manamax > 0 ? x.manaatk : 0; bool replaced = x.summon || x.hero ? false : champAttack(i, b);
     if (!replaced) hit(i, b, x.aa * AD(x), PHYS, F_ATK);
     if (!x.alive) return;
-    gainMana(x, before);
+    if (!(replaced && !x.summon && !x.hero && x.d->script == ASHE)) gainMana(x, before);      // no mana from her flurries
     for (int q = 0; q < x.np; q++) { const float *v = x.pv[q]; switch (x.procs[q]) {
       case P_KRAKEN: if (x.ps[q] < v[2]) { x.ps[q]++; x.ad += v[0]; if (x.ps[q] >= v[2]) x.asb += v[1]; } break;
       case P_TITANS: titan(x, q); break;

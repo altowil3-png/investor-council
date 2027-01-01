@@ -80,6 +80,7 @@ struct UnitDef {
   std::string id;
   int cost = 1, role = FIGHTER, range = 1, script = 0, jump = 0;
   float hp = 600, ad = 50, as = 0.7f, armor = 30, mr = 30, mana0 = 0, mana = 60, crit = 0.25f, critdmg = 1.4f, cast = 0.5f, anim = 0.5f, lock = 1;   // cast: time until the ability takes effect; lock: no mana from cast start
+  float fit = 0;                       // extra damage share that brings the champion closer to published damage
   bool lockShield = false;             // mana stays locked while the ability's shield holds
   float aa[4] = {50, 75, 112.5f, 168.75f};
   std::vector<int> traits;

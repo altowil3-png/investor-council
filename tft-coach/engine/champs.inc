@@ -231,7 +231,7 @@ void champCast(int i) {
     case TWISTEDFATE: if (x.c[0] <= 0) x.asb += V(0); x.c[0] = 5; x.lockT = 20; break;
     case VI: { shield(i, M(x, V(0)), V(1)); c = nearestN(i, x.cell, (int)V(3), o, x.side, i); for (int q = 0; q < c; q++) shield(o[q], M(x, V(2)), V(1)); int k = (int)V(4) + (edm(x) ? (int)V(8) : 0); float d = 0; for (int m = 0; m < k; m++) { int j = prim(i); if (j < 0) break; int cell = u[j].cell; d += phy(j, A(x, V(5))); c = inRange(cell, 2, foe, o, j); for (int q = 0; q < c; q++) d += phy(o[q], A(x, V(6))); } if (edm(x)) heal(i, d * V(7)); break; }
     case VLADIMIR: if (x.casts % (int)V(4) == 0) { int cell = u[tg].cell; c = inRange(cell, 15, foe, o); for (int q = 0; q < c; q++) mag(o[q], M(x, V(5)) * std::max(0.01f, 1 - V(6) * hex().dist[cell][u[o[q]].cell])); } c = nearestN(i, x.cell, (int)V(2), o, foe); for (int q = 0; q < c; q++) { captivate(i, o[q], V(3)); mag(o[q], M(x, V(1))); } break;
-    case ZERI: { if (first) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { u[j].ad -= V(4); x.ad += V(4); } float v = A(x, V(1)) + M(x, V(2)); for (int k = 0; k < (int)V(0); k++) { int j = prim(i); if (j < 0) break; c = lineOf(i, j, 12, o); for (int q = 0; q < c; q++) { x.shred0 = V(3); phy(o[q], v); } x.shred0 = 0; } break; }
+    case ZERI: { if (first) for (int j = 0; j < n; j++) if (u[j].alive && u[j].side == foe) { u[j].ad -= V(4); x.ad += V(4); } float v = A(x, V(1)) + M(x, V(2)); for (int k = 0; k < (int)V(0); k++) { int j = prim(i); if (j < 0) break; c = lineOf(i, j, 12, o); for (int q = 0; q < c; q++) { x.shred0 = V(3); phy(o[q], v); } x.shred0 = 0; if (k % 2 && x.alive && u[j].alive) { x.tgt = j; x.lockT = 0; attack(i); if (!x.alive) break; } } break; }
     default: break;
   }
 }

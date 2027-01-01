@@ -8,5 +8,5 @@ const info=JSON.parse(fs.readFileSync(D+'set.json'))[0],txt=new TextEncoder().en
 const put=a=>{const p=X.w_alloc(a.byteLength);new Uint8Array(X.memory.buffer,p,a.byteLength).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));return p};
 const r=new Float32Array(ab(fs.readFileSync(D+'rate.bin'))),w=f16(ab(fs.readFileSync(D+'mind.bin')));
 console.log('init',X.w_init(put(txt),txt.length,put(r),put(w),info.hid,info.k));
-let t=Date.now();console.log('tables 4-1:',X.w_tables(4,1,4,1),Date.now()-t,'ms');let n=X.w_state(0,2),o=new Int32Array(X.memory.buffer,X.w_out(),n);console.log([...o].slice(0,15).join(' '));
-const R=[];for(let seat=0;seat<8;seat++)for(let t=0;t<4;t++){const m=X.w_eval(t,seat),f=new Float32Array(X.memory.buffer,X.w_frames(),m),i=new Int32Array(X.memory.buffer,X.w_out(),25);R.push({f:[...f],i:[...i]})}fs.writeFileSync(process.argv[2],JSON.stringify(R))})().catch(e=>console.log('FAIL',e));
+let t=Date.now();console.log('tables 4-1:',X.w_tables(4,2,4,1),Date.now()-t,'ms');let n=X.w_state(0,2),o=new Int32Array(X.memory.buffer,X.w_out(),n);console.log([...o].slice(0,15).join(' '));
+const R=[];for(let seat=0;seat<8;seat++)for(let t=0;t<4;t++){const m=X.w_eval(t,seat),f=new Float32Array(X.memory.buffer,X.w_frames(),m),i=new Int32Array(X.memory.buffer,X.w_out(),153);R.push({f:[...f],i:[...i]})}fs.writeFileSync(process.argv[2],JSON.stringify(R))})().catch(e=>console.log('FAIL',e));

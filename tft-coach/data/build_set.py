@@ -117,6 +117,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--json"); ap.add_argument("--set", default="TFTSet19"); ap.add_argument("--out", default=os.path.join(HERE, "set19.txt")); A = ap.parse_args()
     raw = open(A.json, "rb").read() if A.json else urllib.request.urlopen(URL, timeout=180).read()
     d = json.loads(raw); s = next(x for x in d["setData"] if x["mutator"] == A.set); by = {i["apiName"]: i for i in d["items"]}
+    FIT = json.load(open(os.path.join(HERE, "fit19.json")))["fit"] if os.path.exists(os.path.join(HERE, "fit19.json")) else {}
     CAST = json.load(open(os.path.join(HERE, "cast19.json"))); TAB = json.load(open(os.path.join(HERE, "tables19.json"))); WHENS = json.load(open(os.path.join(HERE, "augment_rounds19.json")))
     out, meta = [RULES], dict(units=[], traits=[], items=[])
 
@@ -149,7 +150,7 @@ def main():
         aa = pars.get("AutoAttackDamage") or [st["damage"] * k for k in (1, 1.5, 2.25, 3.375)]
         ts = [tid[t] for t in c["traits"] if t in tid]; uid[c["apiName"]] = len(meta["units"])
         t = CAST[c["apiName"]]; anim = t["anim"]; cast = t["effect"] if t["effect"] is not None else anim * 0.45
-        out.append(" ".join(["UNIT", c["apiName"], str(cost), str(role), str(int(st["range"]))] + [num(x) for x in (hp, st["damage"], st["attackSpeed"], st["armor"], st["magicResist"], st["initialMana"] or 0, st["mana"] or 0, st["critChance"], st["critMultiplier"], max(0.05, cast), 0, anim, t["lock"], int(t["shield"]))] + [num(x) for x in aa] + [str(len(ts))] + [str(x) for x in ts] + ["0", str(len(pars))] + [f"{k} " + " ".join(num(x) for x in v) for k, v in pars.items()]))
+        out.append(" ".join(["UNIT", c["apiName"], str(cost), str(role), str(int(st["range"]))] + [num(x) for x in (hp, st["damage"], st["attackSpeed"], st["armor"], st["magicResist"], st["initialMana"] or 0, st["mana"] or 0, st["critChance"], st["critMultiplier"], max(0.05, cast), 0, anim, t["lock"], int(t["shield"]), FIT.get(c["apiName"], 0))] + [num(x) for x in aa] + [str(len(ts))] + [str(x) for x in ts] + ["0", str(len(pars))] + [f"{k} " + " ".join(num(x) for x in v) for k, v in pars.items()]))
         nm = c["name"] + (" (K/DA)" if c["apiName"] == "DA_AkaliKDA19" else " (True Damage)" if c["apiName"] == "DA_Akali_TrueDamage19" else "")
         meta["units"].append(dict(id=c["apiName"], name=nm, cost=cost, role=c["role"], range=int(st["range"]), traits=ts, ability=c["ability"]["name"]))
 

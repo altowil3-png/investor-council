@@ -1,0 +1,2516 @@
+[
+{
+"title": "Choreographer Mordekaiser Fast leveling 9",
+"reroll": false,
+"place": 3.93,
+"pick": 0.11,
+"win": 15.6,
+"top4": 60.54,
+"games": 75196,
+"units": [
+[
+"DA_Mordekaiser19",
+[
+"Guinsoo's Rageblade",
+"Edge of Night",
+"Bloodthirster"
+]
+],
+[
+"DA_Yorick19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Nidalee19",
+[
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Void Staff"
+]
+],
+[
+"DA_Garen19",
+[
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Spirit Visage"
+]
+],
+[
+"DA_Rell19",
+[]
+],
+[
+"DA_Mel19",
+[]
+],
+[
+"DA_Viego19",
+[]
+],
+[
+"DA_Karthus19",
+[]
+],
+[
+"DA_Olaf19",
+[]
+]
+]
+},
+{
+"title": "Renegade Qiyana Reroll 6",
+"reroll": true,
+"place": 4.1,
+"pick": 0.53,
+"win": 14.34,
+"top4": 58.2,
+"games": 361935,
+"units": [
+[
+"DA_Qiyana19",
+[
+"Hand Of Justice",
+"Edge of Night",
+"Deathblade"
+]
+],
+[
+"DA_Gragas19",
+[
+"Gargoyle Stoneplate",
+"Evenshroud",
+"Sunfire Cape"
+]
+],
+[
+"DA_Evelynn19",
+[
+"Nashor's Tooth",
+"Rabadon's Deathcap",
+"Jeweled Gauntlet"
+]
+],
+[
+"DA_Ekko19",
+[
+"Evenshroud",
+"Sunfire Cape",
+"Gargoyle Stoneplate"
+]
+],
+[
+"DA_Graves19",
+[]
+],
+[
+"DA_Aurora19",
+[]
+],
+[
+"DA_Kennen19",
+[]
+]
+]
+},
+{
+"title": "Juggernaut Ashe Reroll 6",
+"reroll": true,
+"place": 4.17,
+"pick": 0.2,
+"win": 9.33,
+"top4": 58.11,
+"games": 138125,
+"units": [
+[
+"DA_Ashe19",
+[
+"Infinity Edge",
+"Last Whisper",
+"Deathblade"
+]
+],
+[
+"DA_Annie19",
+[
+"Gargoyle Stoneplate",
+"Crownguard",
+"Spirit Visage"
+]
+],
+[
+"DA_Lulu19",
+[
+"Spear of Shojin",
+"Archangel's Staff",
+"Blue Buff"
+]
+],
+[
+"DA_Taric19",
+[
+"Warmog's Armor",
+"Gargoyle Stoneplate",
+"Spirit Visage"
+]
+],
+[
+"DA_Zac19",
+[]
+],
+[
+"DA_Syndra19",
+[]
+],
+[
+"DA_Ziggs19",
+[]
+],
+[
+"DA_Yorick19",
+[]
+]
+]
+},
+{
+"title": "Illbeats Draven/Kai'Sa Reroll 7",
+"reroll": true,
+"place": 4.2,
+"pick": 0.61,
+"win": 16.07,
+"top4": 54.75,
+"games": 419750,
+"units": [
+[
+"DA_Draven19",
+[
+"Infinity Edge",
+"Spear of Shojin",
+"Striker's Flail"
+]
+],
+[
+"DA_Kaisa19",
+[
+"Guinsoo's Rageblade",
+"Kraken's Fury",
+"Last Whisper"
+]
+],
+[
+"DA_Braum19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Swain19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Vayne19",
+[]
+],
+[
+"DA_Illaoi19",
+[]
+],
+[
+"DA_Olaf19",
+[]
+]
+]
+},
+{
+"title": "Trickshot Draven/Kai'Sa Reroll 7",
+"reroll": true,
+"place": 4.21,
+"pick": 0.02,
+"win": 17.42,
+"top4": 54.45,
+"games": 16651,
+"units": [
+[
+"DA_Draven19",
+[
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+]
+],
+[
+"DA_Kaisa19",
+[
+"Guinsoo's Rageblade",
+"Kraken's Fury",
+"Last Whisper"
+]
+],
+[
+"DA_Amumu19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Braum19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_TwistedFate19",
+[]
+],
+[
+"DA_Vayne19",
+[]
+],
+[
+"DA_Gragas19",
+[]
+]
+]
+},
+{
+"title": "Renegade Graves/Aurora Fast leveling 6",
+"reroll": false,
+"place": 4.26,
+"pick": 0.02,
+"win": 14.51,
+"top4": 54.58,
+"games": 10368,
+"units": [
+[
+"DA_Graves19",
+[
+"Hand Of Justice",
+"Bloodthirster",
+"Edge of Night"
+]
+],
+[
+"DA_Aurora19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Rabadon's Deathcap"
+]
+],
+[
+"DA_Pyke19",
+[
+"Hand Of Justice",
+"Edge of Night",
+"Bloodthirster"
+]
+],
+[
+"DA_Evelynn19",
+[]
+],
+[
+"DA_Qiyana19",
+[]
+],
+[
+"DA_Leona19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Shyvana19",
+[]
+],
+[
+"DA_Samira19",
+[]
+]
+]
+},
+{
+"title": "Bodyguard Jax Reroll 6",
+"reroll": true,
+"place": 4.29,
+"pick": 0.45,
+"win": 17.31,
+"top4": 53.56,
+"games": 306636,
+"units": [
+[
+"DA_Jax19",
+[
+"Titan's Resolve",
+"Spear of Shojin",
+"Bloodthirster"
+]
+],
+[
+"DA_Seraphine19_Indie",
+[
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+]
+],
+[
+"DA_Nasus19",
+[
+"Spirit Visage",
+"Crownguard",
+"Warmog's Armor"
+]
+],
+[
+"DA_Lillia19",
+[]
+],
+[
+"DA_Kennen19",
+[]
+],
+[
+"DA_Leona19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_Vi19",
+[]
+]
+]
+},
+{
+"title": "Swiftstriker Kayle Fast leveling 8",
+"reroll": false,
+"place": 4.31,
+"pick": 0.35,
+"win": 8.7,
+"top4": 55.06,
+"games": 243966,
+"units": [
+[
+"DA_Kayle19",
+[
+"Jeweled Gauntlet",
+"Guinsoo's Rageblade",
+"Striker's Flail"
+]
+],
+[
+"DA_Yorick19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Locke19",
+[
+"Thief's Gloves"
+]
+],
+[
+"DA_Mel19",
+[
+"Void Staff",
+"Spear of Shojin",
+"Morellonomicon"
+]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Bard19",
+[]
+],
+[
+"DA_Swain19",
+[]
+],
+[
+"DA_Olaf19",
+[]
+],
+[
+"DA_Smeech19",
+[]
+]
+]
+},
+{
+"title": "Slayer Viego Reroll 7",
+"reroll": true,
+"place": 4.33,
+"pick": 0.11,
+"win": 10.92,
+"top4": 53.23,
+"games": 78923,
+"units": [
+[
+"DA_Viego19",
+[
+"Infinity Edge",
+"Hand Of Justice",
+"Edge of Night"
+]
+],
+[
+"DA_Briar19",
+[
+"Titan's Resolve",
+"Bloodthirster",
+"Sterak's Gage"
+]
+],
+[
+"DA_Amumu19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Yasuo19",
+[
+"Hand Of Justice",
+"Infinity Edge",
+"Bloodthirster"
+]
+],
+[
+"DA_Yone19",
+[]
+],
+[
+"DA_Camille19",
+[]
+],
+[
+"DA_Kayn19",
+[]
+],
+[
+"DA_Garen19",
+[]
+]
+]
+},
+{
+"title": "Choreographer Aphelios Fast leveling 9",
+"reroll": false,
+"place": 4.34,
+"pick": 0.02,
+"win": 15.79,
+"top4": 51.43,
+"games": 12714,
+"units": [
+[
+"DA_Aphelios19",
+[
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Kraken's Fury"
+]
+],
+[
+"DA_Nidalee19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Hand Of Justice"
+]
+],
+[
+"DA_Garen19",
+[
+"Gargoyle Stoneplate",
+"Sterak's Gage",
+"Spirit Visage"
+]
+],
+[
+"DA_DrMundo19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_19_Ahri",
+[]
+],
+[
+"DA_Alune19",
+[]
+],
+[
+"DA_Leona19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_TwistedFate19",
+[]
+]
+]
+},
+{
+"title": "Jazz Jinx Fast leveling 8",
+"reroll": false,
+"place": 4.37,
+"pick": 0.21,
+"win": 9.52,
+"top4": 53.13,
+"games": 145929,
+"units": [
+[
+"DA_Jinx19",
+[
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+]
+],
+[
+"DA_Shyvana19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Yuumi19",
+[
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Morellonomicon"
+]
+],
+[
+"DA_Smeech19",
+[
+"Bloodthirster",
+"Sterak's Gage",
+"Edge of Night"
+]
+],
+[
+"DA_Mel19",
+[]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Braum19",
+[]
+],
+[
+"DA_Lucian19",
+[]
+],
+[
+"DA_Annie19",
+[]
+]
+]
+},
+{
+"title": "Prodigy Malzahar Reroll 7",
+"reroll": true,
+"place": 4.37,
+"pick": 0.17,
+"win": 12.42,
+"top4": 52.16,
+"games": 119830,
+"units": [
+[
+"DA_Malzahar19",
+[
+"Jeweled Gauntlet",
+"Striker's Flail",
+"Rabadon's Deathcap"
+]
+],
+[
+"DA_Amumu19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Prodigy Emblem"
+]
+],
+[
+"DA_Alune19",
+[
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+]
+],
+[
+"DA_Ekko19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Braum19",
+[]
+],
+[
+"DA_Lux19",
+[]
+],
+[
+"DA_Neeko19",
+[]
+],
+[
+"DA_Leona19",
+[]
+]
+]
+},
+{
+"title": "Classical Jhin Fast leveling 8",
+"reroll": false,
+"place": 4.41,
+"pick": 0.47,
+"win": 13.44,
+"top4": 51.49,
+"games": 321862,
+"units": [
+[
+"DA_Jhin19",
+[
+"Infinity Edge",
+"Last Whisper",
+"Deathblade"
+]
+],
+[
+"DA_Thresh19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Vladimir19",
+[
+"Morellonomicon",
+"Blue Buff",
+"Spear of Shojin"
+]
+],
+[
+"DA_Mel19",
+[
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_Nasus19",
+[]
+],
+[
+"DA_Lucian19",
+[]
+],
+[
+"DA_Smeech19",
+[
+"Hitmaker Emblem"
+]
+]
+]
+},
+{
+"title": "Ionic Spark Jinx Fast leveling 8",
+"reroll": false,
+"place": 4.42,
+"pick": 0.44,
+"win": 11.95,
+"top4": 50.88,
+"games": 306346,
+"units": [
+[
+"DA_Jinx19",
+[
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+]
+],
+[
+"DA_Shyvana19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Gwen19",
+[
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Morellonomicon"
+]
+],
+[
+"DA_MissFortune19",
+[]
+],
+[
+"DA_Aurora19",
+[]
+],
+[
+"DA_Tibbers19",
+[]
+],
+[
+"DA_Annie19",
+[]
+],
+[
+"DA_Elise19",
+[]
+],
+[
+"DA_Leona19",
+[]
+]
+]
+},
+{
+"title": "Juggernaut Vayne Fast leveling 8",
+"reroll": false,
+"place": 4.46,
+"pick": 0.46,
+"win": 9.04,
+"top4": 52.21,
+"games": 315144,
+"units": [
+[
+"DA_Vayne19",
+[
+"Guinsoo's Rageblade",
+"Kraken's Fury",
+"Last Whisper"
+]
+],
+[
+"DA_Graves19",
+[
+"Sterak's Gage",
+"Hand Of Justice",
+"Striker's Flail"
+]
+],
+[
+"DA_Zac19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Yorick19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Pyke19",
+[]
+],
+[
+"DA_TwistedFate19",
+[]
+],
+[
+"DA_Gnar19",
+[]
+],
+[
+"DA_Olaf19",
+[]
+],
+[
+"DA_Taric19",
+[]
+]
+]
+},
+{
+"title": "Prodigy Malzahar Reroll 7",
+"reroll": true,
+"place": 4.48,
+"pick": 0.01,
+"win": 13.38,
+"top4": 49.93,
+"games": 9926,
+"units": [
+[
+"DA_Malzahar19",
+[
+"Jeweled Gauntlet",
+"Striker's Flail",
+"Rabadon's Deathcap"
+]
+],
+[
+"DA_Amumu19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Prodigy Emblem"
+]
+],
+[
+"DA_Alune19",
+[
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+]
+],
+[
+"DA_Ekko19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Lux19",
+[]
+],
+[
+"DA_Braum19",
+[]
+],
+[
+"DA_Neeko19",
+[]
+]
+]
+},
+{
+"title": "Bodyguard Ahri Fast leveling 8",
+"reroll": false,
+"place": 4.55,
+"pick": 0.5,
+"win": 13.21,
+"top4": 48.64,
+"games": 343358,
+"units": [
+[
+"DA_19_Ahri",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Rabadon's Deathcap"
+]
+],
+[
+"DA_Yuumi19",
+[
+"Void Staff",
+"Morellonomicon",
+"Spear of Shojin"
+]
+],
+[
+"DA_Garen19",
+[
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Crownguard"
+]
+],
+[
+"DA_Leona19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_Lucian19",
+[]
+],
+[
+"DA_Illaoi19",
+[]
+],
+[
+"DA_Smeech19",
+[
+"Hitmaker Emblem"
+]
+]
+]
+},
+{
+"title": "[] Beach Pop Taliyah/Graves Fast leveling 9",
+"reroll": false,
+"place": 4.57,
+"pick": 0.09,
+"win": 9.13,
+"top4": 49.06,
+"games": 60526,
+"units": [
+[
+"DA_Taliyah19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Rabadon's Deathcap"
+]
+],
+[
+"DA_Graves19",
+[
+"Hand Of Justice",
+"Sterak's Gage",
+"Bloodthirster"
+]
+],
+[
+"DA_Zac19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Yuumi19",
+[
+"Beach Pop Emblem",
+"Void Staff",
+"Morellonomicon"
+]
+],
+[
+"DA_Pyke19",
+[]
+],
+[
+"DA_Syndra19",
+[]
+],
+[
+"DA_Renekton19",
+[]
+],
+[
+"DA_Illaoi19",
+[]
+],
+[
+"DA_Taric19",
+[]
+]
+]
+},
+{
+"title": "Hyperpop Seraphine Reroll 5",
+"reroll": true,
+"place": 4.6,
+"pick": 0.19,
+"win": 14.36,
+"top4": 47.68,
+"games": 133013,
+"units": [
+[
+"DA_Seraphine19_Indie",
+[
+"Void Staff",
+"Spear of Shojin",
+"Morellonomicon"
+]
+],
+[
+"DA_Ziggs19",
+[
+"Guinsoo's Rageblade",
+"Jeweled Gauntlet",
+"Striker's Flail"
+]
+],
+[
+"DA_Kobuko19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Teemo19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+]
+],
+[
+"DA_Lulu19",
+[]
+],
+[
+"DA_Tristana19",
+[]
+],
+[
+"DA_Garen19",
+[]
+],
+[
+"DA_Swain19",
+[]
+]
+]
+},
+{
+"title": "Pentakill Mordekaiser Fast leveling 9",
+"reroll": false,
+"place": 4.61,
+"pick": 0.23,
+"win": 10.51,
+"top4": 47.45,
+"games": 160937,
+"units": [
+[
+"DA_Mordekaiser19",
+[
+"Guinsoo's Rageblade",
+"Edge of Night",
+"Bloodthirster"
+]
+],
+[
+"DA_Yorick19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Kayle19",
+[
+"Guinsoo's Rageblade",
+"Jeweled Gauntlet",
+"Void Staff"
+]
+],
+[
+"DA_Garen19",
+[]
+],
+[
+"DA_Mel19",
+[]
+],
+[
+"DA_Viego19",
+[]
+],
+[
+"DA_Karthus19",
+[]
+],
+[
+"DA_Olaf19",
+[]
+],
+[
+"DA_Nidalee19",
+[
+"Pentakill Emblem"
+]
+]
+]
+},
+{
+"title": "Arcanist Vladimir Fast leveling 9",
+"reroll": false,
+"place": 4.64,
+"pick": 0.36,
+"win": 16.56,
+"top4": 45.8,
+"games": 245437,
+"units": [
+[
+"DA_Vladimir19",
+[
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Blue Buff"
+]
+],
+[
+"DA_Thresh19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Smeech19",
+[
+"Bloodthirster",
+"Juggernaut Emblem",
+"Sterak's Gage"
+]
+],
+[
+"DA_Bard19",
+[
+"Void Staff",
+"Morellonomicon",
+"Red Buff"
+]
+],
+[
+"DA_Vi19",
+[]
+],
+[
+"DA_Nunu19",
+[]
+],
+[
+"DA_Mel19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_Jax19",
+[]
+]
+]
+},
+{
+"title": "Juggernaut Yuumi Fast leveling 8",
+"reroll": false,
+"place": 4.65,
+"pick": 0.02,
+"win": 9.9,
+"top4": 47.84,
+"games": 15896,
+"units": [
+[
+"DA_Yuumi19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Archangel's Staff"
+]
+],
+[
+"DA_Zac19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Taliyah19",
+[
+"Void Staff",
+"Spear of Shojin",
+"Jeweled Gauntlet"
+]
+],
+[
+"DA_Yorick19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Vi19",
+[]
+],
+[
+"DA_Braum19",
+[]
+],
+[
+"DA_Annie19",
+[]
+],
+[
+"DA_Taric19",
+[]
+],
+[
+"DA_Mel19",
+[]
+]
+]
+},
+{
+"title": "Arcanist Vayne Fast leveling 8",
+"reroll": false,
+"place": 4.66,
+"pick": 0.01,
+"win": 14.31,
+"top4": 45.51,
+"games": 8225,
+"units": [
+[
+"DA_Vayne19",
+[
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+]
+],
+[
+"DA_Yorick19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_TwistedFate19",
+[
+"Guinsoo's Rageblade",
+"Void Staff",
+"Jeweled Gauntlet"
+]
+],
+[
+"DA_Smeech19",
+[
+"Infinity Edge",
+"Sterak's Gage",
+"Bloodthirster"
+]
+],
+[
+"DA_Mel19",
+[]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Viego19",
+[]
+],
+[
+"DA_Swain19",
+[]
+],
+[
+"DA_Olaf19",
+[]
+]
+]
+},
+{
+"title": "Arcanist Aurora Fast leveling 8",
+"reroll": false,
+"place": 4.66,
+"pick": 0.19,
+"win": 9.35,
+"top4": 48.48,
+"games": 131518,
+"units": [
+[
+"DA_Aurora19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+]
+],
+[
+"DA_Alistar19",
+[
+"Protector's Vow",
+"Gargoyle Stoneplate",
+"Spirit Visage"
+]
+],
+[
+"DA_Pyke19",
+[
+"Edge of Night",
+"Bloodthirster",
+"Sterak's Gage"
+]
+],
+[
+"DA_Locke19",
+[
+"Thief's Gloves"
+]
+],
+[
+"DA_Mel19",
+[]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Bard19",
+[]
+],
+[
+"DA_Swain19",
+[]
+]
+]
+},
+{
+"title": "Choreographer Yasuo/Yone Fast leveling 8",
+"reroll": false,
+"place": 4.67,
+"pick": 0.03,
+"win": 6.74,
+"top4": 47.85,
+"games": 21114,
+"units": [
+[
+"DA_Yasuo19",
+[
+"Infinity Edge",
+"Hand Of Justice",
+"Edge of Night"
+]
+],
+[
+"DA_Yone19",
+[
+"Titan's Resolve",
+"Bloodthirster",
+"Hand Of Justice"
+]
+],
+[
+"DA_Garen19",
+[
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Crownguard"
+]
+],
+[
+"DA_Leona19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Evenshroud"
+]
+],
+[
+"DA_19_Ahri",
+[]
+],
+[
+"DA_Viego19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_Kayn19",
+[]
+]
+]
+},
+{
+"title": "Choreographer Ahri Fast leveling 8",
+"reroll": false,
+"place": 4.68,
+"pick": 0.08,
+"win": 10.04,
+"top4": 46.63,
+"games": 51754,
+"units": [
+[
+"DA_19_Ahri",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+]
+],
+[
+"DA_Garen19",
+[
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Crownguard"
+]
+],
+[
+"DA_Alune19",
+[
+"Void Staff",
+"Morellonomicon",
+"Spear of Shojin"
+]
+],
+[
+"DA_Leona19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Yone19",
+[]
+],
+[
+"DA_Malzahar19",
+[]
+],
+[
+"DA_Viego19",
+[]
+],
+[
+"DA_KSante19",
+[]
+]
+]
+},
+{
+"title": "Heartsteel Aphelios Fast leveling 9",
+"reroll": false,
+"place": 4.7,
+"pick": 0.41,
+"win": 9.83,
+"top4": 46.29,
+"games": 280167,
+"units": [
+[
+"DA_Aphelios19",
+[
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+]
+],
+[
+"DA_KSante19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Evenshroud"
+]
+],
+[
+"DA_Leona19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Yone19",
+[
+"Bloodthirster",
+"Sterak's Gage",
+"Hand Of Justice"
+]
+],
+[
+"DA_DrMundo19",
+[]
+],
+[
+"DA_Alune19",
+[]
+],
+[
+"DA_Ezreal19",
+[]
+],
+[
+"DA_Sett19",
+[]
+],
+[
+"DA_Kayn19",
+[]
+]
+]
+},
+{
+"title": "True Damage Senna Reroll 7",
+"reroll": true,
+"place": 4.7,
+"pick": 0.15,
+"win": 12.89,
+"top4": 45.77,
+"games": 104113,
+"units": [
+[
+"DA_Senna19",
+[
+"Spear of Shojin",
+"Infinity Edge",
+"Blue Buff"
+]
+],
+[
+"DA_Amumu19",
+[
+"Gargoyle Stoneplate",
+"Crownguard",
+"Spirit Visage"
+]
+],
+[
+"DA_Akali_TrueDamage19",
+[
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Edge of Night"
+]
+],
+[
+"DA_Yasuo19",
+[
+"Sterak's Gage",
+"Hand Of Justice",
+"Bloodthirster"
+]
+],
+[
+"DA_Ekko19",
+[]
+],
+[
+"DA_Yone19",
+[]
+],
+[
+"DA_Kennen19",
+[]
+],
+[
+"DA_Xayah19",
+[]
+]
+]
+},
+{
+"title": "Gu Feng Xayah Fast leveling 8",
+"reroll": false,
+"place": 4.71,
+"pick": 0.25,
+"win": 13.67,
+"top4": 44.62,
+"games": 171045,
+"units": [
+[
+"DA_Xayah19",
+[
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+]
+],
+[
+"DA_Wukong19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Janna19",
+[
+"Morellonomicon",
+"Spear of Shojin",
+"Void Staff"
+]
+],
+[
+"DA_LeeSin19",
+[
+"Bloodthirster",
+"Sterak's Gage",
+"Edge of Night"
+]
+],
+[
+"DA_DrMundo19",
+[]
+],
+[
+"DA_MissFortune19",
+[]
+],
+[
+"DA_Leona19",
+[]
+],
+[
+"DA_Alune19",
+[]
+],
+[
+"DA_KSante19",
+[]
+]
+]
+},
+{
+"title": "Arcanist Bard Reroll 7",
+"reroll": true,
+"place": 4.81,
+"pick": 0.02,
+"win": 9.26,
+"top4": 45.13,
+"games": 14628,
+"units": [
+[
+"DA_Bard19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+]
+],
+[
+"DA_Amumu19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+]
+],
+[
+"DA_Mel19",
+[
+"Void Staff",
+"Morellonomicon",
+"Spear of Shojin"
+]
+],
+[
+"DA_Galio19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Swain19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_Jax19",
+[]
+]
+]
+},
+{
+"title": "Jazz Yasuo Fast leveling 8",
+"reroll": false,
+"place": 4.91,
+"pick": 0.02,
+"win": 13.84,
+"top4": 39.67,
+"games": 16525,
+"units": [
+[
+"DA_Yasuo19",
+[
+"Hand Of Justice",
+"Infinity Edge",
+"Edge of Night"
+]
+],
+[
+"DA_Smeech19",
+[
+"Titan's Resolve",
+"Bloodthirster",
+"Sterak's Gage"
+]
+],
+[
+"DA_Nunu19",
+[
+"Evenshroud",
+"Sunfire Cape",
+"Ionic Spark"
+]
+],
+[
+"DA_Vi19",
+[
+"Titan's Resolve",
+"Sterak's Gage",
+"Bloodthirster"
+]
+],
+[
+"DA_Ekko19",
+[]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Bard19",
+[]
+],
+[
+"DA_Jax19",
+[]
+],
+[
+"DA_Kennen19",
+[]
+]
+]
+},
+{
+"title": "Jazz Bard/Lucian Reroll 7",
+"reroll": true,
+"place": 4.95,
+"pick": 0.03,
+"win": 10.23,
+"top4": 41.51,
+"games": 17646,
+"units": [
+[
+"DA_Bard19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Void Staff"
+]
+],
+[
+"DA_Lucian19",
+[
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+]
+],
+[
+"DA_Galio19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Swain19",
+[
+"Gargoyle Stoneplate",
+"Sunfire Cape",
+"Spirit Visage"
+]
+],
+[
+"DA_Ezreal19",
+[]
+],
+[
+"DA_Tristana19",
+[]
+],
+[
+"DA_Ziggs19",
+[]
+]
+]
+},
+{
+"title": "K/DA Seraphine Reroll 5",
+"reroll": true,
+"place": 4.99,
+"pick": 0.06,
+"win": 11.33,
+"top4": 41.13,
+"games": 37907,
+"units": [
+[
+"DA_Seraphine19_Indie",
+[
+"Void Staff",
+"Morellonomicon",
+"K/DA Emblem"
+]
+],
+[
+"DA_Neeko19",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+]
+],
+[
+"DA_Gragas19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Evelynn19",
+[
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Rabadon's Deathcap"
+]
+],
+[
+"DA_Lillia19",
+[]
+],
+[
+"DA_Leona19",
+[]
+],
+[
+"DA_Ekko19",
+[]
+]
+]
+},
+{
+"title": "Encore Ezreal Reroll 6",
+"reroll": true,
+"place": 5.08,
+"pick": 0.02,
+"win": 4.63,
+"top4": 38.98,
+"games": 10676,
+"units": [
+[
+"DA_Ezreal19",
+[
+"Infinity Edge",
+"Blue Buff",
+"Striker's Flail"
+]
+],
+[
+"DA_Lucian19",
+[
+"Spear of Shojin",
+"Last Whisper",
+"Red Buff"
+]
+],
+[
+"DA_Nasus19",
+[
+"Gargoyle Stoneplate",
+"Crownguard",
+"Warmog's Armor"
+]
+],
+[
+"DA_KSante19",
+[
+"Gargoyle Stoneplate",
+"Crownguard",
+"Warmog's Armor"
+]
+],
+[
+"DA_Yuumi19",
+[]
+],
+[
+"DA_Jhin19",
+[]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Sett19",
+[]
+]
+]
+},
+{
+"title": "Encore Xayah Fast leveling 8",
+"reroll": false,
+"place": 5.1,
+"pick": 0.01,
+"win": 7.92,
+"top4": 38.03,
+"games": 9636,
+"units": [
+[
+"DA_Xayah19",
+[
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+]
+],
+[
+"DA_Wukong19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Yuumi19",
+[
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+]
+],
+[
+"DA_Rell19",
+[]
+],
+[
+"DA_Yone19",
+[]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Lucian19",
+[]
+],
+[
+"DA_Illaoi19",
+[]
+],
+[
+"DA_Smeech19",
+[]
+]
+]
+},
+{
+"title": "Juggernaut Taliyah/Vladimir Fast leveling 9",
+"reroll": false,
+"place": 5.22,
+"pick": 0.02,
+"win": 6.96,
+"top4": 37.11,
+"games": 11574,
+"units": [
+[
+"DA_Taliyah19",
+[
+"Jeweled Gauntlet",
+"Rabadon's Deathcap",
+"Striker's Flail"
+]
+],
+[
+"DA_Vladimir19",
+[
+"Spear of Shojin",
+"Void Staff",
+"Morellonomicon"
+]
+],
+[
+"DA_Zac19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Vi19",
+[
+"Thief's Gloves"
+]
+],
+[
+"DA_Yorick19",
+[]
+],
+[
+"DA_Jhin19",
+[]
+],
+[
+"DA_Braum19",
+[]
+],
+[
+"DA_Annie19",
+[]
+],
+[
+"DA_Taric19",
+[]
+]
+]
+},
+{
+"title": "True Damage Yasuo Fast leveling 8",
+"reroll": false,
+"place": 5.29,
+"pick": 0.01,
+"win": 7.67,
+"top4": 34.22,
+"games": 7928,
+"units": [
+[
+"DA_Yasuo19",
+[
+"Bloodthirster",
+"Infinity Edge",
+"Sterak's Gage"
+]
+],
+[
+"DA_DrMundo19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Akali_TrueDamage19",
+[
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Edge of Night"
+]
+],
+[
+"DA_Leona19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Ekko19",
+[]
+],
+[
+"DA_Yone19",
+[]
+],
+[
+"DA_Senna19",
+[]
+],
+[
+"DA_Kennen19",
+[]
+],
+[
+"DA_MissFortune19",
+[]
+]
+]
+},
+{
+"title": "R&B Twisted Fate Fast leveling 9",
+"reroll": false,
+"place": 5.38,
+"pick": 0.02,
+"win": 8.1,
+"top4": 32.82,
+"games": 10595,
+"units": [
+[
+"DA_TwistedFate19",
+[
+"Guinsoo's Rageblade",
+"Jeweled Gauntlet",
+"Void Staff"
+]
+],
+[
+"DA_Vladimir19",
+[
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Blue Buff"
+]
+],
+[
+"DA_Rell19",
+[
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+],
+[
+"DA_Pyke19",
+[
+"Edge of Night",
+"Bloodthirster",
+"Infinity Edge"
+]
+],
+[
+"DA_Leona19",
+[]
+],
+[
+"DA_DrMundo19",
+[]
+],
+[
+"DA_Mel19",
+[]
+],
+[
+"DA_KSante19",
+[]
+],
+[
+"DA_Samira19",
+[]
+]
+]
+},
+{
+"title": "Swiftstriker Zeri Fast leveling 9",
+"reroll": false,
+"place": 5.43,
+"pick": 0.07,
+"win": 8.06,
+"top4": 31.48,
+"games": 50074,
+"units": [
+[
+"DA_Zeri19",
+[
+"Spear of Shojin",
+"Infinity Edge",
+"Last Whisper"
+]
+],
+[
+"DA_DrMundo19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Nunu19",
+[
+"Morellonomicon",
+"Adaptive Helm",
+"Ionic Spark"
+]
+],
+[
+"DA_Vi19",
+[
+"Bloodthirster",
+"Sterak's Gage",
+"Titan's Resolve"
+]
+],
+[
+"DA_Leona19",
+[]
+],
+[
+"DA_Galio19",
+[]
+],
+[
+"DA_Bard19",
+[]
+],
+[
+"DA_Jax19",
+[]
+],
+[
+"DA_Gragas19",
+[]
+]
+]
+},
+{
+"title": "Arcanist Mel Fast leveling 8",
+"reroll": false,
+"place": 5.64,
+"pick": 0.01,
+"win": 3.35,
+"top4": 26.78,
+"games": 7723,
+"units": [
+[
+"DA_Mel19",
+[
+"Jeweled Gauntlet",
+"Void Staff",
+"Spear of Shojin"
+]
+],
+[
+"DA_Swain19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Vladimir19",
+[
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Blue Buff"
+]
+],
+[
+"DA_Rell19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Annie19",
+[]
+],
+[
+"DA_Karthus19",
+[]
+],
+[
+"DA_Shyvana19",
+[]
+],
+[
+"DA_Zoe19",
+[]
+]
+]
+},
+{
+"title": "K/DA Ahri Fast leveling 8",
+"reroll": false,
+"place": 5.69,
+"pick": 0.03,
+"win": 3.69,
+"top4": 26.29,
+"games": 23032,
+"units": [
+[
+"DA_19_Ahri",
+[
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Blue Buff"
+]
+],
+[
+"DA_Kaisa19",
+[
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Kraken's Fury"
+]
+],
+[
+"DA_Akali_TrueDamage19",
+[
+"Edge of Night",
+"Hand Of Justice",
+"Infinity Edge"
+]
+],
+[
+"DA_Leona19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Gragas19",
+[]
+],
+[
+"DA_Evelynn19",
+[]
+],
+[
+"DA_Neeko19",
+[]
+],
+[
+"DA_Lillia19",
+[]
+]
+]
+},
+{
+"title": "Frontman Renata Glasc Reroll 6",
+"reroll": true,
+"place": 5.73,
+"pick": 0.02,
+"win": 5.76,
+"top4": 28.74,
+"games": 12194,
+"units": [
+[
+"DA_RenataGlasc19",
+[
+"Hextech Gunblade",
+"Archangel's Staff",
+"Morellonomicon"
+]
+],
+[
+"DA_Renekton19",
+[
+"Adaptive Helm",
+"Hand Of Justice",
+"Titan's Resolve"
+]
+],
+[
+"DA_Illaoi19",
+[
+"Gargoyle Stoneplate",
+"Protector's Vow",
+"Warmog's Armor"
+]
+],
+[
+"DA_Thresh19",
+[
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+],
+[
+"DA_Syndra19",
+[]
+],
+[
+"DA_Taric19",
+[]
+],
+[
+"DA_Braum19",
+[]
+]
+]
+}
+]

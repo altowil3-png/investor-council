@@ -43,7 +43,7 @@ class Set:
         self.U, self.T, self.I, self.ncomp, self.D, self.A, self.K, self.F, self.G, self.tok = map(int, d)
 
     def goals(self):
-        o, n = np.zeros(64, np.int32), np.zeros(64, np.int32); k = L.tft_goals(self.h, ptr(o), ptr(n)); return o[:k], n[:k]
+        o, n = np.zeros(256, np.int32), np.zeros(256, np.int32); k = L.tft_goals(self.h, ptr(o), ptr(n)); return o[:k], n[:k]
 
     def ratings(self, unit=None, trait=None, item=None):
         c = lambda a: None if a is None else np.ascontiguousarray(a, np.float32)

@@ -17,6 +17,6 @@ for t in range(260):
         z = time.time()
         with torch.no_grad(): lg, w = net(*[torch.from_numpy(x[i]) for x in (e.obs, e.ids, e.sf, e.mask)])
         tt += time.time() - z; n += len(i); q = torch.distributions.Categorical(logits=lg).log_prob(torch.from_numpy(a[i])).numpy(); worst[0] = max(worst[0], np.abs(q - lp).max()); worst[1] = max(worst[1], np.abs(w.numpy() - v).max())
-    if t % 65 == 0: j = i[::9]; worst[2] = max(worst[2], np.abs(GL.values(net, e, j) - GL.values(M, e, j)).max())
+    if t % 65 == 0: j = i[::9]; worst[2] = max(worst[2], np.abs(GL.values(net, e, j)[:, :GL.nt] - GL.values(M, e, j)[:, :GL.nt]).max())
     e.step(a)
 print("largest difference: log-probability %.1e, value %.1e, team values %.1e over %d positions; time per batch %.2f ms against %.2f ms" % (*worst, n, 1e3 * tc / 260, 1e3 * tt / 52)); assert max(worst) < 2e-3

@@ -92,7 +92,7 @@ void mind_act(void *m, int n, const int32_t *rows, const float *o, const int32_t
 }
 // Value of each listed seat (ascending order) for every target trait: out[n][goals].
 void env_goal_values(void *h, void *m, int n, const int32_t *seats, float *out) {
-  auto &e = *(Env *)h; const Mind &M = *(Mind *)m; int G = (int)e.S->goals.size(); std::vector<int> st; for (int i = 0; i < n; i++) if (!i || seats[i] / SEATS != seats[i - 1] / SEATS) st.push_back(i); st.push_back(n);
+  auto &e = *(Env *)h; const Mind &M = *(Mind *)m; int G = Mind::options(*e.S); std::vector<int> st; for (int i = 0; i < n; i++) if (!i || seats[i] / SEATS != seats[i - 1] / SEATS) st.push_back(i); st.push_back(n);
 #pragma omp parallel for schedule(dynamic, 1)
   for (int b = 0; b < (int)st.size() - 1; b++) for (int i = st[b]; i < st[b + 1]; i++) { auto v = M.goalValues(e.g[seats[i] / SEATS], seats[i] % SEATS); std::copy(v.begin(), v.end(), out + (size_t)i * G); }
 }
@@ -137,12 +137,12 @@ int env_inv(void *h, int game, int seat, int32_t *o) { Player &p = ((Env *)h)->g
 long env_fights(void *h) { long c = 0; for (auto &g : ((Env *)h)->g) c += g.fights; return c; }
 // Overwrites one seat with a described position. units: [n][5] = champion, star, three items.
 void env_set_seat(void *h, int game, int seat, int hp, int gold, int level, int xp, int streak, const int32_t *un, int n, const int32_t *inv, int ni, const int32_t *shop) { setSeat(((Env *)h)->g[game], seat, hp, gold, level, xp, streak, un, n, inv, ni, shop, nullptr, 0); }
-void env_set_goal(void *h, const int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) { int v = g[i * SEATS + s]; if (v > -2 && e.g[i].P[s].alive && !e.g[i].over) { e.g[i].P[s].goal = (int16_t)v; e.g[i].arrange(e.g[i].P[s]); } } }
-void env_get_goal(void *h, int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) g[i * SEATS + s] = e.g[i].P[s].goal; }
+void env_set_goal(void *h, const int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) { int v = g[i * SEATS + s]; if (v > -2 && e.g[i].P[s].alive && !e.g[i].over) { e.g[i].setTarget(e.g[i].P[s], v); e.g[i].arrange(e.g[i].P[s]); } } }
+void env_get_goal(void *h, int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) g[i * SEATS + s] = e.g[i].code(e.g[i].P[s]); }
 void tft_vary(int on) { TUNE_VARY = on; }
 void tft_carries(int32_t *o, int n) { for (int i = 0; i < n; i++) o[i] = CARRIES[i].exchange(0); }
 void tft_tune(float saver, float goal) { TUNE_SAVER = saver; TUNE_GOAL = goal; }
-int tft_goals(void *h, int32_t *o, int32_t *need) { auto &S = *(FullSet *)h; for (size_t i = 0; i < S.goals.size(); i++) { o[i] = S.goals[i]; need[i] = S.goalNeed[S.goals[i]]; } return (int)S.goals.size(); }
+int tft_goals(void *h, int32_t *o, int32_t *need) { auto &S = *(FullSet *)h; int n = Mind::options(S); for (int i = 0; i < n; i++) { o[i] = Mind::option(S, i); need[i] = o[i] < Game::META0 ? S.goalNeed[o[i]] : 0; } return n; }
 int env_augs(void *h, int game, int seat, int32_t *o) { Player &p = ((Env *)h)->g[game].P[seat]; for (int i = 0; i < p.na; i++) o[i] = p.augs[i]; return p.na; }
 long long env_open(void *h, int game, int seat) { return (long long)((Env *)h)->g[game].P[seat].open; }
 }

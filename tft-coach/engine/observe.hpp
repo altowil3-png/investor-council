@@ -31,13 +31,13 @@ inline void observe(const Game &g, int s, float *o, int32_t *ids, float *tf) {
   for (int i = 0; i < p.no; i++) { const Own &w = p.own[i]; own[w.def] += gold3(w.star) / 9.f; brd[w.def] = std::max(brd[w.def], (float)w.board); star[w.def] = std::max(star[w.def], w.star / 3.f); }
   for (int i = 0; i < U; i++) left[i] = std::max(0.f, (float)g.pool[i] / S.R.copies[std::min(S.units[i].cost, 5) - 1]);
   for (int t = 0; t < T; t++) { int q = cnt[t] ? Combat::tierOf(S.traits[t], cnt[t]) : -1; tc[t] = cnt[t] / 8.f; tt[t] = (q + 1) / 4.f; }
-  if (p.goal >= 0) { gl[p.goal] = 1; gl[T] = (float)cnt[p.goal] / S.goalNeed[p.goal]; } else gl[T + 1] = 1;
+  if (p.goal >= 0) { gl[p.goal] = 1; gl[T] = p.meta >= 0 ? g.followed(p, cnt) : (float)cnt[p.goal] / S.goalNeed[p.goal]; } else gl[T + 1] = 1;
   for (int i = 0; i < p.ni; i++) if (p.inv[i] < S.nComp) cp[p.inv[i]] += 0.5f;
   for (int i = 0; i < L; i++) { bool op = p.open >> i & 1; lk[i] = op ? 0 : g.progress(p, S.locks[i]); lk[L + i] = op; }
   float *ex = lk + 2 * L; ex[0] = p.shopLock; ex[1] = std::min(3, p.removers) / 3.f; ex[2] = std::min(3, p.reforgers) / 3.f; ex[3] = p.tool == 1; ex[4] = p.tool == 2;      // tools in hand
   for (int i = 0; i < SEATS; i++) if (i != s && g.P[i].alive) { int oc[MAX_TRAITS]; g.countTraits(g.P[i], nullptr, oc); for (int t : S.goals) if (oc[t] * 5 >= S.goalNeed[t] * 3) ex[6 + t] += 1 / 7.f; ex[6 + T + g.P[i].form] += 1 / 7.f; }      // scouting: teams and formations of the others
   if (p.goal >= 0) ex[5] = ex[6 + p.goal];
-  auto fits = [&](int d) { const auto &tr = S.units[d].traits; return p.goal >= 0 && std::find(tr.begin(), tr.end(), (int)p.goal) != tr.end(); }; auto has = [&](int d) { for (int i = 0; i < p.no; i++) if (p.own[i].def == d) return true; return false; };
+  auto fits = [&](int d) { return g.fits(p, d); }; auto has = [&](int d) { for (int i = 0; i < p.no; i++) if (p.own[i].def == d) return true; return false; };
   int q = 0; auto tok = [&](int u, int it, int a) { ids[q * 3] = u + 1; ids[q * 3 + 1] = it + 1; ids[q * 3 + 2] = a + 1; return tf + q * TOK_F; };
   auto unitFacts = [&](float *f, int d) { f[0] = S.units[d].cost / 5.f; f[1] = g.copies(p, d, 1) / 2.f; f[2] = g.copies(p, d, 2) / 2.f; f[4] = fits(d); f[5] = !has(d); f[6] = S.unitR[d][0]; f[7] = S.lockOf[d] >= 0; };
   for (int i = 0; i < SHOP; i++, q++) { int d = p.phase == PH_PLAN ? p.shop[i] : -1; if (d >= 0 && p.barred(d)) d = -1; float *f = tok(d, -1, -1); if (d >= 0) { unitFacts(f, d); f[3] = p.gold - S.units[d].cost >= 50; } }
@@ -52,7 +52,7 @@ inline void observe(const Game &g, int s, float *o, int32_t *ids, float *tf) {
 // Scripted opponents used as fixed yardsticks.
 // 1 random, 2 spends everything every round, 3 saves to 50 and levels on the standard curve, 4 slow-rolls for upgrades.
 inline int bot(Game &g, int s, int kind, Rng &r) {
-  const FullSet &S = *g.S; Player &p = g.P[s]; p.bot = true; if (p.goal >= 0) { p.goal = -1; g.arrange(p); } uint8_t lm[N_ACT]; g.maskOf(s, lm);
+  const FullSet &S = *g.S; Player &p = g.P[s]; p.bot = true; if (p.goal >= 0) { g.setTarget(p, -1); g.arrange(p); } uint8_t lm[N_ACT]; g.maskOf(s, lm);
   if (p.phase == PH_AUG) return A_AUG0 + r.below(NAUG); if (p.phase == PH_GIVE) { for (int i = 0; i < MAX_OWN; i++) if (lm[A_UNIT0 + i]) return A_UNIT0 + i; return A_END; }
   if (p.phase == PH_CAR) { int b = 0; float bv = -1; for (int i = 0; i < NCAR; i++) { float v = S.units[g.carUnit[i]].cost * 0.3f + g.copies(p, g.carUnit[i], 1) + r.uni() * 0.3f; if (v > bv) { bv = v; b = i; } } return A_CAR0 + b; }
   if (kind == 1) { int a; do a = r.below(A_UNIT0); while (!lm[a]); return p.acts > 8 ? (int)A_END : a; }

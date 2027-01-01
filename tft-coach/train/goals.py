@@ -11,7 +11,7 @@ ROUNDS = ((2, 1), (3, 1), (4, 1))     # when a player may change direction
 class Goals:
     def __init__(self, S, setfile):
         self.S, (self.ids, self.need) = S, S.goals(); M = json.load(open(os.path.splitext(setfile)[0] + ".json"))
-        self.names = [M["traits"][t]["name"] for t in self.ids]; self.ut = np.zeros((S.U + 1, S.T), np.float32); self.it = np.full(S.I + 1, -1)
+        self.nt = int((self.ids < 1000).sum()); self.names = [M["traits"][t]["name"] if t < 1000 else M["comps"][t - 1000]["name"] for t in self.ids]; self.ut = np.zeros((S.U + 1, S.T), np.float32); self.it = np.full(S.I + 1, -1)
         for u, x in enumerate(M["units"]): self.ut[u + 1, x["traits"]] = 1
         for i, x in enumerate(M["items"]): self.it[i + 1] = x["trait"]
         self.tc = GLOBAL + 4 * S.U; self.gl = self.tc + 2 * S.T; self.ex = S.D - 6 - S.T - 6
@@ -25,7 +25,7 @@ class Goals:
         """Value of each seat for every target trait: [seats, goals]."""
         if not isinstance(net, torch.nn.Module): return net.goal_values(e, i, len(self.ids))
         n, T = len(i), self.S.T; out = np.zeros((n, len(self.ids)), np.float32); ids = torch.from_numpy(e.ids[i]); mask = torch.from_numpy(e.mask[i]); tok = e.ids[i][:, :self.S.tok * 3].reshape(n, self.S.tok, 3)
-        for k, t in enumerate(self.ids):
+        for k, t in enumerate(self.ids[:self.nt]):       # the PyTorch path covers traits only; it exists to check the C++ one
             o, f = e.obs[i].copy(), e.sf[i].copy(); o[:, self.gl:self.gl + T + 2] = 0; o[:, self.gl + t] = 1; o[:, self.gl + T] = o[:, self.tc + t] * 8 / self.need[k]; o[:, self.ex + 5] = o[:, self.ex + 6 + t]
             fit = self.ut[tok[:, :, 0], t]; f[:, :25, 4] = fit[:, :25]; f[:, 40:49, 4] = fit[:, 40:49]; f[:, 25:37, 4] = self.it[tok[:, 25:37, 1]] == t
             out[:, k] = net(torch.from_numpy(o), ids, torch.from_numpy(f), mask)[1].numpy()

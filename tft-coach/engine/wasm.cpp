@@ -39,7 +39,7 @@ template <class Stop> void play(Game &g, Rng &r, int hero, const Plan *pl, Stop 
 }
 void push(std::initializer_list<int> v) { out.insert(out.end(), v); }
 void dumpSeat(const Game &g, int s) {
-  const Player &p = g.P[s]; push({g.stage, g.round, p.hp, p.gold, p.level, p.xp, p.streak, p.ni, p.no, (int)(p.strength * 100), p.phase, p.goal, p.freeRolls, g.slots(p), p.na, g.need(p), g.event, p.form});
+  const Player &p = g.P[s]; push({g.stage, g.round, p.hp, p.gold, p.level, p.xp, p.streak, p.ni, p.no, (int)(p.strength * 100), p.phase, g.code(p), p.freeRolls, g.slots(p), p.na, g.need(p), g.event, p.form});
   for (int d : p.shop) out.push_back(d); for (int i = 0; i < NAUG; i++) out.push_back(p.phase == PH_AUG ? p.offer[i] : -1); for (int i = 0; i < p.na; i++) out.push_back(p.augs[i]);
   for (int i = 0; i < p.ni; i++) out.push_back(p.inv[i]); for (int i = 0; i < p.no; i++) push({p.own[i].def, p.own[i].star, p.own[i].board, p.own[i].it[0], p.own[i].it[1], p.own[i].it[2]});
   for (int i = 0; i < SEATS; i++) push({g.P[i].alive ? std::max(0, g.P[i].hp) : 0, g.P[i].level, (int)(g.P[i].strength * 100)});
@@ -81,13 +81,13 @@ __attribute__((export_name("w_seat"))) void w_seat(int t, int seat, int hp, int 
   for (int i = 0; i < n && p.no < MAX_OWN - 1; i++) { Own &o = p.own[p.no++]; o.def = (int16_t)un[i * 5]; o.star = (int8_t)un[i * 5 + 1]; o.board = 0; for (int k = 0; k < 3; k++) o.it[k] = (int16_t)un[i * 5 + 2 + k]; g.pool[o.def] -= gold3(o.star); int l = S->lockOf[o.def]; if (l >= 0) p.open |= 1ull << l; }
   for (int i = 0; i < ni && p.ni < MAX_INV; i++) p.inv[p.ni++] = (int16_t)inv[i];
   if (shop[0] == -2) g.rollShop(p); else for (int i = 0; i < SHOP; i++) { p.shop[i] = (int16_t)shop[i]; if (shop[i] >= 0) g.pool[shop[i]]--; }
-  Rng r(t + 5); g.arrange(p); if (goal == -2) net.chooseGoal(g, seat, r, 0); else { p.goal = (int16_t)goal; g.arrange(p); }
+  Rng r(t + 5); g.arrange(p); if (goal == -2) net.chooseGoal(g, seat, r, 0); else { g.setTarget(p, goal); g.arrange(p); }
 }
 // How promising each target trait looks: pairs of trait and value times 1000.
-__attribute__((export_name("w_goals"))) int w_goals(int t, int seat) { auto v = net.goalValues(tables[t], seat); out.clear(); for (size_t i = 0; i < v.size(); i++) push({S->goals[i], (int)(v[i] * 1000)}); return (int)v.size(); }
+__attribute__((export_name("w_goals"))) int w_goals(int t, int seat) { auto v = net.goalValues(tables[t], seat); out.clear(); for (size_t i = 0; i < v.size(); i++) push({Mind::option(*S, (int)i), (int)(v[i] * 1000)}); return (int)v.size(); }
 // Follow a plan this round (and optionally a target trait or fixed first actions), then let the network finish. Returns final place.
 __attribute__((export_name("w_rollout"))) int w_rollout(int t, int seat, int seed, int level, int floor, int goal, const int *force, int nf) {
-  static std::unique_ptr<Game> g; if (!g) g.reset(new Game(tables[t])); else *g = tables[t]; g->rng = Rng(seed); Rng r(seed * 31 + 7); Plan pl; pl.level = level; pl.floor = floor; pl.force.assign(force, force + nf); if (goal > -2) { g->P[seat].goal = (int16_t)goal; g->arrange(g->P[seat]); }
+  static std::unique_ptr<Game> g; if (!g) g.reset(new Game(tables[t])); else *g = tables[t]; g->rng = Rng(seed); Rng r(seed * 31 + 7); Plan pl; pl.level = level; pl.floor = floor; pl.force.assign(force, force + nf); if (goal > -2) { g->setTarget(g->P[seat], goal); g->arrange(g->P[seat]); }
   play(*g, r, seat, &pl, [&](const Game &q) { return !q.P[seat].alive; }, true); return g->P[seat].place;
 }
 // Inputs and outputs of the network for one seat, used to check this build against the trained model.
@@ -105,7 +105,7 @@ __attribute__((export_name("w_game"))) int w_game(int seed) {
     if (goalRound(g)) for (int s = 0; s < SEATS; s++) if (g.P[s].alive && !g.P[s].ended) net.chooseGoal(g, s, r, 0.06f);
     for (int s = 0; s < SEATS; s++) {
       Player &p = g.P[s]; bool fin = false;
-      while (p.alive && !p.ended && !fin) { int a = choose(g, s, r, nullptr), d[3], gold = p.gold, lv = p.level; describe(g, s, a, d); int had = d[0] == 3 ? starOf(p, d[1]) : 0; fin = g.act(s, a); if (d[0] == 3) { int st = starOf(p, d[1]); d[2] = st > had && had ? st + 10 : st; } if (d[0] == 2) d[2] = p.level; push({s, g.stage, g.round, d[0], d[1], d[2], gold, lv, p.hp, p.xp, p.streak, p.goal}); n++; }
+      while (p.alive && !p.ended && !fin) { int a = choose(g, s, r, nullptr), d[3], gold = p.gold, lv = p.level; describe(g, s, a, d); int had = d[0] == 3 ? starOf(p, d[1]) : 0; fin = g.act(s, a); if (d[0] == 3) { int st = starOf(p, d[1]); d[2] = st > had && had ? st + 10 : st; } if (d[0] == 2) d[2] = p.level; push({s, g.stage, g.round, d[0], d[1], d[2], gold, lv, p.hp, p.xp, p.streak, g.code(p)}); n++; }
       if (fin) { g.resolve(); break; }
     }
   }

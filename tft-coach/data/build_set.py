@@ -219,6 +219,17 @@ def main():
         k, n = q[1], int(q[2]); return {"g": lambda: f("GOLD", n), "c": lambda: f("COMP", -1, n), "cu": lambda: f("COMP", -2, n), "ci": lambda: f("ITEM", -1, n, -1, -1), "rad": lambda: f("RADIANT", -1, n), "art": lambda: f("ITEM", -2, n, -1, -1), "em": lambda: f("EMBLEM", -1, n), "crown": lambda: f("TEAMSIZE", n), "spat": lambda: f("COMP", 8, n), "pan": lambda: f("COMP", 9, n), "roll": lambda: f("ROLL", n), "rm": lambda: f("REMOVER", n), "rf": lambda: f("REFORGER", n), "xp": lambda: f("XP", n)}[k]()
     for k, rows in TAB["tables"].items(): out.append(f"TABLE {k} {len(rows)} " + " ".join((lambda o: f"{r[0]} {r[1]} {len(o)} " + " ".join(" ".join(num(x) for x in z) for z in o))([z for w in r[2] for z in op(w)]) for r in rows))
     for g in TAB["collab"]: ids = [names[x] for x in g if x in names]; out.append(f"COLLAB {len(ids)} " + " ".join(map(str, ids)))
+    # Comps real players finish with (op.gg, patch 19.2b): main trait, level to hold while rolling (0 for none), champions, then how many of the first ones carry items.
+    R = json.load(open(os.path.join(HERE, "meta19.json"))); GO = {t["name"]: i for i, t in enumerate(meta["traits"])}; inm = {x["name"]: i for i, x in enumerate(meta["items"])}; seen = set(); meta["comps"] = []
+    for c in R:
+        us = [uid[u] for u, _ in c["units"] if u in uid]; key = tuple(sorted(us))
+        if key in seen or c["games"] < 5000: continue
+        seen.add(key); cnt = {}
+        for u in us:
+            for t in meta["units"][u]["traits"]:
+                if len(meta["traits"][t]["tiers"]) > 1 and meta["traits"][t]["name"] not in ("Jazz", "R&B", "Manager", "EDM", "Collab"): cnt[t] = cnt.get(t, 0) + 1
+        named = [i for n, i in GO.items() if n in c["title"] and i in cnt]; main = named[0] if named else max(cnt, key=cnt.get); hold = int(re.search(r"Reroll (\d)", c["title"])[1]) if c["reroll"] else 0
+        out.append(f"META {main} {hold} {len(us)} " + " ".join(map(str, us)) + " " + (lambda w: f"{len(w)} " + " ".join(f"{u} {i}" for u, i in w))([(uid[u], inm[x]) for u, its in c["units"] for x in its if x in inm])); meta["comps"].append(dict(name=re.sub(r"^\[\] | (Reroll|Fast leveling) \d+$", "", c["title"]), main=main, hold=hold, units=us, place=c["place"], win=c["win"], top4=c["top4"], games=c["games"], items={str(uid[u]): i for u, i in c["units"] if i}))
     print(len(augs), "augments;", "not used:", [x[0] for x in left])
     meta["locked"] = [uid[l[0]] for l in LOCKS]
     open(A.out, "w").write("\n".join(out) + "\n"); json.dump(meta, open(os.path.splitext(A.out)[0] + ".json", "w"), ensure_ascii=False, indent=0)

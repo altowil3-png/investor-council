@@ -36,8 +36,11 @@ struct Mind {
     if (dump) { dump->assign(x.begin(), x.end()); dump->insert(dump->end(), tf.begin(), tf.end()); } if (dids) *dids = ids; uint8_t m[N_ACT]; if (lg) g.maskOf(s, m); return infer(x.data(), ids.data(), tf.data(), m, lg);
   }
   int sample(const float *lg, Rng &r, float temp) const { float m = -1e9f, t = 0, p[N_ACT]; for (int i = 0; i < N_ACT; i++) m = std::max(m, lg[i]); for (int i = 0; i < N_ACT; i++) t += p[i] = lg[i] < -1e8f ? 0 : std::exp((lg[i] - m) * temp); float z = r.uni() * t; int last = A_END; for (int i = 0; i < N_ACT; i++) if (p[i] > 0) { last = i; if ((z -= p[i]) < 0) return i; } return last; }
-  std::vector<float> goalValues(Game &g, int s) const { Player &p = g.P[s]; int keep = p.goal; std::vector<float> v; for (int t : g.S->goals) { p.goal = (int16_t)t; v.push_back(run(g, s, nullptr)); } p.goal = (int16_t)keep; return v; }
+  // Targets to choose from: every trait worth building around, then every real comp.
+  static int options(const FullSet &S) { return (int)(S.goals.size() + S.metas.size()); }
+  static int option(const FullSet &S, int i) { int G = (int)S.goals.size(); return i < G ? S.goals[i] : Game::META0 + i - G; }
+  std::vector<float> goalValues(Game &g, int s) const { Player &p = g.P[s]; int keep = g.code(p); std::vector<float> v; for (int i = 0; i < options(*g.S); i++) { g.setTarget(p, option(*g.S, i)); v.push_back(run(g, s, nullptr)); } g.setTarget(p, keep); return v; }
   static constexpr float STICK = 0.12f;      // a new direction after stage 2 must look clearly better
-  void chooseGoal(Game &g, int s, Rng &r, float temp) const { auto v = goalValues(g, s); if (g.stage > 2) for (size_t i = 0; i < v.size(); i++) if (g.S->goals[i] == g.P[s].goal) v[i] += STICK; float m = -1e9f, t = 0; for (float x : v) m = std::max(m, x); int pick = 0; if (temp <= 0) pick = (int)(std::max_element(v.begin(), v.end()) - v.begin()); else { for (float &x : v) t += x = std::exp((x - m) / temp); float z = r.uni() * t; for (size_t i = 0; i < v.size(); i++) { pick = (int)i; if ((z -= v[i]) < 0) break; } } g.P[s].goal = (int16_t)g.S->goals[pick]; g.arrange(g.P[s]); }
+  void chooseGoal(Game &g, int s, Rng &r, float temp) const { auto v = goalValues(g, s); if (g.stage > 2) for (size_t i = 0; i < v.size(); i++) if (option(*g.S, (int)i) == g.code(g.P[s])) v[i] += STICK; float m = -1e9f, t = 0; for (float x : v) m = std::max(m, x); int pick = 0; if (temp <= 0) pick = (int)(std::max_element(v.begin(), v.end()) - v.begin()); else { for (float &x : v) t += x = std::exp((x - m) / temp); float z = r.uni() * t; for (size_t i = 0; i < v.size(); i++) { pick = (int)i; if ((z -= v[i]) < 0) break; } } g.setTarget(g.P[s], option(*g.S, pick)); g.arrange(g.P[s]); }
 };
 }  // namespace tft

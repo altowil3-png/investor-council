@@ -4834,6 +4834,1726 @@
 "text": "Gain a Kai'Sa and an Evelynn. When your strongest Kai'Sa attacks, she and your strongest Evelynn gain 3% Critical Strike Chance. At 100%, Evelynn executes enemies below 12% Health."
 }
 ],
+"comps": [
+{
+"name": "Choreographer Mordekaiser",
+"main": 5,
+"hold": 0,
+"units": [
+79,
+68,
+80,
+53,
+83,
+60,
+48,
+22,
+8
+],
+"place": 3.93,
+"win": 15.6,
+"top4": 60.54,
+"games": 75196,
+"items": {
+"79": [
+"Guinsoo's Rageblade",
+"Edge of Night",
+"Bloodthirster"
+],
+"68": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"80": [
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Void Staff"
+],
+"53": [
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Spirit Visage"
+]
+}
+},
+{
+"name": "Renegade Qiyana",
+"main": 1,
+"hold": 6,
+"units": [
+27,
+19,
+39,
+38,
+54,
+52,
+4
+],
+"place": 4.1,
+"win": 14.34,
+"top4": 58.2,
+"games": 361935,
+"items": {
+"27": [
+"Hand Of Justice",
+"Edge of Night",
+"Deathblade"
+],
+"19": [
+"Gargoyle Stoneplate",
+"Evenshroud",
+"Sunfire Cape"
+],
+"39": [
+"Nashor's Tooth",
+"Rabadon's Deathcap",
+"Jeweled Gauntlet"
+],
+"38": [
+"Evenshroud",
+"Sunfire Cape",
+"Gargoyle Stoneplate"
+]
+}
+},
+{
+"name": "Juggernaut Ashe",
+"main": 9,
+"hold": 6,
+"units": [
+16,
+15,
+24,
+10,
+70,
+46,
+13,
+68
+],
+"place": 4.17,
+"win": 9.33,
+"top4": 58.11,
+"games": 138125,
+"items": {
+"16": [
+"Infinity Edge",
+"Last Whisper",
+"Deathblade"
+],
+"15": [
+"Gargoyle Stoneplate",
+"Crownguard",
+"Spirit Visage"
+],
+"24": [
+"Spear of Shojin",
+"Archangel's Staff",
+"Blue Buff"
+],
+"10": [
+"Warmog's Armor",
+"Gargoyle Stoneplate",
+"Spirit Visage"
+]
+}
+},
+{
+"name": "Illbeats Draven/Kai'Sa",
+"main": 13,
+"hold": 7,
+"units": [
+37,
+42,
+35,
+45,
+63,
+20,
+8
+],
+"place": 4.2,
+"win": 16.07,
+"top4": 54.75,
+"games": 419750,
+"items": {
+"37": [
+"Infinity Edge",
+"Spear of Shojin",
+"Striker's Flail"
+],
+"42": [
+"Guinsoo's Rageblade",
+"Kraken's Fury",
+"Last Whisper"
+],
+"35": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"45": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Trickshot Draven/Kai'Sa",
+"main": 22,
+"hold": 7,
+"units": [
+37,
+42,
+33,
+35,
+86,
+63,
+19
+],
+"place": 4.21,
+"win": 17.42,
+"top4": 54.45,
+"games": 16651,
+"items": {
+"37": [
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+],
+"42": [
+"Guinsoo's Rageblade",
+"Kraken's Fury",
+"Last Whisper"
+],
+"33": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"35": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Renegade Graves/Aurora",
+"main": 1,
+"hold": 0,
+"units": [
+54,
+52,
+82,
+39,
+27,
+58,
+61,
+30
+],
+"place": 4.26,
+"win": 14.51,
+"top4": 54.58,
+"games": 10368,
+"items": {
+"54": [
+"Hand Of Justice",
+"Bloodthirster",
+"Edge of Night"
+],
+"52": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Rabadon's Deathcap"
+],
+"82": [
+"Hand Of Justice",
+"Edge of Night",
+"Bloodthirster"
+],
+"58": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Bodyguard Jax",
+"main": 3,
+"hold": 6,
+"units": [
+21,
+31,
+26,
+6,
+4,
+58,
+41,
+87
+],
+"place": 4.29,
+"win": 17.31,
+"top4": 53.56,
+"games": 306636,
+"items": {
+"21": [
+"Titan's Resolve",
+"Spear of Shojin",
+"Bloodthirster"
+],
+"31": [
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+],
+"26": [
+"Spirit Visage",
+"Crownguard",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Swiftstriker Kayle",
+"main": 21,
+"hold": 0,
+"units": [
+57,
+68,
+59,
+60,
+40,
+34,
+45,
+8,
+92
+],
+"place": 4.31,
+"win": 8.7,
+"top4": 55.06,
+"games": 243966,
+"items": {
+"57": [
+"Jeweled Gauntlet",
+"Guinsoo's Rageblade",
+"Striker's Flail"
+],
+"68": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"59": [
+"Thief's Gloves"
+],
+"60": [
+"Void Staff",
+"Spear of Shojin",
+"Morellonomicon"
+]
+}
+},
+{
+"name": "Slayer Viego",
+"main": 17,
+"hold": 7,
+"units": [
+48,
+36,
+33,
+66,
+67,
+17,
+3,
+53
+],
+"place": 4.33,
+"win": 10.92,
+"top4": 53.23,
+"games": 78923,
+"items": {
+"48": [
+"Infinity Edge",
+"Hand Of Justice",
+"Edge of Night"
+],
+"36": [
+"Titan's Resolve",
+"Bloodthirster",
+"Sterak's Gage"
+],
+"33": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"66": [
+"Hand Of Justice",
+"Infinity Edge",
+"Bloodthirster"
+]
+}
+},
+{
+"name": "Choreographer Aphelios",
+"main": 5,
+"hold": 0,
+"units": [
+73,
+80,
+53,
+74,
+49,
+51,
+58,
+41,
+86
+],
+"place": 4.34,
+"win": 15.79,
+"top4": 51.43,
+"games": 12714,
+"items": {
+"73": [
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Kraken's Fury"
+],
+"80": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Hand Of Justice"
+],
+"53": [
+"Gargoyle Stoneplate",
+"Sterak's Gage",
+"Spirit Visage"
+],
+"74": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Jazz Jinx",
+"main": 14,
+"hold": 0,
+"units": [
+56,
+61,
+69,
+92,
+60,
+40,
+35,
+23,
+15
+],
+"place": 4.37,
+"win": 9.52,
+"top4": 53.13,
+"games": 145929,
+"items": {
+"56": [
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+],
+"61": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"69": [
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Morellonomicon"
+],
+"92": [
+"Bloodthirster",
+"Sterak's Gage",
+"Edge of Night"
+]
+}
+},
+{
+"name": "Prodigy Malzahar",
+"main": 20,
+"hold": 7,
+"units": [
+43,
+33,
+51,
+38,
+35,
+25,
+7,
+58
+],
+"place": 4.37,
+"win": 12.42,
+"top4": 52.16,
+"games": 119830,
+"items": {
+"43": [
+"Jeweled Gauntlet",
+"Striker's Flail",
+"Rabadon's Deathcap"
+],
+"33": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Prodigy Emblem"
+],
+"51": [
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+],
+"38": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Classical Jhin",
+"main": 24,
+"hold": 0,
+"units": [
+55,
+62,
+88,
+60,
+40,
+41,
+26,
+23,
+92
+],
+"place": 4.41,
+"win": 13.44,
+"top4": 51.49,
+"games": 321862,
+"items": {
+"55": [
+"Infinity Edge",
+"Last Whisper",
+"Deathblade"
+],
+"62": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"88": [
+"Morellonomicon",
+"Blue Buff",
+"Spear of Shojin"
+],
+"60": [
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+],
+"92": [
+"Hitmaker Emblem"
+]
+}
+},
+{
+"name": "Ionic Spark Jinx",
+"main": 14,
+"hold": 0,
+"units": [
+56,
+61,
+75,
+78,
+52,
+47,
+15,
+0,
+58
+],
+"place": 4.42,
+"win": 11.95,
+"top4": 50.88,
+"games": 306346,
+"items": {
+"56": [
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+],
+"61": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"75": [
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Morellonomicon"
+]
+}
+},
+{
+"name": "Juggernaut Vayne",
+"main": 9,
+"hold": 0,
+"units": [
+63,
+54,
+70,
+68,
+82,
+86,
+1,
+8,
+10
+],
+"place": 4.46,
+"win": 9.04,
+"top4": 52.21,
+"games": 315144,
+"items": {
+"63": [
+"Guinsoo's Rageblade",
+"Kraken's Fury",
+"Last Whisper"
+],
+"54": [
+"Sterak's Gage",
+"Hand Of Justice",
+"Striker's Flail"
+],
+"70": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"68": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Prodigy Malzahar",
+"main": 20,
+"hold": 7,
+"units": [
+43,
+33,
+51,
+38,
+25,
+35,
+7
+],
+"place": 4.48,
+"win": 13.38,
+"top4": 49.93,
+"games": 9926,
+"items": {
+"43": [
+"Jeweled Gauntlet",
+"Striker's Flail",
+"Rabadon's Deathcap"
+],
+"33": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Prodigy Emblem"
+],
+"51": [
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+],
+"38": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Bodyguard Ahri",
+"main": 3,
+"hold": 0,
+"units": [
+49,
+69,
+53,
+58,
+40,
+41,
+23,
+20,
+92
+],
+"place": 4.55,
+"win": 13.21,
+"top4": 48.64,
+"games": 343358,
+"items": {
+"49": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Rabadon's Deathcap"
+],
+"69": [
+"Void Staff",
+"Morellonomicon",
+"Spear of Shojin"
+],
+"53": [
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Crownguard"
+],
+"58": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"92": [
+"Hitmaker Emblem"
+]
+}
+},
+{
+"name": "Beach Pop Taliyah/Graves",
+"main": 18,
+"hold": 0,
+"units": [
+84,
+54,
+70,
+69,
+82,
+46,
+29,
+20,
+10
+],
+"place": 4.57,
+"win": 9.13,
+"top4": 49.06,
+"games": 60526,
+"items": {
+"84": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Rabadon's Deathcap"
+],
+"54": [
+"Hand Of Justice",
+"Sterak's Gage",
+"Bloodthirster"
+],
+"70": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+],
+"69": [
+"Beach Pop Emblem",
+"Void Staff",
+"Morellonomicon"
+]
+}
+},
+{
+"name": "Hyperpop Seraphine",
+"main": 10,
+"hold": 5,
+"units": [
+31,
+13,
+5,
+85,
+24,
+32,
+53,
+45
+],
+"place": 4.6,
+"win": 14.36,
+"top4": 47.68,
+"games": 133013,
+"items": {
+"31": [
+"Void Staff",
+"Spear of Shojin",
+"Morellonomicon"
+],
+"13": [
+"Guinsoo's Rageblade",
+"Jeweled Gauntlet",
+"Striker's Flail"
+],
+"5": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"85": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+]
+}
+},
+{
+"name": "Pentakill Mordekaiser",
+"main": 19,
+"hold": 0,
+"units": [
+79,
+68,
+57,
+53,
+60,
+48,
+22,
+8,
+80
+],
+"place": 4.61,
+"win": 10.51,
+"top4": 47.45,
+"games": 160937,
+"items": {
+"79": [
+"Guinsoo's Rageblade",
+"Edge of Night",
+"Bloodthirster"
+],
+"68": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"57": [
+"Guinsoo's Rageblade",
+"Jeweled Gauntlet",
+"Void Staff"
+],
+"80": [
+"Pentakill Emblem"
+]
+}
+},
+{
+"name": "Arcanist Vladimir",
+"main": 0,
+"hold": 0,
+"units": [
+88,
+62,
+92,
+34,
+87,
+81,
+60,
+41,
+21
+],
+"place": 4.64,
+"win": 16.56,
+"top4": 45.8,
+"games": 245437,
+"items": {
+"88": [
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Blue Buff"
+],
+"62": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"92": [
+"Bloodthirster",
+"Juggernaut Emblem",
+"Sterak's Gage"
+],
+"34": [
+"Void Staff",
+"Morellonomicon",
+"Red Buff"
+]
+}
+},
+{
+"name": "Juggernaut Yuumi",
+"main": 9,
+"hold": 0,
+"units": [
+69,
+70,
+84,
+68,
+87,
+35,
+15,
+10,
+60
+],
+"place": 4.65,
+"win": 9.9,
+"top4": 47.84,
+"games": 15896,
+"items": {
+"69": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Archangel's Staff"
+],
+"70": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"84": [
+"Void Staff",
+"Spear of Shojin",
+"Jeweled Gauntlet"
+],
+"68": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+}
+},
+{
+"name": "Arcanist Vayne",
+"main": 0,
+"hold": 0,
+"units": [
+63,
+68,
+86,
+92,
+60,
+40,
+48,
+45,
+8
+],
+"place": 4.66,
+"win": 14.31,
+"top4": 45.51,
+"games": 8225,
+"items": {
+"63": [
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+],
+"68": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"86": [
+"Guinsoo's Rageblade",
+"Void Staff",
+"Jeweled Gauntlet"
+],
+"92": [
+"Infinity Edge",
+"Sterak's Gage",
+"Bloodthirster"
+]
+}
+},
+{
+"name": "Arcanist Aurora",
+"main": 0,
+"hold": 0,
+"units": [
+52,
+50,
+82,
+59,
+60,
+40,
+34,
+45
+],
+"place": 4.66,
+"win": 9.35,
+"top4": 48.48,
+"games": 131518,
+"items": {
+"52": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+],
+"50": [
+"Protector's Vow",
+"Gargoyle Stoneplate",
+"Spirit Visage"
+],
+"82": [
+"Edge of Night",
+"Bloodthirster",
+"Sterak's Gage"
+],
+"59": [
+"Thief's Gloves"
+]
+}
+},
+{
+"name": "Choreographer Yasuo/Yone",
+"main": 5,
+"hold": 0,
+"units": [
+66,
+67,
+53,
+58,
+49,
+48,
+41,
+3
+],
+"place": 4.67,
+"win": 6.74,
+"top4": 47.85,
+"games": 21114,
+"items": {
+"66": [
+"Infinity Edge",
+"Hand Of Justice",
+"Edge of Night"
+],
+"67": [
+"Titan's Resolve",
+"Bloodthirster",
+"Hand Of Justice"
+],
+"53": [
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Crownguard"
+],
+"58": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Evenshroud"
+]
+}
+},
+{
+"name": "Choreographer Ahri",
+"main": 5,
+"hold": 0,
+"units": [
+49,
+53,
+51,
+58,
+67,
+43,
+48,
+41
+],
+"place": 4.68,
+"win": 10.04,
+"top4": 46.63,
+"games": 51754,
+"items": {
+"49": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+],
+"53": [
+"Sterak's Gage",
+"Gargoyle Stoneplate",
+"Crownguard"
+],
+"51": [
+"Void Staff",
+"Morellonomicon",
+"Spear of Shojin"
+],
+"58": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Heartsteel Aphelios",
+"main": 11,
+"hold": 0,
+"units": [
+73,
+41,
+58,
+67,
+74,
+51,
+18,
+9,
+3
+],
+"place": 4.7,
+"win": 9.83,
+"top4": 46.29,
+"games": 280167,
+"items": {
+"73": [
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Last Whisper"
+],
+"41": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Evenshroud"
+],
+"58": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"67": [
+"Bloodthirster",
+"Sterak's Gage",
+"Hand Of Justice"
+]
+}
+},
+{
+"name": "True Damage Senna",
+"main": 23,
+"hold": 7,
+"units": [
+44,
+33,
+72,
+66,
+38,
+67,
+4,
+65
+],
+"place": 4.7,
+"win": 12.89,
+"top4": 45.77,
+"games": 104113,
+"items": {
+"44": [
+"Spear of Shojin",
+"Infinity Edge",
+"Blue Buff"
+],
+"33": [
+"Gargoyle Stoneplate",
+"Crownguard",
+"Spirit Visage"
+],
+"72": [
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Edge of Night"
+],
+"66": [
+"Sterak's Gage",
+"Hand Of Justice",
+"Bloodthirster"
+]
+}
+},
+{
+"name": "Gu Feng Xayah",
+"main": 12,
+"hold": 0,
+"units": [
+65,
+64,
+76,
+77,
+74,
+78,
+58,
+51,
+41
+],
+"place": 4.71,
+"win": 13.67,
+"top4": 44.62,
+"games": 171045,
+"items": {
+"65": [
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+],
+"64": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"76": [
+"Morellonomicon",
+"Spear of Shojin",
+"Void Staff"
+],
+"77": [
+"Bloodthirster",
+"Sterak's Gage",
+"Edge of Night"
+]
+}
+},
+{
+"name": "Arcanist Bard",
+"main": 0,
+"hold": 7,
+"units": [
+34,
+33,
+60,
+40,
+45,
+41,
+21
+],
+"place": 4.81,
+"win": 9.26,
+"top4": 45.13,
+"games": 14628,
+"items": {
+"34": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+],
+"33": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Crownguard"
+],
+"60": [
+"Void Staff",
+"Morellonomicon",
+"Spear of Shojin"
+],
+"40": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Jazz Yasuo",
+"main": 23,
+"hold": 0,
+"units": [
+66,
+92,
+81,
+87,
+38,
+40,
+34,
+21,
+4
+],
+"place": 4.91,
+"win": 13.84,
+"top4": 39.67,
+"games": 16525,
+"items": {
+"66": [
+"Hand Of Justice",
+"Infinity Edge",
+"Edge of Night"
+],
+"92": [
+"Titan's Resolve",
+"Bloodthirster",
+"Sterak's Gage"
+],
+"81": [
+"Evenshroud",
+"Sunfire Cape",
+"Ionic Spark"
+],
+"87": [
+"Titan's Resolve",
+"Sterak's Gage",
+"Bloodthirster"
+]
+}
+},
+{
+"name": "Jazz Bard/Lucian",
+"main": 21,
+"hold": 7,
+"units": [
+34,
+23,
+40,
+45,
+18,
+32,
+13
+],
+"place": 4.95,
+"win": 10.23,
+"top4": 41.51,
+"games": 17646,
+"items": {
+"34": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Void Staff"
+],
+"23": [
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+],
+"40": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"45": [
+"Gargoyle Stoneplate",
+"Sunfire Cape",
+"Spirit Visage"
+]
+}
+},
+{
+"name": "K/DA Seraphine",
+"main": 15,
+"hold": 5,
+"units": [
+31,
+7,
+19,
+39,
+6,
+58,
+38
+],
+"place": 4.99,
+"win": 11.33,
+"top4": 41.13,
+"games": 37907,
+"items": {
+"31": [
+"Void Staff",
+"Morellonomicon",
+"K/DA Emblem"
+],
+"7": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Striker's Flail"
+],
+"19": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+],
+"39": [
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Rabadon's Deathcap"
+]
+}
+},
+{
+"name": "Encore Ezreal",
+"main": 8,
+"hold": 6,
+"units": [
+18,
+23,
+26,
+41,
+69,
+55,
+40,
+9
+],
+"place": 5.08,
+"win": 4.63,
+"top4": 38.98,
+"games": 10676,
+"items": {
+"18": [
+"Infinity Edge",
+"Blue Buff",
+"Striker's Flail"
+],
+"23": [
+"Spear of Shojin",
+"Last Whisper",
+"Red Buff"
+],
+"26": [
+"Gargoyle Stoneplate",
+"Crownguard",
+"Warmog's Armor"
+],
+"41": [
+"Gargoyle Stoneplate",
+"Crownguard",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "Encore Xayah",
+"main": 8,
+"hold": 0,
+"units": [
+65,
+64,
+69,
+83,
+67,
+40,
+23,
+20,
+92
+],
+"place": 5.1,
+"win": 7.92,
+"top4": 38.03,
+"games": 9636,
+"items": {
+"65": [
+"Infinity Edge",
+"Spear of Shojin",
+"Last Whisper"
+],
+"64": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"69": [
+"Morellonomicon",
+"Void Staff",
+"Spear of Shojin"
+]
+}
+},
+{
+"name": "Juggernaut Taliyah/Vladimir",
+"main": 9,
+"hold": 0,
+"units": [
+84,
+88,
+70,
+87,
+68,
+55,
+35,
+15,
+10
+],
+"place": 5.22,
+"win": 6.96,
+"top4": 37.11,
+"games": 11574,
+"items": {
+"84": [
+"Jeweled Gauntlet",
+"Rabadon's Deathcap",
+"Striker's Flail"
+],
+"88": [
+"Spear of Shojin",
+"Void Staff",
+"Morellonomicon"
+],
+"70": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"87": [
+"Thief's Gloves"
+]
+}
+},
+{
+"name": "True Damage Yasuo",
+"main": 23,
+"hold": 0,
+"units": [
+66,
+74,
+72,
+58,
+38,
+67,
+44,
+4,
+78
+],
+"place": 5.29,
+"win": 7.67,
+"top4": 34.22,
+"games": 7928,
+"items": {
+"66": [
+"Bloodthirster",
+"Infinity Edge",
+"Sterak's Gage"
+],
+"74": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"72": [
+"Jeweled Gauntlet",
+"Hand Of Justice",
+"Edge of Night"
+],
+"58": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+]
+}
+},
+{
+"name": "R&B Twisted Fate",
+"main": 22,
+"hold": 0,
+"units": [
+86,
+88,
+83,
+82,
+58,
+74,
+60,
+41,
+30
+],
+"place": 5.38,
+"win": 8.1,
+"top4": 32.82,
+"games": 10595,
+"items": {
+"86": [
+"Guinsoo's Rageblade",
+"Jeweled Gauntlet",
+"Void Staff"
+],
+"88": [
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Blue Buff"
+],
+"83": [
+"Gargoyle Stoneplate",
+"Spirit Visage",
+"Warmog's Armor"
+],
+"82": [
+"Edge of Night",
+"Bloodthirster",
+"Infinity Edge"
+]
+}
+},
+{
+"name": "Swiftstriker Zeri",
+"main": 21,
+"hold": 0,
+"units": [
+89,
+74,
+81,
+87,
+58,
+40,
+34,
+21,
+19
+],
+"place": 5.43,
+"win": 8.06,
+"top4": 31.48,
+"games": 50074,
+"items": {
+"89": [
+"Spear of Shojin",
+"Infinity Edge",
+"Last Whisper"
+],
+"74": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+],
+"81": [
+"Morellonomicon",
+"Adaptive Helm",
+"Ionic Spark"
+],
+"87": [
+"Bloodthirster",
+"Sterak's Gage",
+"Titan's Resolve"
+]
+}
+},
+{
+"name": "Arcanist Mel",
+"main": 0,
+"hold": 0,
+"units": [
+60,
+45,
+88,
+83,
+15,
+22,
+61,
+14
+],
+"place": 5.64,
+"win": 3.35,
+"top4": 26.78,
+"games": 7723,
+"items": {
+"60": [
+"Jeweled Gauntlet",
+"Void Staff",
+"Spear of Shojin"
+],
+"45": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+],
+"88": [
+"Spear of Shojin",
+"Jeweled Gauntlet",
+"Blue Buff"
+],
+"83": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+}
+},
+{
+"name": "K/DA Ahri",
+"main": 15,
+"hold": 0,
+"units": [
+49,
+42,
+72,
+58,
+19,
+39,
+7,
+6
+],
+"place": 5.69,
+"win": 3.69,
+"top4": 26.29,
+"games": 23032,
+"items": {
+"49": [
+"Jeweled Gauntlet",
+"Spear of Shojin",
+"Blue Buff"
+],
+"42": [
+"Guinsoo's Rageblade",
+"Infinity Edge",
+"Kraken's Fury"
+],
+"72": [
+"Edge of Night",
+"Hand Of Justice",
+"Infinity Edge"
+],
+"58": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+}
+},
+{
+"name": "Frontman Renata Glasc",
+"main": 4,
+"hold": 6,
+"units": [
+28,
+29,
+20,
+62,
+46,
+10,
+35
+],
+"place": 5.73,
+"win": 5.76,
+"top4": 28.74,
+"games": 12194,
+"items": {
+"28": [
+"Hextech Gunblade",
+"Archangel's Staff",
+"Morellonomicon"
+],
+"29": [
+"Adaptive Helm",
+"Hand Of Justice",
+"Titan's Resolve"
+],
+"20": [
+"Gargoyle Stoneplate",
+"Protector's Vow",
+"Warmog's Armor"
+],
+"62": [
+"Gargoyle Stoneplate",
+"Warmog's Armor",
+"Spirit Visage"
+]
+}
+}
+],
 "locked": [
 5,
 16,

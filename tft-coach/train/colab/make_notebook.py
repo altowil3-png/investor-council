@@ -3,7 +3,11 @@ import base64, io, json, os, sys, tarfile
 import torch
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); run, out = sys.argv[1], sys.argv[2]
-z = torch.load(os.path.join(run, "last.pt"), weights_only=False, map_location="cpu"); start = io.BytesIO(); torch.save({k: z[k] for k in ("net", "it", "total", "games", "spent", "share") if k in z}, start)
+sys.path.insert(0, os.path.join(R, "train"))
+from sim import Set
+from net import upgrade
+
+z = torch.load(os.path.join(run, "last.pt"), weights_only=False, map_location="cpu"); z["net"] = upgrade(z["net"], Set(os.path.join(run, "set.txt")).D); start = io.BytesIO(); torch.save({k: z[k] for k in ("net", "it", "total", "games", "spent", "share") if k in z}, start)
 buf = io.BytesIO()
 with tarfile.open(fileobj=buf, mode="w:xz") as t:
     for d, names in (("engine", None), ("train", ["sim.py", "net.py", "goals.py", "calibrate.py", "train.py"]), ("web", ["export_web.py"]), ("", ["Makefile"])):
@@ -44,7 +48,7 @@ def save():
         for f in ("last.pt", "log.jsonl", "mind.bin"):
             if os.path.exists(RUN + "/" + f): shutil.copy(RUN + "/" + f, SAVE + "/" + f + ".new"); os.replace(SAVE + "/" + f + ".new", SAVE + "/" + f)
 env = dict(os.environ, OMP_NUM_THREADS=str(CORES), OMP_WAIT_POLICY="passive", PYTHONUNBUFFERED="1")
-cmd = [sys.executable, K + "/train/train.py", "--set", K + "/data/set19.txt", "--ratings", K + "/data/ratings19.npz", "--out", RUN, "--minutes", str(HOURS * 60), "--games", str(512 if CORES >= 8 else 256), "--batch", str(8192 if GPU else 4096)]
+cmd = [sys.executable, K + "/train/train.py", "--set", K + "/data/set19.txt", "--ratings", K + "/data/ratings19.npz", "--out", RUN, "--minutes", str(HOURS * 60), "--games", str(512 if CORES >= 8 else 256), "--batch", str(8192 if GPU else 4096), "--final", "200"]
 p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); first = None; kept = time.time()
 try:
     for line in p.stdout:

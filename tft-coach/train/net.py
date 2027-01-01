@@ -26,9 +26,10 @@ class Net(nn.Module):
         nn.init.orthogonal_(self.key.weight, 0.05); nn.init.zeros_(self.key.bias); nn.init.zeros_(self.bias.weight); self.bias.bias.data = torch.tensor([0., -2, 0, 1, 0, 0])
 
     def forward(self, obs, ids, tf, mask):
-        n = obs.shape[0]; t3 = ids[:, :self.ntok * 3].view(n, self.ntok, 3)
-        e = self.eu(t3[:, :, 0]) + self.ei(t3[:, :, 1]) + self.ea(t3[:, :, 2]); s = self.slot(torch.cat([e, tf], 2))
-        live = (t3.sum(2) > 0).unsqueeze(2); pooled = [x.sum(1) * 0.3 for x in (s * live).split(GROUPS, 1)]
+        n = obs.shape[0]; t3 = ids[:, :self.ntok * 3].reshape(n * self.ntok, 3)
+        w = (t3.sum(1) > 0).nonzero().squeeze(1); x = t3[w]                # most slots are empty, so only the filled ones are computed
+        e = self.slot(torch.cat([self.eu(x[:, 0]) + self.ei(x[:, 1]) + self.ea(x[:, 2]), tf.reshape(n * self.ntok, -1)[w]], 1))
+        s = torch.zeros(n * self.ntok, self.k, dtype=e.dtype).index_copy(0, w, e).view(n, self.ntok, self.k); pooled = [x.sum(1) * 0.3 for x in s.split(GROUPS, 1)]
         h = self.body(torch.cat([obs, *pooled, self.ea(ids[:, self.ntok * 3:]).sum(1)], 1)); b0 = self.base(h)
         q = self.key(h).view(n, 6, self.k); z = torch.bmm(s, q.transpose(1, 2)) / 8 + self.bias(s)           # every token against every query
         give = obs[:, PHASE_GIVE, None] > 0

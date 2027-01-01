@@ -20,6 +20,7 @@ void champBegin(int i) {
     case GWEN: x.untT = V(5); for (int j = 0; j < n; j++) if (u[j].side == x.side && dist(i, j) <= 1) addBuff(u[j], S_DR, V(6), V(5)); break;
     case JANNA: for (int j = 0; j < n; j++) if (u[j].alive && u[j].side != x.side && std::fabs(hex().x[u[j].cell] - hex().x[x.cell]) <= 0.8f) stun(j, V(5)); break;
     case NUNU: x.regen += V(0); x.c[0] = 1; break;
+    case BARD: if (x.bare) { x.c[3] = 1; x.manamax += 130; } break;      // the horn stays on while he carries nothing: experience for a dearer ability
     case RAKAN: for (int k = 0; k < (int)V(5); k++) { int s = summon(x.side, freeNear(x.cell), x.maxhp * V(3), x.aa * V(4), x.as0, 2, x.armor, false); if (s < 0) break; } break;
     case TWISTEDFATE: { int b = -1, bd = 99; for (int j = 0; j < n; j++) if (j != i && u[j].alive && u[j].side == x.side && dist(i, j) < bd) { bd = dist(i, j); b = j; } x.asb += V(3); x.c[1] = (float)b; if (b >= 0) { u[b].asb += V(3); } break; }
     case VLADIMIR: x.vamp += V(0); break;
@@ -77,7 +78,7 @@ bool champAttack(int i, int b) {
     case KAYLE: hit(i, b, M(x, V(0)), MAGIC, F_ATK); if (x.c[0] > 0) x.c[1]++; return false;
     case ASHE: if (x.c[0] > 0) { x.c[0]--; for (int k = 0; k < (int)V(3); k++) hit(i, b, A(x, V(4)), PHYS, F_ATK); if (x.c[0] <= 0) x.asb -= x.c[1]; return true; } return false;
     case GRAGAS: if (x.c[0] > x.age) hit(i, b, (M(x, V(4)) + V(3) * x.maxhp) * x.c[1], MAGIC, F_ATK); return false;
-    case BARD: gainMana(x, V(3)); return false;
+    case BARD: if (x.c[3] > 0) gainMana(x, V(3)); return false;
     case BRIAR: if (x.c[0] > 0) { x.c[0]--; hit(i, b, A(x, V(3)), PHYS, F_ATK); if (x.c[0] <= 0) x.asb -= V(4); return true; } return false;
     case KSANTE: if (x.bias) hit(i, b, V(5) * (x.armor + x.mr) * 0.5f, PHYS, F_ATK); return false;
     case KAISA: if (x.natk % (int)V(0) == 0) { c = inRange(u[b].cell, 2, 1 - x.side, o, b); for (int k = 0; k < (int)V(1); k++) hit(i, rng.uni() < 0.5f || !c ? b : o[rng.below(c)], A(x, V(2)) + M(x, V(3)), PHYS, F_AB); } return false;

@@ -108,6 +108,7 @@ class Combat {
       if (occ >> x.cell & 1) x.cell = freeNear(x.cell);
       teamBonuses(x, st, side, activeTraits, p);
       if (const CMod *c = fxOf(side, FX_BOXING)) st[S_HP] += c->v1 * nf;
+      if (p.beast) { st[S_AD] += 0.2f; st[S_AP] += 0.2f; st[S_REGEN] += 3; st[S_VAMP] += 0.15f; }      // Scroll of The Beast
       if (const CMod *c = fxOf(side, FX_HOLDLINE)) if (p.cell / COLS <= 1) { st[S_AD] += c->v1 * nf; st[S_AP] += c->v1 * nf; }
       if (const CMod *c = fxOf(side, FX_ITEMHP)) st[S_HP] += c->v1 * allItems;
       if (const CMod *c = fxOf(side, FX_COMEBACK)) { float miss = (float)std::max(0, 100 - tm.hp); st[S_HP] += c->v1 * miss; st[S_AS] += c->v2 * miss; }

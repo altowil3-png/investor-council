@@ -268,7 +268,7 @@ struct SetData {
   }
 };
 
-struct Placed { int def = 0, star = 1, cell = 0; int items[3] = {-1, -1, -1}; bool collab = false; };   // cell 0..27, row 0 = own back row
+struct Placed { int def = 0, star = 1, cell = 0; int items[3] = {-1, -1, -1}; bool collab = false, beast = false; };   // cell 0..27, row 0 = own back row
 // Combat effects that come from augments: a stat for some units (from t0 on), a stat that grows, or a special effect.
 enum { CM_STAT, CM_GROW, CM_FX };
 enum { FX_HEALKILL = 1, FX_MASSSTUN, FX_DROP, FX_ELECTRO, FX_CORRODE, FX_HUG, FX_VERTICAL, FX_DUMMY, FX_SKY, FX_PLOT, FX_COMEBACK, FX_MAD, FX_HOLDLINE, FX_BOXING, FX_PIT, FX_DUET, FX_DOUBLE, FX_ITEMHP, FX_TOWER, FX_OVERHEAL,

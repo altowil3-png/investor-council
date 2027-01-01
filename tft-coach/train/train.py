@@ -39,7 +39,7 @@ def evaluate(net, S, GL, kind, games=200, seed=77, net_seats=1):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True); ap.add_argument("--ratings"); ap.add_argument("--out", required=True)
-    ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--games", type=int, default=256)
+    ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--total", type=float, default=0, help="planned length over all runs, for the learning schedule"); ap.add_argument("--games", type=int, default=256)
     ap.add_argument("--steps", type=int, default=128); ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=2); ap.add_argument("--batch", type=int, default=4096)
     A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); torch.manual_seed(A.seed); np.random.seed(A.seed)
@@ -59,7 +59,7 @@ def main():
     last_eval = last_save = t0 - 1e9
     while (time.time() - t0) / 60 < A.minutes:
         old.load_state_dict(past[np.random.randint(len(past))])
-        prog = min(1, (spent + time.time() - t0) / 60 / max(A.minutes, 1e-9 + spent / 60 + A.minutes)); ent = 0.02 * (1 - prog) + 0.004
+        prog = min(1, (spent + time.time() - t0) / 60 / max(A.total, spent / 60 + A.minutes)); ent = 0.02 * (1 - prog) + 0.004
         for g in opt.param_groups: g["lr"] = A.lr * (1 - 0.8 * prog)
         buf = []; R, Dn, On = np.zeros((T, N), np.float32), np.zeros((T, N), bool), np.zeros((T, N), bool)
         V, Act, LP = np.zeros((T + 1, N), np.float32), np.zeros((T, N), np.int64), np.zeros((T, N), np.float32); pl = []

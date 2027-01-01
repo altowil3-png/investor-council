@@ -121,6 +121,7 @@ long env_fights(void *h) { long c = 0; for (auto &g : ((Env *)h)->g) c += g.figh
 void env_set_seat(void *h, int game, int seat, int hp, int gold, int level, int xp, int streak, const int32_t *un, int n, const int32_t *inv, int ni, const int32_t *shop) { setSeat(((Env *)h)->g[game], seat, hp, gold, level, xp, streak, un, n, inv, ni, shop, nullptr, 0); }
 void env_set_goal(void *h, const int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) { int v = g[i * SEATS + s]; if (v > -2 && e.g[i].P[s].alive && !e.g[i].over) { e.g[i].P[s].goal = (int16_t)v; e.g[i].arrange(e.g[i].P[s]); } } }
 void env_get_goal(void *h, int32_t *g) { auto &e = *(Env *)h; for (int i = 0; i < (int)e.g.size(); i++) for (int s = 0; s < SEATS; s++) g[i * SEATS + s] = e.g[i].P[s].goal; }
+void tft_tune(float saver, float goal) { TUNE_SAVER = saver; TUNE_GOAL = goal; }
 int tft_goals(void *h, int32_t *o, int32_t *need) { auto &S = *(FullSet *)h; for (size_t i = 0; i < S.goals.size(); i++) { o[i] = S.goals[i]; need[i] = S.goalNeed[S.goals[i]]; } return (int)S.goals.size(); }
 int env_augs(void *h, int game, int seat, int32_t *o) { Player &p = ((Env *)h)->g[game].P[seat]; for (int i = 0; i < p.na; i++) o[i] = p.augs[i]; return p.na; }
 long long env_open(void *h, int game, int seat) { return (long long)((Env *)h)->g[game].P[seat].open; }

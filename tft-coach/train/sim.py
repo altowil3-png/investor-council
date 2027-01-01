@@ -24,6 +24,7 @@ L.env_set_seat.argtypes = [P] + [C.c_int] * 7 + [P, C.c_int, P, C.c_int, P]
 
 
 L.env_set_goal.argtypes = [P, P]; L.env_get_goal.argtypes = [P, P]; L.tft_goals.argtypes = [P, P, P]; L.env_augs.argtypes = [P, C.c_int, C.c_int, P]; L.env_open.argtypes = [P, C.c_int, C.c_int]; L.env_open.restype = C.c_longlong
+L.tft_tune.argtypes = [C.c_float, C.c_float]; L.tft_tune.restype = None
 L.env_trace.argtypes = [P, C.c_int]; L.env_trace_get.argtypes = [P, C.c_int, P, P, P, C.c_int]; L.env_inv.argtypes = [P, C.c_int, C.c_int, P]
 
 

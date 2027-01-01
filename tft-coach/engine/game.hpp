@@ -23,6 +23,8 @@ struct Table { std::string id; std::vector<TabRow> rows; };
 // One event is rolled per game. Weights are the published shares.
 enum Event { EV_CRESCENDO, EV_CHEAP, EV_GOLDEN, EV_SCOUT, EV_START_ITEM, EV_START_COMPS, EV_GOLDSUB, EV_GOLD_FIRST, EV_GIFTS, EV_FORGE, EV_ROLLSUB, EV_CRABS, EV_TWO, EV_THREE, EV_UPGRADED, EV_BEATDROP, EV_EMBLEMS, EV_PRIS_FIRST, EV_PRIS_ALL, EV_STAR, EV_LUCKY, EV_TOUR, EV_SUPERSTAR, EV_GOLD_LAST, EV_PRIS_LAST, N_EVENTS };
 
+// Training knobs: share of seats made to save until 4-1, and the reward a round for playing the chosen trait.
+inline float TUNE_SAVER = 0, TUNE_GOAL = 0.01f;
 struct Rules { float odds[11][5]; int copies[5], xpNeed[11], baseDmg[9], streak[8], maxLevel = 10; };
 
 // How a locked champion enters a player's shops.
@@ -99,7 +101,7 @@ struct Player {
   int8_t scroll; int beats, beatReq; float beast;      // Gu Feng scroll (1 prayer, 2 beast), Smeech's beats
   float blingAll, blingLast, permHP, hpPerInterest, permADAP, freeChance, hype, bling, fame, pop, cook, cons, viego, neeko, akali; int blingRounds, ionicRounds, treasure;
   int pilfer, warDmg, egg, solo, skip, skipXp, weight, expedGold, quest, cheatKind, cheatNeed, cheatCount, cheatPay, ladder, aim, three1, no3, noSell, warDone, pyramid, dummyHp; uint32_t prism;
-  bool alive, ended, sawWin4, sawLoss3, bot, beat; int start, subs, score, instruments, insp, star5; int16_t queue[24]; int nq; int8_t corner; int16_t goal; int cnt[12];
+  bool alive, ended, sawWin4, sawLoss3, bot, beat, saver; int start, subs, score, instruments, insp, star5; int16_t queue[24]; int nq; int8_t corner; int16_t goal; int cnt[12];
   float strength, rew; uint64_t open; int16_t augs[MAX_AUG], offer[NAUG]; int8_t left[MAX_AUG][MAX_OPS];
   Own own[MAX_OWN]; int16_t inv[MAX_INV], shop[SHOP];
   int bench() const { int b = 0; for (int i = 0; i < no; i++) b += !own[i].board; return b; }
@@ -123,7 +125,7 @@ class Game {
     collabBits[0] = collabBits[1] = 0; if (!S->collab.empty()) for (int u : S->collab[rng.below((int)S->collab.size())]) collabBits[u >> 6] |= 1ull << (u & 63);
     std::vector<int> gs = S->goals;
     for (Player &p : P) {
-      std::memset((void *)&p, 0, sizeof p); p.hp = 100; p.level = 1; p.alive = true; p.lastOpp = p.lastOpp2 = -1; p.corner = (int8_t)rng.below(2); p.goal = -1; p.cap = 5; p.hold = -1; p.memo = -1; p.xpCost = 4; p.weight = -1; p.form = rng.below(2);
+      std::memset((void *)&p, 0, sizeof p); p.hp = 100; p.level = 1; p.alive = true; p.lastOpp = p.lastOpp2 = -1; p.corner = (int8_t)rng.below(2); p.goal = -1; p.cap = 5; p.hold = -1; p.memo = -1; p.saver = TUNE_SAVER > 0 && rng.uni() < TUNE_SAVER; p.xpCost = 4; p.weight = -1; p.form = rng.below(2);
       for (auto &s : p.shop) s = -1; for (auto &a : p.augs) a = -1; for (auto &a : p.offer) a = -1;
       int c0 = event == EV_TWO ? 2 : event == EV_THREE ? 3 : 1, d = randomUnit(p, c0); p.start = d; grant(p, d, event == EV_UPGRADED ? 2 : 1);
       if (event == EV_START_ITEM) addInv(p, fitting(p, S->fullItems, 4)); if (event == EV_START_COMPS) { giveComp(p, -2); giveComp(p, -2); } if (event == EV_EMBLEMS) for (int k = 0; k < 3; k++) addInv(p, S->emblems[rng.below((int)S->emblems.size())]); if (event == EV_TOUR) for (int k = 0; k < 3; k++) grant(p, randomUnit(p, 1));
@@ -301,6 +303,10 @@ class Game {
     if (p.no > 1) for (int i = 0; i < p.no; i++) m[A_UNIT0 + i] = !(p.noSell && p.own[i].board);
     if (p.ni > 0) { Cand c[NCAND]; int k = cands(p, c); for (int i = 0; i < k; i++) { bool any = S->items[c[i].item].kind == IK_CROWN; for (int j = 0; j < p.no && !any; j++) any = canHold(p.own[j], c[i].item); m[A_ITEM0 + i] = any; } }
     for (int i = 0; i < NFORM; i++) m[A_FORM0 + i] = i != p.form && !p.formed;
+    if (p.saver && !p.bot && stage >= 2 && stage < 4 && p.hp > 35) {      // no rolling below 54 gold, experience only at set rounds, no stray buys that drop an interest step
+      if (p.gold < 54 && !p.freeRolls) m[A_ROLL] = 0; if (p.gold < 54 && round != 1 && round != 5) m[A_XP] = 0;
+      if (p.gold >= 10) for (int i = 0; i < SHOP; i++) if (m[A_BUY0 + i] && (p.gold - S->units[p.shop[i]].cost) / 10 < p.gold / 10 && !copies(p, p.shop[i], 1)) m[A_BUY0 + i] = 0;
+    }
   }
   bool legal(int s, int a) const { uint8_t m[N_ACT]; maskOf(s, m); return m[a]; }
   void takeFrom(Player &p, int a, int b) { if (b > a) std::swap(a, b); p.inv[a] = p.inv[--p.ni]; if (b >= 0) p.inv[b] = p.inv[--p.ni]; }
@@ -471,7 +477,7 @@ class Game {
     if (stage >= 2 && round == 4) { carousel(); round = 5; for (Player &p : P) if (p.alive) arrange(p); beginRound(); return; }
     for (Player &p : P) if (p.alive) { if (p.bot) autoItems(p, 0); else if (p.ni > 9) autoItems(p, 8); arrange(p); }
     if (pvp()) {
-      for (Player &p : P) if (p.alive && p.goal >= 0) { int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); p.rew += 0.01f * std::min(1.f, (float)cnt[p.goal] / S->goalNeed[p.goal]); }
+      for (Player &p : P) if (p.alive && p.goal >= 0) { int cnt[MAX_TRAITS]; countTraits(p, nullptr, cnt); p.rew += TUNE_GOAL * std::min(1.f, (float)cnt[p.goal] / S->goalNeed[p.goal]); }
       int q[SEATS], m = 0; for (int i = 0; i < SEATS; i++) if (P[i].alive) q[m++] = i;
       for (int tries = 0; tries < 8; tries++) { for (int i = m - 1; i > 0; i--) std::swap(q[i], q[rng.below(i + 1)]); bool ok = true; for (int i = 0; i + 1 < m; i += 2) ok &= P[q[i]].lastOpp != q[i + 1] && P[q[i + 1]].lastOpp != q[i]; if (ok) break; }
       for (int i = 0; i + 1 < m; i += 2) fight(q[i], q[i + 1], false); if (m & 1) fight(q[m - 1], q[rng.below(m - 1)], true);

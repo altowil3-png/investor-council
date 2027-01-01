@@ -51,6 +51,7 @@ def report(I, out):
     tot = 8 * b["games"]; tab = lambda t, name, lo, n=14: print(t + ": " + ", ".join("%s %.0f%% %.2f" % (name(k), 100 * x[0] / tot, x[1]) for k, x in sorted(b[t].items(), key=lambda q: q[1][1]) if x[0] >= lo * tot)[:1800])
     tab("goal", lambda k: tn[int(k)] if int(k) >= 0 else "-", .002); tab("carry", lambda k: un[int(k)], .008); tab("unlocks", str, 0); tab("locked", lambda k: un[int(k)], .003); tab("level", str, 0); tab("form", str, 0)
     tab("trait", lambda k: tn[int(k) // 10] + " " + str(I["traits"][int(k) // 10][1][int(k) % 10]), .02)
+    hit = sum(x[0] for x in b.get("reached", {}).values()); print("finished with the target trait active: %.0f%%; by target: %s" % (100 * hit / tot, ", ".join("%s %.0f%%" % (tn[int(k)], 100 * b.get("reached", {}).get(k, [0])[0] / x[0]) for k, x in sorted(b["goal"].items(), key=lambda q: -b.get("reached", {}).get(q[0], [0])[0] / q[1][0]) if int(k) >= 0)))
     print("switched target between 2-1 and 4-1: %.0f%%" % (100 * b["switched"]))
     pick = [(b["aug"][k][0] / x, b["aug"][k][1], k, x) for k, x in b["offered"].items() if k in b["aug"] and x >= 25]
     for z in range(3): q = sorted([p for p in pick if an[int(p[2])][1] == z], reverse=True); print("augments tier %d most picked: %s\n   least: %s" % (z, ", ".join("%s %.0f%% %.2f" % (an[int(k)][0], 100 * p, pl) for p, pl, k, x in q[:12]), ", ".join("%s %.0f%%" % (an[int(k)][0], 100 * p) for p, pl, k, x in q[-8:])))

@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True); ap.add_argument("--ratings"); ap.add_argument("--out", required=True)
     ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--device", default="", help="cuda, mps or cpu; empty picks cuda when present"); ap.add_argument("--final", type=int, default=600, help="games in the closing evaluation"); ap.add_argument("--total", type=float, default=0, help="planned length over all runs, for the learning schedule"); ap.add_argument("--games", type=int, default=256)
-    ap.add_argument("--steps", type=int, default=128); ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--steps", type=int, default=128); ap.add_argument("--lr", type=float, default=4e-4)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=2); ap.add_argument("--batch", type=int, default=4096)
     A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); torch.manual_seed(A.seed); np.random.seed(A.seed)
     S = Set(A.set)
@@ -56,7 +56,7 @@ def main():
     last_eval = last_save = t0 - 1e9; halted = False
     while (time.time() - t0) / 60 < A.minutes:
         old.load_state_dict(past[np.random.randint(len(past))]); me, them = mind(S, net), mind(S, old)
-        prog = min(1, (spent + time.time() - t0) / 60 / max(A.total, spent / 60 + A.minutes)); ent = 0.02 * (1 - prog) + 0.004
+        prog = min(1, (spent + time.time() - t0) / 60 / max(A.total, spent / 60 + A.minutes)); ent = 0.01 * (1 - prog) + 0.002
         sv, gw = knobs(prog); L.tft_tune(sv, gw); L.tft_vary(1); L.tft_carries(ptr(car), S.U)
         for g in opt.param_groups: g["lr"] = A.lr * (1 - 0.8 * prog)
         buf = []; R, Dn, On = np.zeros((T, N), np.float32), np.zeros((T, N), bool), np.zeros((T, N), bool)

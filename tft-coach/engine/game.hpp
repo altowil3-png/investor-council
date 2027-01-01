@@ -422,6 +422,7 @@ class Game {
     if (guided(p) && stage >= 2) {
       bool other = false; for (int i = 0; i < p.no; i++) other |= m[A_UNIT0 + i] && !p.wants(p.own[i].def); for (int i = 0; i < p.no; i++) if (p.wants(p.own[i].def) && (other || p.no < 9 + slots(p))) m[A_UNIT0 + i] = 0;
       bool now = false; for (int i = 0; i < SHOP; i++) now |= m[A_BUY0 + i] && due(p, p.shop[i]); if (now) { for (int i = 0; i < SHOP; i++) m[A_BUY0 + i] &= due(p, p.shop[i]); m[A_END] = m[A_ROLL] = m[A_XP] = 0; }
+      else if (stage >= 3 && holding(p) && m[A_ROLL] && p.gold >= (p.hp < 45 ? 20 : 52)) m[A_END] = 0;      // a reroll comp spends what it has above 50 on the shop until its carry has three stars
     }
   }
   bool legal(int s, int a) const { uint8_t m[N_ACT]; maskOf(s, m); return m[a]; }
@@ -483,7 +484,7 @@ class Game {
   }
   void arrange(Player &p) {        // strongest legal lineup, leaning toward the trait this player aims for
     bool on[MAX_OWN] = {false}; int idx[MAX_OWN], cnt[MAX_TRAITS]; for (int i = 0; i < p.no; i++) idx[i] = i;
-    auto rate = [&](int i) { const Own &o = p.own[i]; float v = S->unitR[o.def][o.star - 1]; for (int16_t q : o.it) if (q >= 0) v += 0.8f; if (fits(p, o.def)) v += p.meta >= 0 ? (guided(p) ? (pivot(p) ? 1.f : 0.15f) : 0.6f) : 0.3f; return v; };
+    auto rate = [&](int i) { const Own &o = p.own[i]; float v = S->unitR[o.def][o.star - 1]; for (int16_t q : o.it) if (q >= 0) v += 0.8f; if (fits(p, o.def)) v += p.meta >= 0 ? (guided(p) ? (!pivot(p) ? 0.15f : S->metas[p.meta].hold ? 0.5f : 1.f) : 0.6f) : 0.3f; return v; };
     auto value = [&]() { float v = boardStrength(p, on, cnt); if (p.goal < 0) return v; if (p.meta < 0) return v + 0.3f * std::min(cnt[p.goal], S->goalNeed[p.goal]); uint64_t w[2] = {0, 0}; for (int i = 0; i < p.no; i++) if (on[i] && p.wants(p.own[i].def)) w[p.own[i].def >> 6] |= 1ull << (p.own[i].def & 63); return v + 0.6f * (__builtin_popcountll(w[0]) + __builtin_popcountll(w[1])); };
     std::sort(idx, idx + p.no, [&](int a, int b) { float x = rate(a), y = rate(b); return x != y ? x > y : a < b; });
     bool early = stage < 4 || (stage == 4 && round < 6); auto barred = [&](int i) { return early && p.star5 >= 0 && p.own[i].def == p.star5; };      // the gifted five-cost waits for 4-6

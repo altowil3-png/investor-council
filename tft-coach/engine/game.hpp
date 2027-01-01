@@ -36,9 +36,14 @@ struct FullSet : SetData {
   std::vector<int> lockOf;
   std::vector<std::vector<int>> craft;                // [comp][comp] -> item
 
+#ifndef __wasm__
   void load(const std::string &path) {
     std::ifstream f(path);
-    if (!f) throw std::runtime_error("cannot open " + path);
+    if (!f) fail("cannot open " + path);
+    parse(f);
+  }
+#endif
+  void parse(std::istream &f) {
     std::string k;
     while (f >> k) {
       if (k == "ODDS") { for (int l = 1; l <= 10; l++) for (int c = 0; c < 5; c++) f >> R.odds[l][c]; }
@@ -72,10 +77,10 @@ struct FullSet : SetData {
         items.push_back(t);
       } else if (k == "LOCK") {
         Lock l; f >> l.unit >> l.level >> l.kind >> l.need >> l.a >> l.b; locks.push_back(l);
-      } else throw std::runtime_error("bad token " + k);
-      if (!f) throw std::runtime_error("bad data near " + k);
+      } else fail("bad token " + k);
+      if (!f) fail("bad data near " + k);
     }
-    if (traits.size() > MAX_TRAITS) throw std::runtime_error("too many traits");
+    if (traits.size() > MAX_TRAITS) fail("too many traits");
     craft.assign(nComp, std::vector<int>(nComp, -1));
     for (size_t i = nComp; i < items.size(); i++) { int a = items[i].comp[0], b = items[i].comp[1]; craft[a][b] = craft[b][a] = (int)i; }
     lockOf.assign(units.size(), -1); for (size_t i = 0; i < locks.size(); i++) lockOf[locks[i].unit] = (int)i;

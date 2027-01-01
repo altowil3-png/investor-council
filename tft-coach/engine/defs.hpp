@@ -12,6 +12,13 @@
 
 namespace tft {
 
+#if defined(__cpp_exceptions)
+[[noreturn]] inline void fail(const std::string &m) { throw std::runtime_error(m); }
+#else
+inline std::string &failMessage() { static std::string m; return m; }
+[[noreturn]] inline void fail(const std::string &m) { failMessage() = m; __builtin_trap(); }
+#endif
+
 constexpr int COLS = 7, ROWS = 8, CELLS = COLS * ROWS;
 constexpr int MAX_SIDE = 16, MAX_UNITS = 2 * MAX_SIDE;
 constexpr int MAX_TRAITS = 64, MAX_P = 16;
@@ -241,11 +248,11 @@ struct SetData {
     for (int &t : traitOf) t = -1;
     for (UnitDef &u : units) for (const Bind &b : champBinds()) if (u.id == b.id) {
       u.script = b.script; int k = 0;
-      for (auto &nm : split(b.params)) { auto it = u.par.find(nm); if (it == u.par.end()) throw std::runtime_error(u.id + " has no field " + nm); for (int s = 0; s < 4; s++) u.p[k][s] = it->second[s]; k++; }
+      for (auto &nm : split(b.params)) { auto it = u.par.find(nm); if (it == u.par.end()) fail(u.id + " has no field " + nm); for (int s = 0; s < 4; s++) u.p[k][s] = it->second[s]; k++; }
     }
     for (size_t t = 0; t < traits.size(); t++) for (const Bind &b : traitBinds()) if (traits[t].id == b.id) {
       traits[t].script = b.script; traitOf[b.script] = (int)t;
-      for (auto &tt : traits[t].tiers) { int k = 0; for (auto &nm : split(b.params)) { auto it = tt.par.find(nm); if (it == tt.par.end()) throw std::runtime_error(traits[t].id + " has no field " + nm); tt.p[k++] = it->second; } }
+      for (auto &tt : traits[t].tiers) { int k = 0; for (auto &nm : split(b.params)) { auto it = tt.par.find(nm); if (it == tt.par.end()) fail(traits[t].id + " has no field " + nm); tt.p[k++] = it->second; } }
     }
     fullItems.clear();
     for (size_t i = 0; i < items.size(); i++) if (items[i].comp[0] >= 0 && items[i].proc != P_THIEF) fullItems.push_back((int)i);

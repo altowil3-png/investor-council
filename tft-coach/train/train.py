@@ -38,7 +38,7 @@ def main():
     ap.add_argument("--set", required=True); ap.add_argument("--ratings"); ap.add_argument("--out", required=True)
     ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--games", type=int, default=256)
     ap.add_argument("--steps", type=int, default=128); ap.add_argument("--lr", type=float, default=3e-4)
-    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=2); ap.add_argument("--batch", type=int, default=4096)
     A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); torch.manual_seed(A.seed); np.random.seed(A.seed)
     S = Set(A.set)
     if A.ratings: load(S, A.ratings)
@@ -82,10 +82,10 @@ def main():
         I = [np.concatenate([b[q] for b in buf]) for q in range(2, 6)]; tt = np.concatenate([np.full(len(b[1]), b[0]) for b in buf]); ss = np.concatenate([b[1] for b in buf])
         k = ok[tt, ss]; X = [torch.from_numpy(x[k]) for x in I]; tt, ss = tt[k], ss[k]; ad = torch.from_numpy(adv[tt, ss]); v0 = torch.from_numpy(V[tt, ss]); ret = ad + v0
         ac, lp = torch.from_numpy(Act[tt, ss]), torch.from_numpy(LP[tt, ss]); n = len(ac); total += n; kl = 0.0; nb = 0
-        for ep in range(3):
+        for ep in range(A.epochs):
             p = torch.randperm(n)
-            for q in range(0, n, 8192):
-                m = p[q:q + 8192]; lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
+            for q in range(0, n, A.batch):
+                m = p[q:q + A.batch]; lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
                 g = ad[m]; g = (g - g.mean()) / (g.std() + 1e-6)
                 pi = -torch.min(r * g, r.clamp(.8, 1.2) * g).mean(); vl = (v - ret[m]).pow(2).mean(); en = D.entropy().mean()
                 loss = pi + .5 * vl - ent * en; opt.zero_grad(); loss.backward(); nn = torch.nn.utils.clip_grad_norm_(net.parameters(), .5); opt.step(); kl += (lp[m] - nl).mean().item(); nb += 1
@@ -93,7 +93,7 @@ def main():
         it += 1; ev = 1 - ((ret - v0).var() / ret.var()).item()
         if it % 25 == 0: past.append(copy.deepcopy(net.state_dict())); past = past[:1] + past[1:][-19:]
         now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / nb, 4))
-        if now - last_eval > 300:
+        if now - last_eval > 480:
             last_eval = now
             for name, b in BOTS.items(): rec[name] = [round(x, 3) for x in evaluate(net, S, b)]
         if "curve" in rec or it % 10 == 0: log.write(json.dumps(rec) + "\n"); log.flush(); print(rec, flush=True)

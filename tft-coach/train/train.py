@@ -34,17 +34,17 @@ def evaluate(net, S, GL, kind, games=200, seed=77, net_seats=1):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True); ap.add_argument("--ratings"); ap.add_argument("--out", required=True)
-    ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--final", type=int, default=600, help="games in the closing evaluation"); ap.add_argument("--total", type=float, default=0, help="planned length over all runs, for the learning schedule"); ap.add_argument("--games", type=int, default=256)
+    ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--device", default="", help="cuda, mps or cpu; empty picks cuda when present"); ap.add_argument("--final", type=int, default=600, help="games in the closing evaluation"); ap.add_argument("--total", type=float, default=0, help="planned length over all runs, for the learning schedule"); ap.add_argument("--games", type=int, default=256)
     ap.add_argument("--steps", type=int, default=128); ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=2); ap.add_argument("--batch", type=int, default=4096)
     A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); torch.manual_seed(A.seed); np.random.seed(A.seed)
     S = Set(A.set)
     if A.ratings: load(S, A.ratings)
-    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu"); snap = lambda: {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}; net = make(S).to(dev); GL = Goals(S, A.set); rng = np.random.default_rng(A.seed); opt = torch.optim.Adam(net.parameters(), A.lr, eps=1e-5, fused=True); ck = os.path.join(A.out, "last.pt")
+    dev = torch.device(A.device or ("cuda" if torch.cuda.is_available() else "cpu")); snap = lambda: {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}; net = make(S).to(dev); GL = Goals(S, A.set); rng = np.random.default_rng(A.seed); opt = torch.optim.Adam(net.parameters(), A.lr, eps=1e-5, fused=dev.type != "mps" or None); ck = os.path.join(A.out, "last.pt")
     names = [u["name"] for u in json.load(open(os.path.splitext(A.set)[0] + ".json"))["units"]]; share, car = np.zeros(S.U, np.float32), np.zeros(S.U, np.int32)
     it = total = games = 0; spent = 0.0; past = []
     if os.path.exists(ck):
-        z = torch.load(ck, weights_only=False, map_location="cpu"); same = z["net"]["body.0.weight"].shape == net.body[0].weight.shape; net.load_state_dict(upgrade(z["net"], S.D)); "opt" in z and same and opt.load_state_dict(z["opt"]); [g.update(fused=True, foreach=None) for g in opt.param_groups]; it, total, spent, past = z["it"], z["total"], z["spent"], [upgrade(q, S.D) for q in z.get("past", [])] or [snap()]; games = z.get("games", 0); share = z.get("share", share)
+        z = torch.load(ck, weights_only=False, map_location="cpu"); same = z["net"]["body.0.weight"].shape == net.body[0].weight.shape; net.load_state_dict(upgrade(z["net"], S.D)); "opt" in z and same and opt.load_state_dict(z["opt"]); [g.update(fused=dev.type != "mps" or None, foreach=None) for g in opt.param_groups]; it, total, spent, past = z["it"], z["total"], z["spent"], [upgrade(q, S.D) for q in z.get("past", [])] or [snap()]; games = z.get("games", 0); share = z.get("share", share)
         print("resumed at", it, flush=True)
     else: past = [snap()]
     L.tft_vary(1); L.tft_tune(*knobs(spent / 60 / max(A.total, spent / 60 + A.minutes))); e = Env(S, A.games, A.seed + 1000 * it + 1); old = make(S)

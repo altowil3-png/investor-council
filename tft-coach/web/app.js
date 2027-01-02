@@ -224,13 +224,14 @@ $("a-pos").onclick = async () => {
 
 // ---------------------------------------------------------------- tab 4: comps real players use
 const M = { kind: "", sort: "place", all: false }, FIRST = 12, MSORT = { place: (a, b) => a.place - b.place, top4: (a, b) => b.top4 - a.top4, win: (a, b) => b.win - a.win, games: (a, b) => b.games - a.games };
+const augList = c => c.aug ? `<details class="augs"><summary>ออกเมนต์ที่ช่วยทีมนี้สู้</summary><p>โอกาสชนะที่เพิ่มขึ้นในตัวจำลอง จากไม่มีออกเมนต์ชนะ ${c.aug.base}% ของการสู้กับทีม meta อื่น</p>${c.aug.top.map((L, t) => `<div><span>${TIERN[t]}</span><ul>${L.map(([a, v]) => `<li title="${esc(info.augments[a][2])}"><b>${esc(info.augments[a][0])}</b><em>+${v}%</em></li>`).join("")}</ul></div>`).join("")}</details>` : "";
 function drawMeta() {
   const hard = new Set(info.locked), who = u => `<span class="chip" style="border-color:${COST[info.units[u][1]]}">${esc(info.units[u][0])} <small>${info.units[u][1]}${hard.has(u) ? " ปลดล็อก" : ""}</small></span>`;
   const L = info.comps.map((c, i) => ({ ...c, t: META0 + i })).filter(c => !M.kind || (M.kind === "roll") === !!c.hold).sort(MSORT[M.sort]), shown = M.all ? L : L.slice(0, FIRST);
   for (const b of $("m-kind").children) b.setAttribute("aria-pressed", b.dataset.kind === M.kind);
   $("m-body").innerHTML = shown.map(c => `<article class="comp"><div class="top"><h3>${esc(c.label)}</h3><small class="tag${c.hold ? " roll" : ""}">${pace(c)}</small></div>${nums([["อันดับเฉลี่ย", c.place.toFixed(2)], ["ติด 4 อันดับแรก", c.top4.toFixed(1) + "%"], ["ได้ที่ 1", c.win.toFixed(1) + "%"]])}
 <div class="hold">${c.items.map(([u, its]) => `<div>${who(u)}<span>${its.map(i => esc(info.items[i][0])).join(", ")}</span></div>`).join("")}</div><div class="row"><span>ตัวอื่น</span>${c.units.filter(u => !c.items.some(x => x[0] === u)).map(who).join("")}</div>
-<p>${c.hold ? `อยู่เลเวล ${c.hold} สุ่มร้านจนตัวหลักครบ 3 ดาว แล้วค่อยขึ้นเลเวล` : "ไม่ค้างเลเวล เก็บเงินขึ้นเลเวลไปหาตัวแพง"}</p><div class="end"><button data-ask="${c.t}" aria-label="ถามครูเรื่องทีม ${esc(c.label)}">ถามครูเรื่องทีมนี้</button><span class="note">จาก ${c.games.toLocaleString("en-US")} เกม</span></div></article>`).join("");
+<p>${c.hold ? `อยู่เลเวล ${c.hold} สุ่มร้านจนตัวหลักครบ 3 ดาว แล้วค่อยขึ้นเลเวล` : "ไม่ค้างเลเวล เก็บเงินขึ้นเลเวลไปหาตัวแพง"}</p>${augList(c)}<div class="end"><button data-ask="${c.t}" aria-label="ถามครูเรื่องทีม ${esc(c.label)}">ถามครูเรื่องทีมนี้</button><span class="note">จาก ${c.games.toLocaleString("en-US")} เกม</span></div></article>`).join("");
   $("m-more").hidden = shown.length === L.length; $("m-more").textContent = `ดูอีก ${L.length - shown.length} ทีม`; $("m-count").textContent = `มี ${L.length} ทีม`;
 }
 $("m-kind").onclick = e => { if (e.target.dataset.kind != null) { M.kind = e.target.dataset.kind; drawMeta(); } }; $("m-sort").onchange = e => { M.sort = e.target.value; drawMeta(); };

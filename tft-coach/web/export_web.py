@@ -25,6 +25,9 @@ def main():
     res = [json.loads(x) for x in open(os.path.join(A.run, "log.jsonl"))]; ev = [dict(m=x["minutes"], c=x["curve"][0], s=x["spend"][0], r=x["slowroll"][0]) for x in res if "curve" in x]
     # Comps keep their order: target code 1000 + position.
     name = {x["name"]: i for i, x in enumerate(M["items"])}; comps = [dict(c, items=[[int(u), [name[x] for x in its if x in name]] for u, its in c["items"].items()]) for c in M.get("comps", [])]
+    pa = os.path.join(ROOT, "data", "compaug19.json"); aid = {a["id"]: i for i, a in enumerate(M["augments"])}      # what each augment adds to a finished comp, from tests/compare/compaug.py
+    if os.path.exists(pa):
+        for c, x in zip(comps, json.load(open(pa))): c["aug"] = dict(base=x["base"], top=[[[aid[a], v] for a, v in t] for t in x["top"]])
     info = dict(units=[[u["name"], u["cost"], u["role"], u["ability"], u["traits"]] for u in M["units"]], traits=[[t["name"], t["tiers"], int(t["stars"]), int(t["unique"])] for t in M["traits"]], items=[[i["name"], i["comp"], i["kind"]] for i in M["items"]], augments=[[a["name"], a["tier"], a["text"]] for a in M["augments"]], comps=comps, locked=M["locked"], hid=n["base.weight"].shape[1], k=n["slot.0.weight"].shape[0], decisions=int(z["total"]), minutes=round(z["spent"] / 60), evals=ev)
     fin = [x for x in res if "final" in x]; info["final"] = fin[-1]["final"] if fin else None
     json.dump([dict(info, data=txt)], open(os.path.join(A.out, "set.json"), "w"), ensure_ascii=False, separators=(",", ":")); print("weights", w.size, "comps", len(comps), "info", {k: info[k] for k in ("hid", "k", "decisions", "minutes")})

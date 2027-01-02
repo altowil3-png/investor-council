@@ -7,7 +7,7 @@ import argparse, json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RULES = ["base", "save50", "spend", "rush", "noxp", "noroll", "noroll32", "noroll41", "randaug", "randmake", "randgive", "holditems", "randcar", "randgoal", "stay", "noform"]
+RULES = ["base", "econ", "save50", "spend", "rush", "noxp", "noroll", "noroll32", "noroll41", "randaug", "randmake", "randgive", "holditems", "randcar", "randgoal", "stay", "noform"]
 
 
 def main():

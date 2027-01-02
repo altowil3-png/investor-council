@@ -13,8 +13,8 @@ BOTS = {"spend": 2, "curve": 3, "slowroll": 4}
 
 
 def knobs(prog):
-    """Share of saving seats, whose choices the network imitates (gone by the end) and the reward for following the target trait (halved by the end, so every team stays playable)."""
-    return 0.3 * max(0., min(1., (0.7 - prog) / 0.3)), 0.04 + 0.04 * max(0., min(1., (0.85 - prog) / 0.35))
+    """Share of saving seats, whose choices the network imitates (gone by 43% of the plan: by then the network manages gold better than the rule does) and the reward for following the target trait (halved by the end, so every team stays playable)."""
+    return 0.3 * max(0., min(1., (0.43 - prog) / 0.03)), 0.04 + 0.04 * max(0., min(1., (0.85 - prog) / 0.35))
 
 
 def evaluate(net, S, GL, kind, games=200, seed=77, net_seats=1):

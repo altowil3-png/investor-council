@@ -52,7 +52,8 @@ def main():
     kind = np.zeros((A.games, 8), np.int32); isold = np.zeros((A.games, 8), bool)
     isold[:A.games // 2, 6:] = True; kind[-A.games // 8:, 5:] = [3, 4, 2]; kind, isold = kind.ravel(), isold.ravel()
     learn = (kind == 0) & ~isold; N, T, t0 = e.N, A.steps, time.time(); log = open(os.path.join(A.out, "log.jsonl"), "a")
-    free = np.arange(N) % 8 == 1         # one seat a table picks its own target and is never restricted
+    free = np.arange(N) % 8 == 1         # one seat a table picks its own target, but not one of its last five, so every team gets tried in the same conditions
+    picked = np.full((N, 5), -9)
     last_eval = last_save = t0 - 1e9; halted = False
     while (time.time() - t0) / 60 < A.minutes:
         old.load_state_dict(past[np.random.randint(len(past))]); me, them = mind(S, net), mind(S, old)
@@ -68,8 +69,9 @@ def main():
                 On[t, i] = True; Act[t, i] = a[i]
                 buf.append((t, i, e.obs[i].copy(), e.ids[i].copy(), e.sf[i].copy(), mk))
             if len(j): a[j] = them.act(e, j)[0]
-            d = np.nonzero(on & free & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06) if len(d) else None
+            d = np.nonzero(on & free & GL.due(e, e.info()))[0]; new = GL.choose(me, e, d, rng, 0.06, avoid=picked) if len(d) else None; was = e.goal().copy()
             e.step(a, kind); R[t], Dn[t] = e.rew, e.done == 1; games += float(e.done.sum()) / 8; pl += list(e.place[(e.done == 1) & learn])
+            z = (e.done == 1) & free; picked[z] = np.concatenate([was[z, None], picked[z, :-1]], 1)
             if new is not None: new[e.done == 1] = -2; e.set_goal(new)
         L.tft_carries(ptr(car), S.U); share = ((.9 * share if share.any() else 0) + (.1 if share.any() else 1) * car / max(1, car.sum())).astype(np.float32)      # who ends games as the carry
         # Value of each seat's next decision; seats waiting for others are bridged over.

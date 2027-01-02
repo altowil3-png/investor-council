@@ -31,12 +31,13 @@ class Goals:
             out[:, k] = net(torch.from_numpy(o), ids, torch.from_numpy(f), mask)[1].numpy()
         return out
 
-    def choose(self, net, e, i, rng, temp=0.06, keep=None):
-        """New target traits for seats i, favouring high values. Returns an array for Env.set_goal."""
+    def choose(self, net, e, i, rng, temp=0.06, keep=None, avoid=None):
+        """New target traits for seats i, favouring high values. Returns an array for Env.set_goal. avoid: [all seats, n] targets of each seat's last games, not to be picked again yet."""
         g = np.full(e.N, -2, np.int32)
         # In training most seats keep the trait they were dealt, so every team gets played to the end.
         if len(i) and keep: i = i[rng.random(len(i)) >= np.where(e.info()[i, 0] == 2, *keep)]
         if not len(i): return g
         v = self.values(net, e, i); v += STICK * ((self.ids[None] == e.goal()[i, None]) & (e.info()[i, 0] > 2)[:, None])
+        if avoid is not None: v[(self.ids[None, :, None] == avoid[i][:, None]).any(2) & (self.ids[None] != np.where(e.info()[i, 0] > 2, e.goal()[i], -1)[:, None])] = -1e9
         if temp <= 0: g[i] = self.ids[v.argmax(1)]; return g
         p = np.exp((v - v.max(1, keepdims=True)) / temp); p /= p.sum(1, keepdims=True); g[i] = self.ids[(p.cumsum(1) > rng.random((len(i), 1))).argmax(1)]; return g

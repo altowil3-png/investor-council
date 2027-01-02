@@ -240,7 +240,7 @@ $("m-more").onclick = () => { M.all = true; drawMeta(); $("m-body").children[FIR
 // ---------------------------------------------------------------- tab 5: lessons
 async function lessons() {
   const L = (await (await fetch("lessons.json")).json())[0], bar = (v, max) => `<div class="meter"><i style="width:${Math.max(2, v / max * 100)}%"></i></div>`;
-  $("l-body").innerHTML = L.cards.map(c => `<article><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.rows ? `<div class="rows">${c.rows.map(r => `<div><span>${esc(r[0])}</span>${bar(r[1], c.max)}<b>${esc(r[2])}</b></div>`).join("")}</div>` : ""}</article>`).join(""); $("l-foot").textContent = L.foot;
+  $("l-body").innerHTML = L.cards.map(c => `<article><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.rows ? `<div class="rows">${c.rows.map(r => r.length === 1 ? `<h4>${esc(r[0])}</h4>` : `<div><span>${esc(r[0])}${r[3] ? `<small>${esc(r[3])}</small>` : ""}</span>${bar(r[1], c.max)}<b>${esc(r[2])}</b></div>`).join("")}</div>` : ""}</article>`).join(""); $("l-foot").textContent = L.foot;
 }
 
 // ---------------------------------------------------------------- tabs and start

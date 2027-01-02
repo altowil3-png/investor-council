@@ -92,16 +92,20 @@ def main():
         for ep in range(A.epochs):
             p = torch.randperm(n, device=dev)[:n if ep == 0 else n // 2]          # the second pass revisits half
             for q in range(0, len(p), A.batch):
-                m = p[q:q + A.batch]; lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg, validate_args=False); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
+                m = p[q:q + A.batch]
+                if len(m) < min(256, len(p)): continue          # a tiny leftover has no usable spread: one sample alone would turn the network into NaN
+                lg, v = net(*(x[m] for x in X)); D = Categorical(logits=lg, validate_args=False); nl = D.log_prob(ac[m]); r = (nl - lp[m]).exp()
                 g = ad[m]; g = (g - g.mean()) / (g.std() + 1e-6)
                 h = hd[m]; pi = -((1 - h) * torch.min(r * g, r.clamp(.8, 1.2) * g) + h * 0.3 * g.exp().clamp(max=3) * nl).mean()      # seats held by the saving rule are copied, more so when it went well
                 vl = (v - ret[m]).pow(2).mean(); en = D.entropy().mean()
-                loss = pi + .5 * vl - ent * en; opt.zero_grad(); loss.backward(); nn = torch.nn.utils.clip_grad_norm_(net.parameters(), .5); opt.step(); kl += ((1 - h) * (lp[m] - nl)).mean().item(); nb += 1
-            if kl / nb > 0.03: break
+                loss = pi + .5 * vl - ent * en; opt.zero_grad(); loss.backward(); nn = torch.nn.utils.clip_grad_norm_(net.parameters(), .5)
+                if not torch.isfinite(nn): print("skipped a bad step at", it, flush=True); continue
+                opt.step(); kl += ((1 - h) * (lp[m] - nl)).mean().item(); nb += 1
+            if kl / max(1, nb) > 0.03: break
         it += 1; ev = 1 - ((ret - v0).var() / ret.var()).item()
         if it % 25 == 0: past.append(snap()); past = past[:1] + past[1:][-19:]
         stop = os.path.join(A.out, "stop"); halted = os.path.exists(stop)          # create this file to save and leave early
-        now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), games=round(games), saver=round(sv, 2), goal=round(gw, 3), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / nb, 4))
+        now = time.time(); rec = dict(it=it, minutes=round((spent + now - t0) / 60, 2), decisions=total, sps=int(total / (spent + now - t0)), games=round(games), saver=round(sv, 2), goal=round(gw, 3), entropy=round(en.item(), 3), explained=round(ev, 3), kl=round(kl / max(1, nb), 4))
         if now - last_eval > EVERY:
             last_eval = now
             rec["carries"] = {names[u]: round(float(share[u]), 2) for u in np.argsort(-share)[:10]}; L.tft_tune(0, gw); L.tft_vary(0)
